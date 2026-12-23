@@ -214,11 +214,14 @@ function simplify(pts, eps) {
     const [a, b] = stack.pop();
     const [ax, ay] = pts[a];
     const [bx, by] = pts[b];
-    const len = Math.hypot(bx - ax, by - ay) || 1;
+    const len = Math.hypot(bx - ax, by - ay);
+    const closed = len < 0.01;
     let best = -1;
     let dist = eps;
     for (let i = a + 1; i < b; i++) {
-      const d = Math.abs((bx - ax) * (ay - pts[i][1]) - (ax - pts[i][0]) * (by - ay)) / len;
+      const d = closed
+        ? Math.hypot(pts[i][0] - ax, pts[i][1] - ay)
+        : Math.abs((bx - ax) * (ay - pts[i][1]) - (ax - pts[i][0]) * (by - ay)) / len;
       if (d > dist) {
         dist = d;
         best = i;
@@ -421,8 +424,8 @@ const PICTOS = {
     d.fill(rrect(32, 44, 56, 26, 7), C.white);
     d.line([[32, 56], [40, 62], [48, 56], [56, 62], [64, 56], [72, 62], [80, 56], [88, 60]], { width: 0.8, smooth: true });
     d.line([[22, 80], [34, 86], [46, 80], [58, 86], [70, 80], [82, 86], [98, 80]], { width: 0.8, smooth: true, color: C.coral });
-    d.fill(rrect(57, 24, 7, 20, 2.5), C.tealLight, { shadow: false });
-    d.fill(catmull([[60.5, 8], [66, 16], [60.5, 22], [55, 16]]), C.honey, { shadow: false });
+    d.fill(rrect(57, 27, 7, 17, 2.5), C.tealLight, { shadow: false });
+    d.fill(catmull([[60.5, 12], [65.5, 19], [60.5, 25], [55.5, 19]]), C.honey, { shadow: false });
     d.sparkle(84, 22, 5);
     d.sparkle(34, 30, 3.5);
   },
@@ -460,7 +463,7 @@ const PICTOS = {
     s.push(...polyline([[70, 40], [86, 40], [86, 56]]));
     s.push(...arcPoints(92, 66, 10, 10, -120, 120).slice(0, -1));
     s.push(...polyline([[86, 76], [86, 92], [28, 92], [28, 40]]));
-    d.fill(roundPoly(resample(s, true, 3), 2), C.tealPale);
+    d.fill(roundPoly(resample(s, true, 3), 2), C.sky);
     d.highlight(40, 52, 6, 3.5);
   },
   manette(d) {
@@ -516,10 +519,10 @@ const PICTOS = {
     d.dot(60, 64, 2.6);
   },
   oreille(d) {
-    d.fill(catmull([[56, 20], [80, 24], [90, 46], [82, 66], [70, 76], [66, 94], [50, 100], [38, 90], [40, 70], [34, 50], [38, 30]]), C.pink);
-    d.line([[52, 76], [52, 60], [60, 46], [70, 44], [74, 54], [66, 62]], { smooth: true, width: 0.9 });
-    d.arc(84, 60, 26, -40, 40, { width: 0.8 });
-    d.arc(84, 60, 36, -30, 30, { width: 0.8 });
+    d.fill(catmull([[42, 20], [66, 24], [76, 46], [68, 66], [56, 76], [52, 94], [36, 100], [24, 90], [26, 70], [20, 50], [24, 30]]), C.pink);
+    d.line([[38, 76], [38, 60], [46, 46], [56, 44], [60, 54], [52, 62]], { smooth: true, width: 0.9 });
+    d.arc(66, 56, 26, -36, 36, { width: 0.8 });
+    d.arc(66, 56, 38, -30, 30, { width: 0.8 });
   },
   velo(d) {
     d.fill(circle(32, 78, 18), "none", { shadow: false });
@@ -535,10 +538,10 @@ const PICTOS = {
   },
   haltere(d) {
     d.fill(rrect(30, 56, 60, 8, 4), C.stone, { shadow: false });
-    d.fill(rrect(18, 36, 16, 48, 6), C.teal);
-    d.fill(rrect(86, 36, 16, 48, 6), C.teal);
-    d.fill(rrect(8, 46, 12, 28, 4), C.tealLight, { shadow: false });
-    d.fill(rrect(100, 46, 12, 28, 4), C.tealLight, { shadow: false });
+    d.fill(rrect(22, 36, 16, 48, 6), C.teal);
+    d.fill(rrect(82, 36, 16, 48, 6), C.teal);
+    d.fill(rrect(12, 46, 12, 28, 4), C.tealLight, { shadow: false });
+    d.fill(rrect(96, 46, 12, 28, 4), C.tealLight, { shadow: false });
   },
   bouee(d) {
     d.line([[12, 96], [24, 90], [36, 96], [48, 90], [60, 96], [72, 90], [84, 96], [96, 90], [108, 96]], { smooth: true, color: C.teal, width: 1.1 });
@@ -552,7 +555,7 @@ const PICTOS = {
   },
   arbre(d) {
     d.fill(roundPoly([[54, 70], [66, 70], [70, 104], [50, 104]], 3), C.brown, { shadow: false });
-    d.fill(blob(60, 48, [32, 28, 34, 30, 33, 29, 35, 28, 31]), C.mint);
+    d.fill(catmull([[60, 14], [78, 18], [88, 32], [97, 48], [91, 66], [74, 76], [60, 73], [46, 76], [29, 66], [23, 48], [32, 32], [42, 18]]), C.mint);
     d.highlight(44, 34, 7, 4);
     d.line([[30, 104], [90, 104]]);
   },
@@ -709,12 +712,12 @@ const PICTOS = {
     d.fill(rrect(98, 62, 8, 6, 2), C.honey, { shadow: false, ink: false });
   },
   fusee(d) {
-    d.fill(catmull([[60, 98], [52, 110], [60, 118], [68, 110]]), C.honey, { shadow: false });
-    d.fill(roundPoly([[42, 70], [28, 94], [46, 88]], 2), C.teal, { shadow: false });
-    d.fill(roundPoly([[78, 70], [92, 94], [74, 88]], 2), C.teal, { shadow: false });
-    d.fill(catmull([[60, 10], [76, 34], [80, 62], [76, 96], [44, 96], [40, 62], [44, 34]]), C.white);
-    d.fill(circle(60, 52, 9), C.sky, { shadow: false });
-    d.line([[46, 26], [74, 26]], { width: 0.7, color: C.coral });
+    d.fill(catmull([[60, 88], [52, 100], [60, 108], [68, 100]]), C.honey, { shadow: false });
+    d.fill(roundPoly([[42, 64], [28, 88], [46, 82]], 2), C.teal, { shadow: false });
+    d.fill(roundPoly([[78, 64], [92, 88], [74, 82]], 2), C.teal, { shadow: false });
+    d.fill(catmull([[60, 12], [75, 34], [79, 58], [75, 88], [45, 88], [41, 58], [45, 34]]), C.white);
+    d.fill(circle(60, 51, 9), C.sky, { shadow: false });
+    d.line([[48, 28], [72, 28]], { width: 0.7, color: C.coral });
   },
   cible(d) {
     d.fill(circle(56, 64, 38), C.coral);
@@ -764,10 +767,16 @@ const PICTOS = {
   },
   chut(d) {
     face(d, C.lilacLight);
-    d.arc(48, 52, 5, 20, 160, { width: 0.9 });
-    d.arc(72, 52, 5, 20, 160, { width: 0.9 });
-    d.line([[52, 76], [68, 76]]);
-    d.fill(rrect(56, 60, 10, 30, 5), C.peach, { shadow: false });
+    d.arc(46, 48, 5, 20, 160, { width: 0.9 });
+    d.arc(74, 48, 5, 20, 160, { width: 0.9 });
+    d.line([[50, 68], [70, 68]]);
+    d.fill(
+      roundPoly([[55, 54], [65, 54], [65, 78], [86, 78], [88, 106], [62, 108], [55, 98]], [5, 5, 2, 9, 9, 8, 6]),
+      C.peach,
+      { shadow: false },
+    );
+    d.line([[72, 87], [87, 87]], { width: 0.7 });
+    d.line([[73, 96], [87, 96]], { width: 0.7 });
   },
 };
 
