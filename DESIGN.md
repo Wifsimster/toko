@@ -66,7 +66,7 @@ typography:
   heading-weight: "800 (h1, h2 et titres ≥ text-2xl), letter-spacing -0.025em"
   wordmark: "'Source Serif 4 Variable', Georgia, serif (mot-symbole Tokō seulement)"
   hand: "'Caveat' 600, auto-hébergé (19 Ko, latin + français), notes manuscrites décoratives seulement"
-  extra-steps: { 2xs: "0.6875rem / 1rem", 3xs: "0.625rem / 0.9rem" }
+  extra-steps: { 3xs: "0.625rem / 0.9rem", 2xs: "0.6875rem / 1rem", md: "0.9375rem", note: "1.3125rem (Caveat)", title: "1.4375rem" }
   article-body: "1.0625rem / 1.8"
   scale: tailwind-default
 rounded:
@@ -78,6 +78,8 @@ rounded:
   2xl: "calc(var(--radius) * 1.8)"
   3xl: "calc(var(--radius) * 2.2)"
   4xl: "calc(var(--radius) * 2.6)"
+  tile: 1.75rem
+  hero: 2rem
 elevation:
   card: ring-1 ring-foreground/10 (hairline, no shadow)
 spacing:
@@ -97,7 +99,8 @@ Ce fichier décrit le design system de l'app web **tel qu'il existe dans le
 code**. Il ne propose rien. Chaque valeur vient de `apps/web/src/app.css`
 sauf mention contraire ; en cas d'écart, le code fait foi et l'écart va dans
 [Known Gaps](#known-gaps). L'app Expo (`apps/mobile/src/lib/theme.tsx`)
-reprend la même palette Mō, recopiée (pas de thème partagé). La vidéo
+reprend la même palette Mō, recopiée à la main ; un test
+(`apps/mobile/test/theme.test.ts`) compare chaque couleur à `app.css`. La vidéo
 (`apps/video/src/theme.ts`) a son propre thème, hors périmètre ici. Le rapport
 PDF (`apps/api/src/lib/report/pdf/theme.ts`) recopie les tokens Mō dont il a
 besoin : voir [Rapport médical (PDF)](#rapport-médical-pdf).
@@ -224,7 +227,7 @@ la sarcelle.
 - **Miel** `honey-50…900` (`#faf6ec` → `#463716`, teinte ~80, chroma bas) : accent de célébration.
 - **Sauge** `sage-50…900` (`#f4f7f4` → `#293829`) : accent apaisant, croissance.
 
-Valeurs exactes dans le frontmatter. 86 usages de ces deux échelles dans
+Valeurs exactes dans le frontmatter. 45 usages de ces deux échelles dans
 `apps/web/src`, surtout `sage-*`.
 
 ### Contrastes
@@ -270,6 +273,13 @@ surfaces.
 | `foreground` (anneau de sélection 2,5 px) | 6 pastels | 11,49 à 12,31 | 3 |
 | `primary-foreground` (icône de coche) | `brand` (étape Barkley faite) | 3,84 | 3 |
 
+**Jamais d'opacité sur le texte.** `text-muted-foreground` est déjà la valeur la
+plus claire permise : `text-muted-foreground/60` ou `text-foreground/40`
+retombent sous 4,5:1. Un élément verrouillé ou en pause change de fond
+(`bg-muted/40`), pas d'opacité. Seules exceptions : les poignées et étoiles vides
+du suivi des comportements, à 70 % (icônes, ≥ 3:1).
+`lib/__tests__/design-tokens.test.ts` le vérifie.
+
 Écarté : `brand-strong` à 80 % d'opacité (ancien survol des liens) donne
 3,94:1 sur crème ; les liens passent à `hover:text-foreground`.
 
@@ -297,8 +307,22 @@ licence OFL à côté), chargé seulement quand une note s'affiche
 (`unicode-range` + `font-display: swap`). Commande de régénération en tête
 de `app.css`.
 
-Échelle Tailwind par défaut, plus `text-2xs` (11/16) et `text-3xs` (10/14,4)
-pour le chrome compact. Champs `text-base` (16 px, pas de zoom iOS).
+Échelle Tailwind par défaut, plus cinq pas nommés dans `@theme` ; aucune taille
+entre crochets (`text-[15px]`), un test le refuse.
+
+| Utilitaire | Taille | Pour |
+| --- | --- | --- |
+| `text-3xs` | 10 / 14,4 px | Légendes imprimées |
+| `text-2xs` | 11 / 16 px | Chrome compact (repères, pastilles) |
+| `text-md` | 15 px | Corps des cartes de l'accueil et des écrans quotidiens |
+| `text-note` | 21 px | Notes manuscrites en Caveat |
+| `text-title` | 23 px | Titre d'une tuile pastel |
+
+`text-md`, `text-note` et `text-title` ne fixent pas l'interligne. `note`, `title`
+et les rayons `tile`, `hero` sont déclarés à `tailwind-merge` dans `lib/utils.ts` :
+un nouveau nom doit y être ajouté, sinon `cn` le prend pour une couleur.
+
+ Champs `text-base` (16 px, pas de zoom iOS).
 Prose des ressources (`.article-body`) : 17 px / 1.8, chapô 19 px / 1.75 avec
 filet sarcelle (`--brand`) de 3 px, `h2` 26 px (32 px dès `sm`) 800 précédé
 de son rang sur deux chiffres (« 01 », compteur CSS, sarcelle texte), `h3`
@@ -308,10 +332,21 @@ de son rang sur deux chiffres (« 01 », compteur CSS, sarcelle texte), `h3`
 
 Espacement Tailwind par défaut. **Cibles tactiles 44 px sur mobile**, plus
 denses à partir de `md` : Button `default` `h-11 md:h-8`, `lg` `h-12
-md:h-9`, `icon` `size-11 md:size-8` ; Input, Select `default`, InputGroup et liste d'onglets `h-11 md:h-8` ; entrées de menu `min-h-11` sur mobile. Card : `gap-4
+md:h-9`, `icon` `size-11 md:size-8` ; Input, Select `default`, InputGroup et liste d'onglets `h-11 md:h-8` ; entrées de menu `min-h-11` sur mobile. Les petites tailles de Button (`sm`, `xs`,
+`icon-sm`, `icon-xs`) et Checkbox restent petites à l'œil mais gardent une zone de
+toucher de 44 px de haut (pseudo-élément `after`). Un lien isolé (« Retour… »,
+pied de page, logo) est en `inline-flex min-h-11 items-center` ; un lien dans une phrase
+garde la hauteur du texte. Card : `gap-4
 py-4 px-4` (`size=sm` : `px-3`), pied `border-t bg-muted/50 p-4`. Coquille :
 `ui/sidebar.tsx` + barre d'onglets mobile (`nav[aria-label="Navigation
 principale"]`). `body { overflow-x: hidden }`.
+
+**Repères de page** : chaque écran a un seul `<main>` et un seul `h1`, puis des
+titres sans saut de niveau. Pages publiques : même en-tête et même pied
+(`layout/public-top-nav.tsx`, `layout/public-footer.tsx`), sauf l'accueil public, la formation et
+l'article. Une zone qui défile sur le côté (tableau, code) prend le focus au
+clavier (`tabIndex={0}`) et porte un nom. L'écran d'accueil s'appelle « Accueil »
+partout (barre latérale, fil d'Ariane, barre du bas, app Expo).
 
 **Bouton SOS** (décision du 2026-11-04, option C) : un seul endroit, le même
 sur tous les écrans, sous le pouce et sans jamais recouvrir le contenu. Sur
@@ -336,16 +371,26 @@ jusqu'à 80 % au lieu d'être coupé.
 
 ## Elevation
 
-Pas d'ombre sur les primitives : la Card se détache par `ring-1
-ring-foreground/10`. Impression : rapport médical et plan de crise passent
+**Une ombre dit « je flotte ».** Rien de posé dans la page n'en a : la Card se
+détache par `ring-1 ring-foreground/10`, les boutons et les cartes par leur
+fond ou leur filet. Ont une ombre : dialogues, feuilles, menus, infobulles,
+bannières flottantes, bulle « conseil », élément en cours de déplacement et disque SOS de
+la barre du bas (il dépasse de la barre). La liste est dans
+`lib/__tests__/design-tokens.test.ts`, qui refuse les autres. Impression : rapport médical et plan de crise passent
 en noir sur blanc sans ombre (`@media print`).
 
 ## Shapes
 
-`--radius: 0.75rem` (12 px) avec multiplicateurs (`@theme` l. 72–79) : `sm`
+`--radius: 0.75rem` (12 px) avec multiplicateurs (`@theme`) : `sm`
 7,2 px, `md` 9,6 px, `lg` 12 px, `xl` 16,8 px, `2xl` 21,6 px, `3xl` 26,4 px,
 `4xl` 31,2 px. Button et Input `rounded-lg` ; petits boutons plafonnés
-`rounded-[min(var(--radius-md),10px|12px)]` ; Card `rounded-xl`.
+`rounded-[min(var(--radius-md),10px|12px)]` ; Card `rounded-xl`. Deux rayons fixes
+pour les surfaces illustrées : `rounded-tile` (28 px, tuile pastel et carte avec
+Mō) et `rounded-hero` (32 px, grand encadré de tête de page). Pas de rayon
+entre crochets en px ou en rem.
+
+App Expo : échelle `radius` de `lib/theme.tsx`, `sm` 8, `md` 12, `lg` 16, `xl` 22,
+`tile` 28, `pill` 999.
 
 ## Motion
 
@@ -366,11 +411,12 @@ boucle douce, à l'écran seulement (voir [Scènes animées](#scènes-animées))
 ## Components
 
 shadcn `base-nova` (`apps/web/components.json`), primitives **Base UI**
-(`@base-ui/react`), icônes `lucide-react` (158 imports), `sonner`.
+(`@base-ui/react`), icônes `lucide-react` (168 fichiers), `sonner`.
 
 | Composant | Conventions | Source |
 | --- | --- | --- |
-| `Badge` | Variantes `default` (encre : sélection), `brand` (sarcelle douce : étiquette informative ; sur fond carte pour « Nouveau » et « Mis à jour » des articles), `secondary`, `destructive`, `outline`, `ghost`, `link` | `ui/badge-variants.ts` |
+| `ArticleCard`, `FeaturedArticleCard` | Carte d'article : tuile pastel du thème, Mō du thème, titre, extrait, durée. La même sur `/ressources`, `/connaissances` et « À lire ensuite » | `article/article-card.tsx` |
+| `Badge` | Variantes `default` (encre : sélection seulement, jamais un statut), `brand` (sarcelle douce : étiquette informative, « Recommandé », « Actif » ; sur fond carte pour « Nouveau » et « Mis à jour » des articles), `secondary`, `destructive`, `outline`, `ghost`, `link` | `ui/badge-variants.ts` |
 | `Button` | Variantes `default`, `outline`, `secondary`, `ghost`, `destructive` (fond `destructive/10`, texte destructive), `link` ; tailles `default`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` ; icônes via `data-icon` | `ui/button-variants.ts` |
 | `Callout` | Variantes `info`, `tip`, `warning`, `success`, `danger` sur les surfaces ci-dessus | `ui/callout-variants.ts` |
 | `Card` | `rounded-xl ring-1 ring-foreground/10`, prop `size` | `ui/card.tsx` |
@@ -560,8 +606,9 @@ par `@focusflow/mo/child`).
   360 / 200 est réservé avant le chargement. App Expo :
   `ConnaissancesArticleScreen`. Un article sans scène s'affiche comme avant.
   Les boucles `SectionLoop` des articles sont retirées (2026-10-30) : la scène
-  de Mō est la seule illustration d'une section. `SectionLoop` reste pour
-  `FormationPage` et `LoginPage`.
+  de Mō est la seule illustration d'une section. `SectionLoop` et ses boucles
+  sont supprimés (2026-12-23). `/formation` affiche un prix : elle n'a pas de Mō,
+  seulement des pictos d'objets (livre, loupe, cible, trophée, cahier).
 - **Outils gratuits** (`/outils`, décision du 2026-11-07) : registre unique
   `lib/outils.ts` (id, lien, titre, Mō, tuile) lu par la grille
   `OutilsGrid` (page `/outils`, quatre premiers sur l'accueil sous le héros).
@@ -731,6 +778,15 @@ reflet) et `@focusflow/mo/icons` (pictogrammes des objectifs). La direction livr
   identique). Le test du package échoue si `src/generated` n'est plus à
   jour ou si l'allègement change un seul point.
 
+### Garde-fous des dessins
+
+`packages/mo/test/generate.test.mjs` refuse, pour la mascotte, les compagnons et
+les pictos : un tracé qui sort de son cadre (il serait coupé à l'écran) et une
+forme pleine réduite à un point (sa couleur disparaît). Les scènes peuvent
+déborder exprès (route, eau, tapis) : elles ne sont pas contrôlées. La lune est
+partout un croissant miel `#F0C46A` ; l'ombre d'un œuf est un croissant effilé,
+sous les motifs.
+
 ### Scènes animées
 
 Une scène de section s'anime par ses seules données : le SVG marque ce qui
@@ -827,8 +883,8 @@ L'app Expo (`apps/mobile`) suit les mêmes règles que le web. Composants, dans
   quand l'écran n'a pas d'état vide ; minuteur
   et routine côté enfant (`MoSays`). Au centre du cadran du minuteur, une
   étape du coucher montre le picto pyjama.
-- **Pictos d'étape** : 26 dessins (`packages/mo/svg/pictos/`, même plume que
-  la direction), un par étape des modèles de routine : deux étapes d'un même
+- **Pictos d'étape** : 80 dessins, presque tous en deux tailles (`packages/mo/svg/pictos/`, même plume que
+  la direction), au moins un par étape des modèles de routine : deux étapes d'un même
   modèle n'ont jamais le même dessin (testé dans
   `apps/mobile/test/icon-for.test.ts`, `pnpm test:mobile`). Le libellé
   décide d'abord, l'emoji enregistré ensuite ; une routine « Dodo » garde la
@@ -893,6 +949,17 @@ L'app Expo (`apps/mobile`) suit les mêmes règles que le web. Composants, dans
   canonique ou un emoji hérité (`itemIconKeyFor`) en dessin Mō, cœur si
   inconnu. Humeur du jour et point du soir : visages de Mō. Minuteur : œuf et
   compagnons de Mō (`components/mo/companion.tsx`).
+
+### Minuteur sur Android
+
+Le minuteur suit l'horloge, pas l'écran (`lib/timer-run.ts`) : écran éteint, autre
+app ou app fermée, il continue. L'état est gardé sur le téléphone et une
+notification sonne à la fin (canal « Minuteur »). Sur l'écran du minuteur, la notification se
+tait : le son et la vibration de l'app suffisent. Quitter l'écran laisse le minuteur
+tourner ; « Quitter la routine » l'arrête. Android 14 et plus peut retarder l'alarme
+tant que le parent n'a pas autorisé les alarmes exactes : l'écran le dit seulement
+quand c'est arrivé, avec un lien vers le réglage. Sur le web, le minuteur se remet à
+l'heure au retour dans l'onglet, mais un onglet endormi ne peut pas sonner.
 
 ### Scènes
 
@@ -1031,6 +1098,7 @@ affichée à l'écran (le PDF la calcule sur la période côté serveur).
 - Animations agressives, notifications intrusives, changements de mise en page imprévus.
 - Jargon, options superflues, paramètres enfouis.
 - Couleurs de palette brute (`gray-*`, `amber-*`…) à la place des tokens.
+- Texte pâli par une opacité (`text-muted-foreground/60`), ombre sur un élément posé, taille ou rayon entre crochets.
 - Texte en `brand` (sarcelle `#358891`) : sous 4,5:1 sur crème. Le texte sarcelle passe par `brand-strong`.
 - `primary` pour un lien ou un chiffre : depuis Mō, `primary` est l'encre ; un lien en encre ne se distingue plus du texte.
 
@@ -1044,11 +1112,23 @@ Impression A4 dédiée pour le rapport médical et le plan de crise.
 
 Écarts constatés dans le code et encore ouverts.
 
-- **Palette de l'app Expo recopiée** : `apps/mobile/src/lib/theme.tsx` reprend les valeurs Mō de `app.css` à la main (pas de thème partagé). Un changement de token web doit y être reporté.
+- **Filets des champs pâles** : `--border` / `--input` (`#E8E0D3`) font environ 1,25:1 sur carte, sous les 3:1 de WCAG 1.4.11. Les cases à cocher sont passées en `muted-foreground` ; les champs de texte attendent une décision (un filet plus sombre change tout le ton des formulaires).
+- **Graphiques d'administration** : `routes/_authenticated/admin-analytics/analytics-format.ts` garde huit couleurs de palette brute (une par évènement). Écran interne, hors parcours parent.
+- **Widget Koe** : son accent est écrit en hexadécimal (`#23676E`, valeur de `brand-strong`), le composant n'accepte pas de variable CSS.
 - **Pastels pas encore partout** : onboarding, accueil et Symptômes les utilisent ; les autres écrans les adopteront avec la refonte (audit des écrans du 2026-10-25, quatre PR).
 - **Encre du logo** : `brand/` garde l'encre `#1f2937` dans le mot-symbole vectorisé ; l'encre de l'interface est `#1E2A2E`. Écart invisible à l'œil, laissé tel quel tant que le logo n'est pas redessiné.
 
 1. **Étoiles de récompense en `status-warning`** (`#f59e0b`, 2,15:1 sur carte claire) : icônes `Star` de `rewards/` et la KPI « étoiles » du tableau de bord. Décoratives à côté d'un nombre, laissées telles quelles.
+
+Corrigés le 2026-12-23 (revue du design system, des dessins et de l'app Android) :
+
+- **Dessins coupés** : une dizaine de petits dessins (thèmes, baleine, pictos) dépassaient de leur cadre ; recadrés. Tous les pictos tracés par `draw-pictos.mjs` avaient perdu leur ombrage, et le puzzle sa couleur (formes réduites à un point) ; corrigé. Haltère, oreille, fusée, gâteau, puzzle, arbre et « chut » redessinés ; ombre des 40 œufs et lunes des articles aussi.
+- **Texte pâli** : une trentaine de textes en opacité réduite, sous 4,5:1, repassés en `muted-foreground`.
+- **Ombres posées** retirées ; tailles et rayons entre crochets remplacés par des tokens.
+- **Pages publiques** : `<main>` partout, un seul en-tête et un seul pied, cartes d'articles illustrées comme dans l'app ; 404 sans grand chiffre sous le titre.
+- **Débordement** : un fil d'Ariane long élargissait la page de 79 px sur mobile.
+- **« Accueil » partout** : l'écran s'appelait aussi « Aujourd'hui » et « Tableau de bord ».
+- **App Expo** : couleurs contrôlées contre `app.css`, rayons sur une échelle, cibles de 44 dp (étapes, symptômes, icônes, réglages), minuteur qui continue hors de l'écran.
 
 Corrigés le 2026-11-17 (revue du design system et des écrans) :
 

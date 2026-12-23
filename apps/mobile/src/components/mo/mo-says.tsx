@@ -4,7 +4,7 @@ import type { ChildMoState } from "@focusflow/mo/child";
 
 import { fonts } from "../ui";
 import { mo as copy } from "../../lib/copy";
-import { useTheme, type Palette } from "../../lib/theme";
+import { radius, useTheme, type Palette } from "../../lib/theme";
 import { Mo } from "./mo";
 
 export function MoSays({
@@ -63,11 +63,11 @@ const makeStyles = (c: Palette) =>
       borderWidth: 2.5,
       borderColor: c.text,
       backgroundColor: c.card,
-      borderRadius: 24,
+      borderRadius: radius.xl,
       paddingHorizontal: 18,
       paddingVertical: 8,
     },
     bubbleText: { fontFamily: fonts.hand, fontSize: 24, color: c.text },
-    bubbleCompact: { borderWidth: 2, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 4 },
+    bubbleCompact: { borderWidth: 2, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 4 },
     bubbleTextCompact: { fontSize: 20 },
   });

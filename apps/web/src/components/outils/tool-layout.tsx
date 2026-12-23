@@ -36,7 +36,7 @@ export function ToolHero({
       </Link>
       <header
         className={cn(
-          "mt-4 flex flex-col-reverse gap-4 rounded-[2rem] px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10",
+          "mt-4 flex flex-col-reverse gap-4 rounded-hero px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10",
           tile,
         )}
       >
@@ -83,7 +83,7 @@ export function ToolStep({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-[1.75rem] bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
+    <section className="rounded-tile bg-card p-5 ring-1 ring-foreground/10 sm:p-6">
       <p className="text-xs font-extrabold tracking-[0.12em] text-brand-strong">
         {String(index).padStart(2, "0")}
       </p>

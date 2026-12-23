@@ -25,10 +25,10 @@ export function CGUPage() {
     canonical: "https://toko.battistella.ovh/cgu",
   });
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
+    <main className="mx-auto max-w-3xl px-4 py-16">
       <Link
         to="/"
-        className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
         {t("common.back")}
@@ -51,6 +51,6 @@ export function CGUPage() {
           </section>
         ))}
       </div>
-    </div>
+    </main>
   );
 }

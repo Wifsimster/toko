@@ -90,6 +90,7 @@ export const linking: LinkingOptions<RootTabParamList> = {
         initialRouteName: "Home",
         screens: { Home: "home", Checkin: "checkin" },
       },
+      MinuteurTab: { screens: { Timer: "timer" } },
     },
   },
   getInitialURL,
@@ -102,6 +103,7 @@ export const companionLinking: LinkingOptions<CompanionTabParamList> = {
     screens: {
       MatinTab: { screens: { Routines: "home" } },
       SoirTab: { screens: { Routines: "checkin" } },
+      TimerTab: { screens: { Timer: "timer" } },
     },
   },
   getInitialURL,

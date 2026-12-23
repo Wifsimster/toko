@@ -31,8 +31,6 @@ export function Companion({
   );
 }
 
-export const COMPANION_TILE = { found: "#F3ECE1", locked: "#FBF6EE", lockedBorder: "#D6CCBC" } as const;
-
 export function Picto({
   name,
   size,

@@ -52,7 +52,7 @@ export function ThreeOffersSection() {
               key={key}
               className={
                 highlight
-                  ? "flex flex-col border-brand/30 shadow-lg shadow-brand/10"
+                  ? "flex flex-col border-brand/30"
                   : "flex flex-col border-border/60"
               }
             >
@@ -68,7 +68,7 @@ export function ThreeOffersSection() {
                     <Icon className="size-5" />
                   </div>
                   {t(`landing.threeOffers.${key}.badge`, { defaultValue: "" }) ? (
-                    <Badge variant={highlight ? "default" : "outline"} className="shadow-sm">
+                    <Badge variant={highlight ? "brand" : "outline"}>
                       {t(`landing.threeOffers.${key}.badge`)}
                     </Badge>
                   ) : null}

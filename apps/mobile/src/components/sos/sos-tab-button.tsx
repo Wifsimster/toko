@@ -29,7 +29,7 @@ export function SosDisc({
         style,
       ]}
     >
-      <HeartPulse size={Math.round(size * 0.43)} color="#ffffff" />
+      <HeartPulse size={Math.round(size * 0.43)} color={c.onDanger} />
     </View>
   );
 }

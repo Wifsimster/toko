@@ -25,7 +25,7 @@ export function CheckEmailPanel({
         id="check-email-title"
         ref={titleRef}
         tabIndex={-1}
-        className="outline-none font-heading text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground"
+        className="outline-none font-heading text-3xl font-extrabold leading-tight tracking-tight text-foreground"
       >
         {t("login.checkEmail.title")}
       </h1>

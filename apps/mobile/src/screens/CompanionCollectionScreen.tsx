@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { COMPANION_TILE, Companion } from "../components/mo/companion";
+import { Companion } from "../components/mo/companion";
 import { Loader, Screen, ScreenHeader, fonts } from "../components/ui";
 import { timer as copy } from "../lib/copy";
 import { CRITTER_CATALOG } from "../lib/critters";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useCompanions } from "../hooks/use-companions";
 import type { CompanionCollectionProps } from "../navigation/types";
 
@@ -73,7 +73,7 @@ const makeStyles = (c: Palette) =>
     cell: {
       width: "47%",
       flexGrow: 1,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       borderWidth: 1,
       paddingVertical: 20,
       alignItems: "center",
@@ -88,11 +88,11 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
-    discFound: { backgroundColor: COMPANION_TILE.found },
+    discFound: { backgroundColor: c.mutedSurface },
     discLocked: {
-      backgroundColor: COMPANION_TILE.locked,
+      backgroundColor: c.bg,
       borderWidth: 2,
-      borderColor: COMPANION_TILE.lockedBorder,
+      borderColor: c.border,
     },
     name: { fontSize: 14, color: c.text, fontFamily: fonts.semibold },
     nameLocked: { color: c.muted, fontFamily: fonts.medium },

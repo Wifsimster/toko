@@ -5,7 +5,7 @@ import { Check, ImagePlus, X } from "lucide-react-native";
 import { iconFor, normalizeEmoji, PICKER_CHOICES } from "../lib/icon-for";
 import { iconPicker as copy } from "../lib/copy";
 import { useReduceMotion } from "../lib/reduce-motion";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { ItemIcon } from "./item-icon";
 import { fonts } from "./ui";
 
@@ -113,16 +113,18 @@ export function IconPicker({
 const makeStyles = (c: Palette) =>
   StyleSheet.create({
     trigger: {
+      minWidth: 44,
+      minHeight: 44,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       backgroundColor: c.bg,
       alignItems: "center",
       justifyContent: "center",
     },
     dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: c.muted },
-    backdrop: { flex: 1, backgroundColor: "rgba(30, 42, 46, 0.4)", justifyContent: "center", padding: 20 },
-    sheet: { backgroundColor: c.card, borderRadius: 16, padding: 16, gap: 12, maxHeight: "100%" },
+    backdrop: { flex: 1, backgroundColor: c.scrim, justifyContent: "center", padding: 20 },
+    sheet: { backgroundColor: c.card, borderRadius: radius.lg, padding: 16, gap: 12, maxHeight: "100%" },
     scroll: { flexGrow: 0, flexShrink: 1 },
     head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
     title: { fontSize: 17, color: c.text, fontFamily: fonts.semibold },
@@ -132,7 +134,7 @@ const makeStyles = (c: Palette) =>
       width: "18%",
       flexGrow: 1,
       minHeight: 72,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       alignItems: "center",
@@ -141,7 +143,7 @@ const makeStyles = (c: Palette) =>
       paddingVertical: 6,
     },
     cellOn: { borderColor: c.primary, borderWidth: 2.5 },
-    cellLabel: { fontSize: 11, color: c.subtext, fontFamily: fonts.medium },
+    cellLabel: { fontSize: 11, color: c.muted, fontFamily: fonts.medium },
     tick: {
       position: "absolute",
       top: 4,
@@ -155,7 +157,7 @@ const makeStyles = (c: Palette) =>
     },
     none: {
       minHeight: 48,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       alignItems: "center",

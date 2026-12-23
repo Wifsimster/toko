@@ -6,7 +6,7 @@ import { Mo } from "../components/mo/mo";
 import { GardenPot } from "../components/pause/garden-pot";
 import { GardenWeekRow } from "../components/pause/week-row";
 import { pause as copy } from "../lib/copy";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useGarden } from "../hooks/use-pauses";
 import { backIfPushed } from "../navigation/tabs";
 import type { GardenProps } from "../navigation/types";
@@ -47,8 +47,8 @@ export function GardenScreen({ navigation }: GardenProps) {
 const makeStyles = (c: Palette) =>
   StyleSheet.create({
     potCard: {
-      backgroundColor: c.surfaceSage,
-      borderRadius: 22,
+      backgroundColor: c.surfaceMint,
+      borderRadius: radius.xl,
       paddingVertical: 20,
       paddingHorizontal: 16,
       alignItems: "center",
@@ -56,10 +56,10 @@ const makeStyles = (c: Palette) =>
     },
     potRow: { flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 4 },
     note: { fontFamily: fonts.hand, fontSize: 21, color: c.text, textAlign: "center" },
-    empty: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.subtext, textAlign: "center" },
+    empty: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.muted, textAlign: "center" },
     weekCard: {
       backgroundColor: c.card,
-      borderRadius: 18,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       padding: 16,

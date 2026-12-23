@@ -19,7 +19,7 @@ export function StatGrid({ items }: { items: StatItem[] }) {
         return (
           <div
             key={item.value}
-            className={cn("rounded-[1.5rem] px-5 py-5 sm:py-6", TILES[index % TILES.length])}
+            className={cn("rounded-3xl px-5 py-5 sm:py-6", TILES[index % TILES.length])}
           >
             <div className="flex items-center gap-2.5 sm:block">
               {Icon && (

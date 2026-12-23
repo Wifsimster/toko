@@ -12,7 +12,7 @@ export function KeyTakeaways({
   items: ReactNode[];
 }) {
   return (
-    <aside className="my-10 rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-8">
+    <aside className="my-10 rounded-tile bg-card p-6 ring-1 ring-foreground/10 sm:p-8">
       <p className="!my-0 font-heading text-xl font-extrabold tracking-tight text-foreground">
         {title}
       </p>
@@ -25,7 +25,7 @@ export function KeyTakeaways({
             <span
               aria-hidden
               className={cn(
-                "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-[0.6rem] font-heading text-sm font-extrabold text-foreground",
+                "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md font-heading text-sm font-extrabold text-foreground",
                 CHIPS[index % CHIPS.length],
               )}
             >

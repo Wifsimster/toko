@@ -53,7 +53,7 @@ function Choice({
 
 function Card({ title, tag, children }: { title: string; tag: string; children: ReactNode }) {
   return (
-    <section className="fiche-block rounded-[1.5rem] border-2 border-border p-5">
+    <section className="fiche-block rounded-3xl border-2 border-border p-5">
       <p className="text-xs font-bold uppercase tracking-[0.12em] text-brand-strong">{tag}</p>
       <h3 className="mt-1 font-heading text-xl font-extrabold tracking-tight">{title}</h3>
       <div className="mt-3 grid gap-2 text-sm leading-relaxed">{children}</div>
@@ -89,7 +89,7 @@ export function MdphPage() {
   const showAeeh = wants("argent") && moins20;
 
   return (
-    <div className="outil-print min-h-dvh bg-background">
+    <main className="outil-print min-h-dvh bg-background">
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <ToolHero
           tile="bg-surface-rose"
@@ -221,7 +221,7 @@ export function MdphPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <Link
             to="/ressources/lexique"
-            className="group rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 hover:ring-brand/40"
+            className="group rounded-tile bg-card p-6 ring-1 ring-foreground/10 hover:ring-brand/40"
           >
             <p className="font-heading text-lg font-extrabold tracking-tight">Un sigle vous échappe ?</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">PAP, PPS, GEVASCO, CDAPH… expliqués en une phrase.</p>
@@ -232,7 +232,7 @@ export function MdphPage() {
           </Link>
           <Link
             to="/outils/fiche-enfant"
-            className="group rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 hover:ring-brand/40"
+            className="group rounded-tile bg-card p-6 ring-1 ring-foreground/10 hover:ring-brand/40"
           >
             <p className="font-heading text-lg font-extrabold tracking-tight">Pour l'équipe de l'école</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Une page pour présenter votre enfant : ce qui l'aide, ce qui l'apaise.</p>
@@ -243,6 +243,6 @@ export function MdphPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

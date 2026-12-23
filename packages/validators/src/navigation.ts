@@ -25,7 +25,7 @@ export type PrimaryNavEntry = {
 };
 
 export const PRIMARY_NAV: readonly PrimaryNavEntry[] = [
-  { to: "/dashboard", labelKey: "nav.today", shortLabelKey: "nav.home", icon: "BarChart3" },
+  { to: "/dashboard", labelKey: "nav.home", shortLabelKey: "nav.home", icon: "BarChart3" },
   { to: "/journal", labelKey: "nav.tracking", shortLabelKey: "nav.trackingShort", icon: "NotebookPen" },
   { to: "/barkley", labelKey: "nav.barkley", shortLabelKey: "nav.barkleyShort", icon: "ClipboardList" },
 ];

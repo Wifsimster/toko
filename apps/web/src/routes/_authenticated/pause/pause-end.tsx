@@ -47,19 +47,19 @@ export function PauseEnd({
         <Mo state="fierte" size={150} className="absolute right-0 bottom-0" />
         <p
           aria-hidden="true"
-          className="font-hand absolute top-6 left-24 -rotate-3 text-[21px] leading-none font-semibold whitespace-pre text-brand-strong"
+          className="font-hand absolute top-6 left-24 -rotate-3 text-note leading-none font-semibold whitespace-pre text-brand-strong"
         >
           {t("pause.end.note")}
         </p>
       </div>
 
-      <h1 className="mt-4 text-[30px] leading-tight font-extrabold tracking-[-0.02em]">{t("pause.end.title")}</h1>
-      <p className="mt-2 max-w-xs text-[0.9375rem] leading-snug text-muted-foreground">
+      <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-[-0.02em]">{t("pause.end.title")}</h1>
+      <p className="mt-2 max-w-xs text-md leading-snug text-muted-foreground">
         {t("pause.end.body", { count: minutes })}
       </p>
 
-      <section aria-labelledby="pause-after-mood" className="mt-6 w-full rounded-[24px] bg-surface-mint p-4">
-        <h2 id="pause-after-mood" className="text-[0.9375rem] font-semibold">
+      <section aria-labelledby="pause-after-mood" className="mt-6 w-full rounded-3xl bg-surface-mint p-4">
+        <h2 id="pause-after-mood" className="text-md font-semibold">
           {t("pause.end.moodTitle")}
         </h2>
         <div className="mt-3 grid grid-cols-3 gap-2">

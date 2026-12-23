@@ -187,6 +187,14 @@ export const timer = {
   stepDone: "Étape terminée",
   sequenceFinished: "Routine terminée !",
   quitSequence: "Quitter la routine",
+  channelName: "Minuteur",
+  alarm: {
+    free: { title: "Le minuteur est terminé", body: "Un compagnon t'attend dans Tokō." },
+    step: { title: "Étape terminée", body: "Ouvre Tokō pour passer à la suite." },
+    routine: { title: "Routine terminée !", body: "Bravo à vous deux." },
+  },
+  rangLate: "Android a fait sonner le minuteur en retard.",
+  allowExact: "Autoriser l'alarme à l'heure",
   launchTimer: "Lancer le minuteur",
   companionNew: "Bravo, un nouveau compagnon est arrivé !",
   companionAgain: "Tu as retrouvé un compagnon !",
@@ -539,7 +547,6 @@ export const itemIconLabels: Record<ItemIconKey, string> = {
 
 export const nav = {
   labels: {
-    "nav.today": "Aujourd'hui",
     "nav.home": "Accueil",
     "nav.tracking": "Suivi",
     "nav.trackingShort": "Suivi",

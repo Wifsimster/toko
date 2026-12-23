@@ -17,7 +17,7 @@ import {
   shuffleQuestionOptions,
   type Callout,
 } from "../lib/barkley-content";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { BarkleyScene } from "../components/mo/barkley-scene";
 import {
   useBarkleySteps,
@@ -264,7 +264,7 @@ const makeStyles = (c: Palette) =>
     block: { gap: 8 },
     h2: { fontSize: 20, color: c.text, fontFamily: fonts.heading, letterSpacing: -0.5, marginTop: 4 },
     h3: { fontSize: 15, color: c.text, fontFamily: fonts.semibold },
-    body: { fontSize: 15, color: c.subtext, fontFamily: fonts.body, lineHeight: 22 },
+    body: { fontSize: 15, color: c.muted, fontFamily: fonts.body, lineHeight: 22 },
     scenarioTitle: { fontSize: 15, color: c.text, fontFamily: fonts.semibold },
     bulletRow: { flexDirection: "row", gap: 8 },
     bulletDot: { color: c.successFg, fontFamily: fonts.bold, fontSize: 15, lineHeight: 22 },
@@ -275,7 +275,7 @@ const makeStyles = (c: Palette) =>
     optBase: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       paddingHorizontal: 12,
       paddingVertical: 12,
       backgroundColor: c.bg,
@@ -288,7 +288,7 @@ const makeStyles = (c: Palette) =>
     correctRow: { flexDirection: "row", alignItems: "center", gap: 6 },
     correctText: { fontSize: 13, color: c.successFg, fontFamily: fonts.semibold },
     wrongText: { fontSize: 13, color: c.dangerFg, fontFamily: fonts.semibold },
-    explanation: { fontSize: 13, color: c.subtext, fontFamily: fonts.body, lineHeight: 19 },
+    explanation: { fontSize: 13, color: c.muted, fontFamily: fonts.body, lineHeight: 19 },
     retryBtn: { alignSelf: "flex-start", minHeight: 44, justifyContent: "center" },
     retryText: { fontSize: 14, color: c.brandStrong, fontFamily: fonts.semibold },
     resetRow: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 6, minHeight: 44 },

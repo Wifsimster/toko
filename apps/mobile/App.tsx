@@ -67,6 +67,7 @@ import {
 import { MOBILE_TAB_IDS } from "@focusflow/validators";
 import { COMPANION_MODE } from "./src/lib/config";
 import { useReminderSync } from "./src/hooks/use-reminder-sync";
+import { TimerProvider } from "./src/lib/timer-provider";
 import { hideNativeSplash, holdNativeSplash } from "./src/lib/splash";
 import { HomeScreen } from "./src/screens/HomeScreen";
 import { PauseScreen } from "./src/screens/PauseScreen";
@@ -446,15 +447,17 @@ function RootNavigator() {
   return (
     <ActiveChildProvider>
       <ReminderSync />
-      {COMPANION_MODE ? (
-        <CompanionTabs />
-      ) : (
-        <MobileTabsProvider>
-          <SetupWizardProvider>
-            <AuthedTabs />
-          </SetupWizardProvider>
-        </MobileTabsProvider>
-      )}
+      <TimerProvider>
+        {COMPANION_MODE ? (
+          <CompanionTabs />
+        ) : (
+          <MobileTabsProvider>
+            <SetupWizardProvider>
+              <AuthedTabs />
+            </SetupWizardProvider>
+          </MobileTabsProvider>
+        )}
+      </TimerProvider>
     </ActiveChildProvider>
   );
 }

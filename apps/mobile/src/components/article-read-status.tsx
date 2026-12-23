@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { articles as copy } from "../lib/copy";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { fonts } from "./ui";
 
 export function ArticleStatusBadge({ status }: { status?: ArticleReadStatus }) {
@@ -52,7 +52,7 @@ const makeStyles = (c: Palette) =>
       gap: 6,
       paddingHorizontal: 10,
       paddingVertical: 4,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,

@@ -12,7 +12,7 @@
 
 ## How to get to it (user POV)
 
-- « Aujourd'hui » dans la sidebar ou « Accueil » dans la barre d'onglets mobile.
+- « Accueil », dans la sidebar comme dans la barre d'onglets mobile.
 
 ## Driving it with control-toko
 

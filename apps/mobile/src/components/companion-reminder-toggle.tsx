@@ -3,7 +3,7 @@ import { StyleSheet, Switch, Text, View } from "react-native";
 import { Bell } from "lucide-react-native";
 
 import { Card, fonts } from "./ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import type { CompanionSlot } from "../lib/companion-slots";
 import { usePhoneReminderPrefs } from "../hooks/use-phone-reminders";
 import { usePreferences } from "../hooks/use-preferences";
@@ -51,7 +51,7 @@ export function CompanionReminderToggle({ slot }: { slot: CompanionSlot }) {
           value={enabled}
           onValueChange={onToggle}
           trackColor={{ false: c.border, true: c.brand }}
-          thumbColor="#fff"
+          thumbColor={c.card}
         />
       </View>
     </Card>
@@ -64,7 +64,7 @@ const makeStyles = (c: Palette) =>
     icon: {
       width: 36,
       height: 36,
-      borderRadius: 10,
+      borderRadius: radius.md,
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: c.bg,

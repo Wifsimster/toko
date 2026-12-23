@@ -15,7 +15,7 @@ import {
   useArticleToc,
   WelcomeIntro,
 } from "@/components/article/article-elements";
-import { getClusterTheme } from "@/components/article/article-cluster-theme";
+import { ArticleCard } from "@/components/article/article-card";
 import { withSectionScenes } from "@/components/article/article-section-scene";
 import { cn } from "@/lib/utils";
 import { parseISODate } from "@/lib/date";
@@ -46,7 +46,7 @@ export function ConnaissancesArticlePage() {
     <article className="mx-auto max-w-6xl">
       <Link
         to="/connaissances"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="mb-3 inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3.5" />
         {t("articles.backToList")}
@@ -124,41 +124,9 @@ export function ConnaissancesArticlePage() {
             {article.related
               .map((slug) => articles.find((a) => a.slug === slug))
               .filter((a): a is NonNullable<typeof a> => !!a)
-              .map((r) => {
-                const rTheme = getClusterTheme(r.cluster);
-                const RIcon = rTheme.icon;
-                return (
-                  <Link
-                    key={r.slug}
-                    to="/connaissances/$slug"
-                    params={{ slug: r.slug }}
-                    className="group"
-                  >
-                    <div className="flex h-full gap-3 rounded-lg border border-border/60 p-5 transition-all duration-300 hover:border-brand/20">
-                      <div
-                        className={cn(
-                          "flex size-9 shrink-0 items-center justify-center rounded-lg",
-                          rTheme.iconBg,
-                          rTheme.iconColor,
-                        )}
-                      >
-                        <RIcon className="size-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-brand-strong">
-                          {r.cluster}
-                        </p>
-                        <p className="mt-1 font-heading font-semibold leading-snug group-hover:text-brand-strong">
-                          {r.title}
-                        </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground line-clamp-2">
-                          {r.excerpt}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              .map((r) => (
+                <ArticleCard key={r.slug} article={r} to="/connaissances/$slug" />
+              ))}
           </div>
         </section>
       )}

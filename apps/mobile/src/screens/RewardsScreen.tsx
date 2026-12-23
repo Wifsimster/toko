@@ -14,7 +14,7 @@ import {
   SectionLabel,
   fonts,
 } from "../components/ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import {
   useBarkleyStars,
   useBarkleyTodayLogs,
@@ -156,7 +156,7 @@ export function RewardsScreen({ navigation, route }: RewardsProps) {
               >
                 <Card style={[styles.behaviorCard, done && styles.behaviorDone]}>
                   <View style={[styles.check, done && styles.checkDone]}>
-                    {done ? <Check size={16} color="#fff" strokeWidth={3} /> : null}
+                    {done ? <Check size={16} color={c.onPrimary} strokeWidth={3} /> : null}
                   </View>
                   <ItemIcon spec={iconFor({ label: b.name, emoji: b.icon, kind: "behavior" })} size={28} />
                   <Text style={[styles.behaviorName, done && styles.behaviorNameDone]}>
@@ -285,7 +285,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     hero: {
       backgroundColor: c.surfaceHoney,
-      borderRadius: 28,
+      borderRadius: radius.tile,
       padding: 18,
       gap: 4,
       overflow: "hidden",
@@ -299,15 +299,15 @@ const makeStyles = (c: Palette) =>
     goalText: { fontSize: 15, lineHeight: 21, fontFamily: fonts.medium, color: c.text },
     goalTrack: {
       height: 10,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.alertBorder,
       backgroundColor: c.card,
       overflow: "hidden",
     },
-    goalFill: { height: "100%", borderRadius: 999, backgroundColor: "#d8b865" },
+    goalFill: { height: "100%", borderRadius: radius.pill, backgroundColor: c.honey },
     heroLedger: { marginTop: 8, fontSize: 12, fontFamily: fonts.body, color: c.muted, paddingRight: 104 },
-    week: { fontSize: 14, fontFamily: fonts.medium, color: c.subtext },
+    week: { fontSize: 14, fontFamily: fonts.medium, color: c.muted },
     behaviorCard: { flexDirection: "row", alignItems: "center", gap: 12 },
     behaviorDone: { backgroundColor: c.successSurface, borderColor: c.successBorder },
     check: {
@@ -319,7 +319,7 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       justifyContent: "center",
     },
-    checkDone: { backgroundColor: c.success, borderColor: c.success },
+    checkDone: { backgroundColor: c.successFg, borderColor: c.successFg },
     behaviorName: { flex: 1, fontSize: 16, color: c.text, fontFamily: fonts.medium },
     behaviorNameDone: { color: c.successFg },
     pointsBadge: {
@@ -329,7 +329,7 @@ const makeStyles = (c: Palette) =>
       paddingHorizontal: 8,
       paddingVertical: 4,
       backgroundColor: c.tipSurface,
-      borderRadius: 8,
+      borderRadius: radius.sm,
     },
     pointsText: { fontSize: 13, fontFamily: fonts.semibold, color: c.tipFg },
     rewardCard: { gap: 10 },
@@ -350,7 +350,7 @@ const makeStyles = (c: Palette) =>
       gap: 8,
       flexWrap: "wrap",
     },
-    costText: { fontSize: 13, fontFamily: fonts.body, color: c.subtext },
+    costText: { fontSize: 13, fontFamily: fonts.body, color: c.muted },
     claimedBadge: {
       fontSize: 12,
       color: c.successFg,
@@ -358,11 +358,11 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.successSurface,
       paddingHorizontal: 6,
       paddingVertical: 2,
-      borderRadius: 6,
+      borderRadius: radius.sm,
     },
     claimButton: {
       backgroundColor: c.primary,
-      borderRadius: 10,
+      borderRadius: radius.md,
       paddingVertical: 12,
       alignItems: "center",
     },

@@ -23,12 +23,12 @@ export function PageHeader({
       <div className="min-w-0 space-y-1.5">
         <h1
           id="page-title"
-          className="font-heading text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground hyphens-auto [overflow-wrap:break-word] md:text-4xl"
+          className="font-heading text-3xl leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground hyphens-auto [overflow-wrap:break-word] md:text-4xl"
         >
           {title}
         </h1>
         {description && (
-          <p className="text-[0.9375rem] leading-snug text-muted-foreground md:text-base">
+          <p className="text-md leading-snug text-muted-foreground md:text-base">
             {description}
           </p>
         )}

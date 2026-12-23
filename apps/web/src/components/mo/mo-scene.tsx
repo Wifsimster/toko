@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { MoIcon, MoPlacement, MoScene as MoSceneData } from "@focusflow/mo";
 import { sceneMotionTracks, type SceneMotionTrack } from "@focusflow/mo/motion";
+import { GARDEN_INK } from "@focusflow/mo/garden";
 import { cn } from "@/lib/utils";
 import { MoPaths } from "./mo";
 import { MotionTracks, MovingMoPaths, useSceneMotion } from "./scene-motion";
@@ -43,8 +44,7 @@ function PlacedMo({
   );
 }
 
-const INK = "#1E2A2E";
-const ink = (fill: string | undefined) => (fill === INK ? "currentColor" : fill);
+const ink = (fill: string | undefined) => (fill === GARDEN_INK ? "currentColor" : fill);
 
 export function MoScene({
   scene,

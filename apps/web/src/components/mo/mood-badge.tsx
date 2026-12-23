@@ -5,7 +5,7 @@ import { PARENT_MOOD_FACES, type MoodScore } from "./parent-mood-faces";
 
 const SIZES = {
   sm: { mo: 32, box: "min-h-11 gap-2 rounded-xl py-1 pr-3 text-sm", padMo: "pl-1.5", padText: "pl-3" },
-  md: { mo: 44, box: "min-h-14 gap-3 rounded-2xl py-1.5 pr-4 text-[0.9375rem]", padMo: "pl-2", padText: "pl-4" },
+  md: { mo: 44, box: "min-h-14 gap-3 rounded-2xl py-1.5 pr-4 text-md", padMo: "pl-2", padText: "pl-4" },
 } as const;
 
 type MoodBadgeProps = {

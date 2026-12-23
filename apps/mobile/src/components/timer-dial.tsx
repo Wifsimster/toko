@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { dialBackgroundArt } from "@focusflow/mo/child";
 
+import { colors } from "../lib/theme";
 import { ArtPaths } from "./mo/art";
 
 const CENTER = 60;
@@ -10,7 +11,6 @@ const R = 46;
 const TRACK = 10;
 const OUTLINE = 2.2;
 const CIRCUMFERENCE = 2 * Math.PI * R;
-const INK = "#1E2A2E";
 
 export function TimerDial({
   size,
@@ -46,7 +46,7 @@ export function TimerDial({
           <ArtPaths art={dialBackgroundArt} />
           {p > 0 ? (
             <>
-              <Circle {...arc} stroke={INK} strokeWidth={TRACK + OUTLINE} />
+              <Circle {...arc} stroke={colors.text} strokeWidth={TRACK + OUTLINE} />
               <Circle {...arc} stroke={color} strokeWidth={TRACK - OUTLINE} />
             </>
           ) : null}

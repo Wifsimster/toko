@@ -40,7 +40,7 @@ export function LexiqueBrowser({ articleRoute, title, subtitle }: LexiqueBrowser
 
   return (
     <div>
-      <header className="overflow-hidden rounded-[2rem] bg-surface-lavender px-6 py-8 sm:px-10 sm:py-10">
+      <header className="overflow-hidden rounded-hero bg-surface-lavender px-6 py-8 sm:px-10 sm:py-10">
         <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:gap-8">
           <div className="min-w-0 flex-1">
             <h1 className="font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl">
@@ -135,7 +135,7 @@ export function LexiqueBrowser({ articleRoute, title, subtitle }: LexiqueBrowser
                 {section.entries.map((entry) => (
                   <article
                     key={entry.term}
-                    className="flex flex-col rounded-[1.5rem] bg-card p-5 ring-1 ring-foreground/10"
+                    className="flex flex-col rounded-3xl bg-card p-5 ring-1 ring-foreground/10"
                   >
                     <span
                       className={cn(
@@ -157,7 +157,7 @@ export function LexiqueBrowser({ articleRoute, title, subtitle }: LexiqueBrowser
                       <Link
                         to={articleRoute}
                         params={{ slug: entry.relatedSlug }}
-                        className="mt-auto inline-flex items-center gap-1 self-start pt-4 text-sm font-semibold text-brand-strong hover:underline"
+                        className="mt-auto inline-flex min-h-11 items-center gap-1 self-start pt-2 text-sm font-semibold text-brand-strong hover:underline"
                       >
                         En savoir plus
                         <ArrowRight className="size-3.5" />

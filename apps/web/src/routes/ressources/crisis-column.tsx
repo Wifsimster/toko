@@ -1,7 +1,7 @@
 const borderColors = {
-  red: "border-t-red-400 print:border-t-red-500",
-  green: "border-t-emerald-400 print:border-t-emerald-500",
-  amber: "border-t-amber-400 print:border-t-amber-500",
+  red: "border-t-status-danger",
+  green: "border-t-status-success",
+  amber: "border-t-status-warning",
 };
 
 export function CrisisColumn({
@@ -27,12 +27,12 @@ export function CrisisColumn({
         <span className="flex size-6 items-center justify-center rounded-full bg-foreground/10 text-xs font-bold">
           {number}
         </span>
-        <h3 className="font-heading text-sm font-semibold leading-tight">
+        <h2 className="font-heading text-sm font-semibold leading-tight">
           {title}
-        </h3>
+        </h2>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p>
-      <p className="mt-2 text-3xs italic text-muted-foreground/70">
+      <p className="mt-2 text-2xs italic text-muted-foreground">
         {hint}
       </p>
       <div className="mt-3 space-y-3">

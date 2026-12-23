@@ -15,6 +15,7 @@ import {
   Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import {
   QUESTIONNAIRE_IDS,
   QUESTIONNAIRES,
@@ -214,7 +215,7 @@ export function QuizResult({ parcours, answers, onRestart }: QuizResultProps) {
                       <p className="text-muted-foreground">
                         {i + 1}. {plain(pick(item.text, lang))}
                       </p>
-                      <p className="text-xs text-muted-foreground/80">
+                      <p className="text-xs text-muted-foreground">
                         {t("quiz.result.officialItem")} {pick(item.official, lang)}
                       </p>
                       <p className={`mt-0.5 font-medium ${positive ? "text-brand-strong" : ""}`}>
@@ -261,11 +262,9 @@ export function QuizResult({ parcours, answers, onRestart }: QuizResultProps) {
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {parcours.audience === "child" ? t("quiz.result.tokoChild") : t("quiz.result.tokoSelf")}
         </p>
-        <Link to="/" data-umami-event="quiz-toko-click" data-umami-event-quiz={parcours.id}>
-          <Button variant="outline" className="mt-4 gap-1.5">
-            {t("quiz.result.tokoCta")}
-            <ArrowRight aria-hidden />
-          </Button>
+        <Link to="/" data-umami-event="quiz-toko-click" data-umami-event-quiz={parcours.id} className={buttonVariants({ variant: "outline", className: "mt-4 gap-1.5" })}>
+          {t("quiz.result.tokoCta")}
+          <ArrowRight aria-hidden />
         </Link>
       </section>
 

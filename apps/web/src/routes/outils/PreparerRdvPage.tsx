@@ -75,7 +75,7 @@ export function PreparerRdvPage() {
   ];
 
   return (
-    <div className="outil-print min-h-dvh bg-background">
+    <main className="outil-print min-h-dvh bg-background">
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <ToolHero
           tile="bg-surface-mint"
@@ -172,7 +172,7 @@ export function PreparerRdvPage() {
       </div>
 
       <div className="fiche-doc mx-auto mt-4 max-w-3xl px-4 pb-10 sm:px-6">
-        <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
+        <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-heading text-2xl font-extrabold tracking-tight">Pour le rendez-vous</p>
@@ -206,7 +206,7 @@ export function PreparerRdvPage() {
       </div>
 
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pb-14 sm:px-6">
-        <div className="rounded-[1.75rem] bg-surface-mint p-6">
+        <div className="rounded-tile bg-surface-mint p-6">
           <p className="font-heading text-lg font-extrabold tracking-tight">Un rapport prêt pour chaque rendez-vous</p>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
             Notez la journée en 30 secondes dans Tokō : le rapport du médecin se prépare tout seul, tendances et traitement compris.
@@ -217,6 +217,6 @@ export function PreparerRdvPage() {
           </SignupCtaLink>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

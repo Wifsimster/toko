@@ -32,7 +32,7 @@ import {
   TIME_OF_DAY_LABELS,
   editRoutine as copy,
 } from "../lib/copy";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import {
   useDeleteRoutine,
   useRoutines,
@@ -300,7 +300,7 @@ export function EditRoutineScreen({ navigation, route }: EditRoutineProps) {
               accessibilityLabel="Monter l'étape"
               hitSlop={6}
             >
-              <ChevronUp size={20} color={c.subtext} />
+              <ChevronUp size={20} color={c.muted} />
             </Pressable>
             <Pressable
               onPress={() => moveStep(i, 1)}
@@ -313,7 +313,7 @@ export function EditRoutineScreen({ navigation, route }: EditRoutineProps) {
               accessibilityLabel="Descendre l'étape"
               hitSlop={6}
             >
-              <ChevronDown size={20} color={c.subtext} />
+              <ChevronDown size={20} color={c.muted} />
             </Pressable>
           </View>
         </Card>
@@ -354,7 +354,7 @@ const makeStyles = (c: Palette) =>
     input: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       paddingHorizontal: 12,
       paddingVertical: 10,
       fontSize: 15,
@@ -366,27 +366,28 @@ const makeStyles = (c: Palette) =>
     flex1: { flex: 1 },
     pills: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     pill: {
+      minHeight: 44,
+      justifyContent: "center",
       paddingHorizontal: 14,
-      paddingVertical: 8,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
     },
     pillOn: { backgroundColor: c.primary, borderColor: c.primary },
-    pillText: { color: c.subtext, fontFamily: fonts.medium, fontSize: 14 },
+    pillText: { color: c.muted, fontFamily: fonts.medium, fontSize: 14 },
     pillTextOn: { color: c.onPrimary, fontFamily: fonts.semibold },
     daysRow: { flexDirection: "row", gap: 8 },
     dayChip: {
       flex: 1,
       aspectRatio: 1,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       alignItems: "center",
       justifyContent: "center",
     },
     dayChipOn: { backgroundColor: c.primary, borderColor: c.primary },
-    dayText: { color: c.subtext, fontFamily: fonts.semibold, fontSize: 14 },
+    dayText: { color: c.muted, fontFamily: fonts.semibold, fontSize: 14 },
     dayTextOn: { color: c.onPrimary },
     hint: { fontSize: 12, color: c.muted, fontFamily: fonts.body },
     stepTop: { flexDirection: "row", alignItems: "center", gap: 8 },

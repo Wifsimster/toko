@@ -82,7 +82,7 @@ export function RoutinePage() {
   const title = `La routine du ${moment}${trimmed ? ` de ${trimmed}` : ""}`;
 
   return (
-    <div className="outil-print min-h-dvh bg-background">
+    <main className="outil-print min-h-dvh bg-background">
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <ToolHero
           tile="bg-surface-honey"
@@ -197,7 +197,7 @@ export function RoutinePage() {
       </div>
 
       <div className="fiche-doc mx-auto mt-4 max-w-3xl px-4 pb-10 sm:px-6">
-        <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
+        <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
           <div className="flex items-start justify-between gap-4">
             <p className="font-heading text-3xl font-extrabold tracking-tight">{title}</p>
             <BrandLogo className="size-8 shrink-0 rounded-lg" />
@@ -214,7 +214,7 @@ export function RoutinePage() {
                 {week && (
                   <span className="mt-3 flex flex-wrap justify-center gap-1 sm:gap-1.5" aria-hidden>
                     {WEEK.map((d, j) => (
-                      <span key={j} className="flex flex-col items-center gap-0.5 text-[0.65rem] font-semibold text-muted-foreground">
+                      <span key={j} className="flex flex-col items-center gap-0.5 text-2xs font-semibold text-muted-foreground">
                         {d}
                         <span className="size-4 rounded-md border-2 border-foreground/30 sm:size-5" />
                       </span>
@@ -230,7 +230,7 @@ export function RoutinePage() {
 
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pb-14 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10">
+          <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10">
             <p className="font-heading text-lg font-extrabold tracking-tight">Pourquoi des images ?</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Ce que les fonctions exécutives changent au quotidien, et pourquoi un repère visible aide plus qu'un rappel.
@@ -238,13 +238,13 @@ export function RoutinePage() {
             <Link
               to="/ressources/$slug"
               params={{ slug: "fonctions-executives-tdah-enfant" }}
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
+              className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
             >
               Lire l'article
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
-          <div className="rounded-[1.75rem] bg-surface-mint p-6">
+          <div className="rounded-tile bg-surface-mint p-6">
             <p className="font-heading text-lg font-extrabold tracking-tight">La routine sur la tablette</p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/80">
               Dans Tokō, la routine se suit étape par étape, avec un minuteur et des récompenses.
@@ -256,6 +256,6 @@ export function RoutinePage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

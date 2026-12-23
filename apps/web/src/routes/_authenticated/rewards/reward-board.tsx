@@ -137,13 +137,13 @@ export function RewardBoard({ childId }: { childId: string }) {
 
       <section
         aria-labelledby="reward-stars"
-        className="relative overflow-hidden rounded-[28px] border border-honey-border bg-surface-honey p-5"
+        className="relative overflow-hidden rounded-tile border border-honey-border bg-surface-honey p-5"
       >
         <Mo state="theme-recompenses" size={120} className="absolute right-2 bottom-1 sm:right-4" />
-        <p aria-hidden="true" className="font-hand text-[21px] leading-none font-semibold text-honey-foreground">
+        <p aria-hidden="true" className="font-hand text-note leading-none font-semibold text-honey-foreground">
           {t("rewards.heroKicker")}
         </p>
-        <h2 id="reward-stars" className="mt-1 flex items-center gap-2 text-[40px] leading-none font-extrabold tabular-nums">
+        <h2 id="reward-stars" className="mt-1 flex items-center gap-2 text-4xl leading-none font-extrabold tabular-nums">
           {availableStars}
           <Star className="size-8 fill-status-warning text-status-warning" aria-hidden="true" />
           <span className="sr-only">{t("rewards.starsAvailable", { count: availableStars })}</span>
@@ -153,7 +153,7 @@ export function RewardBoard({ childId }: { childId: string }) {
         </p>
         {goal && (
           <div className="mt-3 max-w-[calc(100%-8rem)]">
-            <p className="text-[0.9375rem] leading-snug">
+            <p className="text-md leading-snug">
               {goal.kind === "next"
                 ? t("rewards.goalNext", { count: goal.missing, name: goal.reward.name })
                 : t("rewards.goalReady", { name: goal.reward.name })}

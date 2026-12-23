@@ -19,7 +19,7 @@ export function PremiumControl({
   return (
     <div className="flex flex-col items-start gap-1.5">
       {user.premiumGranted ? (
-        <Badge variant="default">{t("adminUsers.premium.granted")}</Badge>
+        <Badge variant="brand">{t("adminUsers.premium.granted")}</Badge>
       ) : (
         <span className="text-xs text-muted-foreground">
           {t("adminUsers.premium.notGranted")}

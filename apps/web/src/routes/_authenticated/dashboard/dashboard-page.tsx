@@ -353,7 +353,7 @@ function KpiCard({
           <Icon className={`size-4 ${color}`} />
           {isInteractive && (
             <ChevronRight
-              className="size-3.5 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-brand-strong"
+              className="size-3.5 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-brand-strong"
               aria-hidden
             />
           )}

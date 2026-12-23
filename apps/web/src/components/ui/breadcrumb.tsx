@@ -34,7 +34,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
     <li
       data-slot="breadcrumb-item"
       className={cn(
-        "inline-flex min-w-0 items-center gap-1 last:shrink-0",
+        "inline-flex min-w-0 items-center gap-1 not-last:shrink-0",
         className
       )}
       {...props}

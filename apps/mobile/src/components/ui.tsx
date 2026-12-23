@@ -21,7 +21,7 @@ import { useBarOverlap } from "../lib/bar-overlap";
 import { useReduceMotion } from "../lib/reduce-motion";
 import { chainScrollHandlers, createThresholdWatcher } from "../lib/scroll-to-top";
 import { Mo } from "./mo/mo";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export { colors, useTheme, type Palette } from "../lib/theme";
 
@@ -616,16 +616,16 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       padding: 16,
       gap: 8,
     },
-    callout: { borderRadius: 14, borderWidth: 1, padding: 16, gap: 10 },
+    callout: { borderRadius: radius.lg, borderWidth: 1, padding: 16, gap: 10 },
     calloutHead: { flexDirection: "row", alignItems: "center", gap: 10 },
     calloutIcon: {
       width: 34,
       height: 34,
-      borderRadius: 10,
+      borderRadius: radius.md,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -642,7 +642,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 12,
+      borderRadius: radius.md,
       paddingVertical: 14,
       paddingHorizontal: 16,
       minHeight: 60,
@@ -664,18 +664,18 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       gap: 8,
     },
-    chevron: { fontSize: 22, color: c.chevron },
+    chevron: { fontSize: 22, color: c.muted },
     btn: {
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
       gap: 8,
-      borderRadius: 12,
+      borderRadius: radius.md,
       paddingVertical: 15,
       paddingHorizontal: 20,
       minHeight: 50,
     },
-    btnSm: { paddingVertical: 10, paddingHorizontal: 14, minHeight: 44, borderRadius: 10 },
+    btnSm: { paddingVertical: 10, paddingHorizontal: 14, minHeight: 44, borderRadius: radius.md },
     btnPrimary: { backgroundColor: c.primary },
     btnSecondary: { backgroundColor: "transparent", borderWidth: 1.5, borderColor: c.border },
     btnText: { fontSize: 16, fontFamily: fonts.semibold },
@@ -686,7 +686,7 @@ const makeStyles = (c: Palette) =>
     chip: {
       paddingHorizontal: 16,
       paddingVertical: 9,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -694,7 +694,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "center",
     },
     chipOn: { backgroundColor: c.primary, borderColor: c.primary },
-    chipText: { color: c.subtext, fontFamily: fonts.medium, fontSize: 14 },
+    chipText: { color: c.muted, fontFamily: fonts.medium, fontSize: 14 },
     chipTextOn: { color: c.onPrimary, fontFamily: fonts.semibold },
     search: {
       flexDirection: "row",
@@ -703,7 +703,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 12,
+      borderRadius: radius.md,
       paddingHorizontal: 14,
       paddingVertical: 10,
     },

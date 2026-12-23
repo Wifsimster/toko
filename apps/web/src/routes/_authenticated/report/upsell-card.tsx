@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCheckout } from "@/hooks/use-billing";
 
@@ -38,19 +39,17 @@ export function UpsellCard() {
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <Button
             size="lg"
-            className="gap-2 shadow-sm"
+            className="gap-2"
             onClick={() => checkout.mutate()}
             disabled={checkout.isPending}
           >
             Essayer Famille 14 jours gratuits
           </Button>
-          <Link to="/ressources">
-            <Button variant="outline" size="lg">
-              Lire les ressources gratuites
-            </Button>
+          <Link to="/ressources" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            Lire les ressources gratuites
           </Link>
         </div>
-        <p className="text-xs text-muted-foreground/80">
+        <p className="text-xs text-muted-foreground">
           Sans carte bancaire pendant l'essai · Annulable en 1 clic
         </p>
       </CardContent>

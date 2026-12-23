@@ -106,7 +106,7 @@ export function MenuBarScreen({ navigation }: MenuBarProps) {
 
 const makeStyles = (c: Palette) =>
   StyleSheet.create({
-    intro: { fontSize: 15, lineHeight: 21, color: c.subtext, fontFamily: fonts.body },
+    intro: { fontSize: 15, lineHeight: 21, color: c.muted, fontFamily: fonts.body },
     note: { fontSize: 14, lineHeight: 20, color: c.muted, fontFamily: fonts.body },
     saved: { fontSize: 14, color: c.successFg, fontFamily: fonts.semibold },
   });

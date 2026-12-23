@@ -45,7 +45,32 @@ function sourcePaths() {
   return all;
 }
 
+function overflow(svg) {
+  const [x, y, w, h] = svg.match(/viewBox="([^"]*)"/)[1].split(" ").map(Number);
+  let worst = 0;
+  for (const [, d] of svg.matchAll(/<path\b[^>]*\sd="([^"]*)"/g)) {
+    for (const [cmd, ...n] of segments(d)) {
+      if (!"MLCSQT".includes(cmd)) continue;
+      const [px, py] = n.slice(-2);
+      worst = Math.max(worst, x - px, px - (x + w), y - py, py - (y + h));
+    }
+  }
+  return worst;
+}
+
 describe("génération des données de Mō", () => {
+  it.each(["mascotte", "compagnons", "pictos"])("aucun dessin de %s ne sort de son cadre", (dir) => {
+    const cut = readdirSync(join(SVG, dir))
+      .filter((f) => f.endsWith(".svg") && overflow(readFileSync(join(SVG, dir, f), "utf-8")) > 0)
+      .map((f) => `${dir}/${f}`);
+    expect(cut).toEqual([]);
+  });
+
+  it("aucune forme remplie n'est réduite à un point", () => {
+    const empty = sourcePaths().filter(({ d }) => segments(d).filter(([c]) => c !== "Z" && c !== "z").length < 3);
+    expect(empty).toEqual([]);
+  });
+
   it("src/generated correspond aux SVG de svg/", () => {
     expect(staleFiles()).toEqual([]);
   });

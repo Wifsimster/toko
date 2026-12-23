@@ -10,7 +10,7 @@ import {
   fonts,
 } from "../components/ui";
 import { addRoutine as copy } from "../lib/copy";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useActiveChild } from "../lib/active-child";
 import { useAdoptRoutineTemplate } from "../hooks/use-routines";
 import type { AddRoutineProps } from "../navigation/types";
@@ -90,7 +90,7 @@ export function AddRoutineScreen({ navigation, route }: AddRoutineProps) {
               <Text style={styles.name}>{t.title}</Text>
               <Text style={styles.meta}>{copy.steps(t.steps.length)}</Text>
             </View>
-            <ChevronRight size={22} color={c.chevron} />
+            <ChevronRight size={22} color={c.muted} />
           </Pressable>
         );
       })}
@@ -116,7 +116,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       paddingVertical: 16,
       paddingHorizontal: 16,
       minHeight: 64,

@@ -44,6 +44,24 @@ async function decrypt(payload: string): Promise<string> {
   return aesjs.utils.utf8.fromBytes(ctr.decrypt(aesjs.utils.hex.toBytes(dataHex)));
 }
 
+export async function writeSecure(key: string, plaintext: string): Promise<void> {
+  await AsyncStorage.setItem(key, await encrypt(plaintext));
+}
+
+export async function readSecure(key: string): Promise<string | null> {
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    return raw ? await decrypt(raw) : null;
+  } catch {
+    await removeSecure(key);
+    return null;
+  }
+}
+
+export async function removeSecure(key: string): Promise<void> {
+  await AsyncStorage.removeItem(key).catch(() => undefined);
+}
+
 function throttle(fn: () => void, waitMs: number): () => void {
   let last = 0;
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -66,9 +84,7 @@ export function createSecurePersister(): Persister {
     const client = pending;
     if (!client) return;
     pending = null;
-    void encrypt(JSON.stringify(client))
-      .then((enc) => AsyncStorage.setItem(CACHE_KEY, enc))
-      .catch(() => undefined);
+    void writeSecure(CACHE_KEY, JSON.stringify(client)).catch(() => undefined);
   }, 1000);
 
   return {
@@ -77,17 +93,17 @@ export function createSecurePersister(): Persister {
       flush();
     },
     async restoreClient() {
+      const raw = await readSecure(CACHE_KEY);
+      if (!raw) return undefined;
       try {
-        const raw = await AsyncStorage.getItem(CACHE_KEY);
-        if (!raw) return undefined;
-        return JSON.parse(await decrypt(raw)) as PersistedClient;
+        return JSON.parse(raw) as PersistedClient;
       } catch {
-        await AsyncStorage.removeItem(CACHE_KEY).catch(() => undefined);
+        await removeSecure(CACHE_KEY);
         return undefined;
       }
     },
     async removeClient() {
-      await AsyncStorage.removeItem(CACHE_KEY).catch(() => undefined);
+      await removeSecure(CACHE_KEY);
     },
   };
 }

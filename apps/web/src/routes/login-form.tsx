@@ -83,7 +83,7 @@ export function LoginForm() {
           <Label htmlFor="login-password">{t("login.password")}</Label>
           <Link
             to="/forgot-password"
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             {t("login.forgotPassword")}
           </Link>

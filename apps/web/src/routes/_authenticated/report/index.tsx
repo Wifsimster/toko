@@ -170,14 +170,14 @@ function ReportPage() {
               <ArrowLeft className="size-3.5" />
               Carnet individuel
             </Button>
-            <h1 className="mt-2 font-heading text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground [overflow-wrap:break-word] md:text-4xl">
+            <h1 className="mt-2 font-heading text-3xl leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground [overflow-wrap:break-word] md:text-4xl">
               Carnet de consultation TDAH, consolidé
             </h1>
           </div>
           <Button
             size="lg"
             onClick={() => window.print()}
-            className="gap-2 shadow-sm"
+            className="gap-2"
           >
             Télécharger en PDF
           </Button>

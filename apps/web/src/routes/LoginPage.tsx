@@ -38,7 +38,7 @@ export function LoginPage() {
       <aside className="relative hidden overflow-hidden border-r border-border/60 bg-honey-surface lg:flex lg:flex-col lg:justify-between lg:p-12">
         <div className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-[radial-gradient(circle,oklch(0.85_0.09_75_/_0.35),transparent_70%)]" />
         <Link to="/" className="relative flex w-fit items-center gap-2">
-          <BrandLogo className="size-9 rounded-xl shadow-md shadow-brand/20" />
+          <BrandLogo className="size-9 rounded-xl" />
           <span className="font-wordmark text-xl font-semibold tracking-tight">Tokō</span>
         </Link>
 
@@ -74,7 +74,7 @@ export function LoginPage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_40%_at_50%_0%,oklch(0.85_0.08_75_/_0.10),transparent)] lg:hidden" />
         <Link
           to="/"
-          className="relative inline-flex w-fit items-center gap-1.5 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="relative inline-flex min-h-11 w-fit items-center gap-1.5 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           {t("login.backToHome")}
@@ -93,7 +93,7 @@ export function LoginPage() {
             <>
               <div className="text-center lg:text-left">
                 <InteractiveMo size={128} className="mx-auto mb-2 lg:hidden" />
-                <h1 className="font-heading text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground">
+                <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-foreground">
                   {mode === "register" ? t("login.registerHeading") : t("login.loginHeading")}
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

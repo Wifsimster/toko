@@ -415,7 +415,7 @@ function BarkleySection({ steps }: { steps: BarkleyStep[] | undefined }) {
               <div key={n} className="text-center">
                 <div
                   className={cn(
-                    "h-2.5 rounded-[3px]",
+                    "h-2.5 rounded-xs",
                     done.has(n) ? "bg-brand" : "border border-muted-foreground",
                   )}
                 />
@@ -502,7 +502,7 @@ export function ReportDocument({
     <article
       data-print-page={pageName}
       aria-label={`Rapport de suivi TDAH de ${childName}`}
-      className="report-document rounded-xl border border-border/60 bg-card p-4 shadow-sm sm:p-8"
+      className="report-document rounded-xl border border-border/60 bg-card p-4 sm:p-8"
     >
       <style>
         {reportPrintCss({

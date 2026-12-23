@@ -7,7 +7,7 @@ import { useInsights } from "../hooks/use-insights";
 import { insights as copy } from "../lib/copy";
 import { todayISO } from "../lib/date";
 import { readTrend } from "../lib/insight-reading";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export function TrendReadingCard({ childId }: { childId: string }) {
   const c = useTheme();
@@ -47,7 +47,7 @@ const makeStyles = (c: Palette) =>
       alignItems: "flex-end",
       gap: 6,
       backgroundColor: c.surfaceLavender,
-      borderRadius: 22,
+      borderRadius: radius.xl,
       paddingHorizontal: 16,
       paddingVertical: 14,
     },
@@ -61,6 +61,6 @@ const makeStyles = (c: Palette) =>
       letterSpacing: -0.2,
       color: c.text,
     },
-    hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.subtext, marginTop: 4 },
+    hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.muted, marginTop: 4 },
     mo: { marginBottom: -4 },
   });

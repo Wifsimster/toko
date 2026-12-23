@@ -24,7 +24,7 @@ import {
 } from "../hooks/use-crisis-list";
 import { confirmDelete, fonts } from "../components/ui";
 import { Mo } from "../components/mo/mo";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useBarOverlap } from "../lib/bar-overlap";
 import { backIfPushed } from "../navigation/tabs";
 import type { CrisisListProps } from "../navigation/types";
@@ -352,7 +352,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.surfacePeach,
       borderWidth: 1.5,
       borderColor: c.text,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       minHeight: 56,
       justifyContent: "center",
       paddingVertical: 14,
@@ -363,7 +363,7 @@ const makeStyles = (c: Palette) =>
       gap: 12,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 12,
+      borderRadius: radius.md,
       padding: 16,
       backgroundColor: c.card,
     },
@@ -372,7 +372,7 @@ const makeStyles = (c: Palette) =>
     emojiChip: {
       width: 44,
       height: 44,
-      borderRadius: 10,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       alignItems: "center",
@@ -382,7 +382,7 @@ const makeStyles = (c: Palette) =>
     input: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       padding: 12,
       fontSize: 15,
       fontFamily: fonts.body,
@@ -399,7 +399,7 @@ const makeStyles = (c: Palette) =>
     cancel: { color: c.muted, fontFamily: fonts.medium },
     button: {
       backgroundColor: c.primary,
-      borderRadius: 10,
+      borderRadius: radius.md,
       paddingHorizontal: 16,
       paddingVertical: 10,
       minHeight: 44,
@@ -415,7 +415,7 @@ const makeStyles = (c: Palette) =>
     tile: {
       flex: 1,
       minHeight: 112,
-      borderRadius: 20,
+      borderRadius: radius.xl,
       padding: 14,
       gap: 10,
       justifyContent: "space-between",
@@ -424,7 +424,7 @@ const makeStyles = (c: Palette) =>
     addTile: {
       borderWidth: 1.5,
       borderStyle: "dashed",
-      borderColor: c.chevron,
+      borderColor: c.muted,
       backgroundColor: "transparent",
       alignItems: "center",
       justifyContent: "center",
@@ -439,7 +439,7 @@ const makeStyles = (c: Palette) =>
       borderTopColor: c.border,
       paddingTop: 16,
     },
-    supportTitle: { fontSize: 15, fontFamily: fonts.semibold, color: c.subtext },
+    supportTitle: { fontSize: 15, fontFamily: fonts.semibold, color: c.muted },
     supportHit: { minHeight: 44, justifyContent: "center" },
     supportLink: { color: c.brandStrong, fontSize: 15, fontFamily: fonts.medium },
     crisisContainer: { flex: 1, backgroundColor: c.successSurface, padding: 24 },
@@ -458,7 +458,7 @@ const makeStyles = (c: Palette) =>
     navButton: {
       flex: 1,
       backgroundColor: c.card,
-      borderRadius: 12,
+      borderRadius: radius.md,
       paddingVertical: 16,
       alignItems: "center",
     },

@@ -17,16 +17,16 @@ export function MedicationTodayCard({ childId }: { childId: string }) {
     logMedication.mutate({ medicationId: med.id, childId, date: todayISO(), taken });
 
   return (
-    <section aria-labelledby="medication-today-title" className="relative overflow-hidden rounded-[28px] bg-surface-sky p-5">
+    <section aria-labelledby="medication-today-title" className="relative overflow-hidden rounded-tile bg-surface-sky p-5">
       <Mo state="theme-soins" size={112} className="absolute top-2 right-2 sm:right-4" />
-      <p aria-hidden="true" className="font-hand pr-28 text-[21px] leading-none font-semibold">
+      <p aria-hidden="true" className="font-hand pr-28 text-note leading-none font-semibold">
         {t("medications.today.kicker")}
       </p>
       {next ? (
         <>
           <h2
             id="medication-today-title"
-            className="mt-1 max-w-[calc(100%-7.5rem)] text-[23px] leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
+            className="mt-1 max-w-[calc(100%-7.5rem)] text-title leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
           >
             {next.name}
           </h2>
@@ -56,7 +56,7 @@ export function MedicationTodayCard({ childId }: { childId: string }) {
         </>
       ) : (
         <>
-          <h2 id="medication-today-title" className="mt-1 max-w-[calc(100%-7.5rem)] text-[23px] leading-[1.15] font-extrabold">
+          <h2 id="medication-today-title" className="mt-1 max-w-[calc(100%-7.5rem)] text-title leading-[1.15] font-extrabold">
             {t("medications.today.allDone")}
           </h2>
           <p className="mt-1 max-w-[calc(100%-7.5rem)] text-sm text-muted-foreground">{t("medications.today.allDoneHint")}</p>

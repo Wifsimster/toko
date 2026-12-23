@@ -47,7 +47,7 @@ export function QuizShell({ children, sharePath = "/quiz", immersive = false }: 
     <div className="flex min-h-dvh flex-col bg-background">
       <header className="sticky top-0 z-10 border-b border-border/60 bg-background/85 backdrop-blur print:hidden">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
-          <Link to="/quiz" className="flex items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring">
+          <Link to="/quiz" className="flex min-h-11 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring">
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Compass className="size-4.5" aria-hidden />
             </span>
@@ -95,7 +95,7 @@ export function QuizShell({ children, sharePath = "/quiz", immersive = false }: 
       <footer className={`border-t border-border/60 print:hidden ${immersive ? "hidden sm:block" : ""}`}>
         <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground">
           <span>{t("quiz.footer")}</span>
-          <Link to="/confidentialite" className="underline-offset-4 hover:underline">
+          <Link to="/confidentialite" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
             {t("quiz.footerPrivacy")}
           </Link>
         </div>

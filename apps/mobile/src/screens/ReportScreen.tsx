@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   fonts,
 } from "../components/ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useSendReportEmail, type ReportPeriod } from "../hooks/use-report";
 import { useInsights } from "../hooks/use-insights";
 import { useJournal } from "../hooks/use-journal";
@@ -276,7 +276,7 @@ const makeStyles = (c: Palette) =>
     infoBody: {
       fontSize: 14,
       fontFamily: fonts.body,
-      color: c.subtext,
+      color: c.muted,
       lineHeight: 21,
     },
     sectionLabel: {
@@ -291,7 +291,7 @@ const makeStyles = (c: Palette) =>
     avgBlock: { gap: 4, marginTop: 8 },
     avgTitle: { fontSize: 13, color: c.muted, fontFamily: fonts.semibold },
     avgRow: { flexDirection: "row", justifyContent: "space-between" },
-    avgLabel: { fontSize: 14, color: c.subtext, fontFamily: fonts.body },
+    avgLabel: { fontSize: 14, color: c.muted, fontFamily: fonts.body },
     avgValue: { fontSize: 14, color: c.text, fontFamily: fonts.semibold },
     questionsInput: { minHeight: 72, textAlignVertical: "top", marginTop: 8 },
     hint: {
@@ -309,7 +309,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "center",
       paddingHorizontal: 16,
       paddingVertical: 8,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
     },
@@ -318,7 +318,7 @@ const makeStyles = (c: Palette) =>
       borderColor: c.primary,
     },
     pillText: {
-      color: c.subtext,
+      color: c.muted,
       fontFamily: fonts.medium,
       fontSize: 14,
     },
@@ -329,7 +329,7 @@ const makeStyles = (c: Palette) =>
     input: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       padding: 12,
       fontSize: 16,
       fontFamily: fonts.body,
@@ -342,7 +342,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.successSurface,
       borderWidth: 1,
       borderColor: c.successBorder,
-      borderRadius: 10,
+      borderRadius: radius.md,
       padding: 14,
     },
     successText: {
@@ -365,7 +365,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "center",
       paddingVertical: 12,
       paddingHorizontal: 16,
-      borderRadius: 10,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.brand,
       alignItems: "center",

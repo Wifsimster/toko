@@ -43,7 +43,7 @@ Application web qui simplifie la gestion du quotidien avec ses enfants — pour 
 - **Liste de crise** — Activités apaisantes construites avec l'enfant, mode plein écran avec navigation par swipe pour être utilisée pendant les crises
 - **Programme Barkley** — Suivi des 10 étapes du programme d'entraînement parental (PEHP) avec quiz de validation
 - **Tableau de récompenses** — Suivi hebdomadaire de comportements, étoiles cumulatives et récompenses à débloquer
-- **Tableau de bord** — Vue synthétique avec série d'observance, humeur récente et graphique des symptômes sur semaine / mois / trimestre
+- **Accueil** — Vue synthétique avec série d'observance, humeur récente et graphique des symptômes sur semaine / mois / trimestre
 - **Multi-enfants** — Jusqu'à 3 profils enfants par compte parent (plan Famille)
 - **Base de connaissances** — Articles éducatifs sur le TDAH et sujets connexes pour les parents
 - **Conformité RGPD** — Export des données personnelles au format JSON et suppression de compte

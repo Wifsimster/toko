@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { gardenArt } from "@focusflow/mo/garden";
+import { GARDEN_LEAF, gardenArt } from "@focusflow/mo/garden";
 import { cn } from "@/lib/utils";
 
 export function GardenArt({
@@ -34,7 +34,7 @@ export function LeafIcon({ className }: { className?: string }) {
     <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-5", className)}>
       <path
         d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14z"
-        fill="#6E9E7C"
+        fill={GARDEN_LEAF}
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinejoin="round"

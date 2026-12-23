@@ -145,7 +145,7 @@ export function ShareDialogContent({
           <Button
             size="lg"
             onClick={handleNativeShare}
-            className="w-full gap-2 shadow-sm"
+            className="w-full gap-2"
           >
             <Share2 className="size-4" />
             {t("share.share")}

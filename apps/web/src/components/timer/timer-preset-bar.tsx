@@ -49,7 +49,7 @@ export function TimerPresetBar({
               aria-label={label}
               onClick={() => (speedUp ? onSetSeconds(sec) : onSetMinutes(sec / 60))}
               className={cn(
-                "min-h-11 flex-1 rounded-full text-[0.9375rem] font-semibold tabular-nums text-muted-foreground transition-colors",
+                "min-h-11 flex-1 rounded-full text-md font-semibold tabular-nums text-muted-foreground transition-colors",
                 active && "bg-primary text-primary-foreground"
               )}
             >
@@ -101,7 +101,7 @@ export function TimerPresetBar({
         <button
           type="button"
           onClick={onOpenCollection}
-          className="inline-flex items-center gap-1.5 rounded text-xs font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded text-xs font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           <PawPrint className="size-3.5" />
           {t("timer.collection.open")}

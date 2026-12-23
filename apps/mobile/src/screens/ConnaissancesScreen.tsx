@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Card, Screen, ScreenHeader, fonts } from "../components/ui";
 import { Picto } from "../components/mo/companion";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { featuredArticle, knowledgeArticles } from "../lib/knowledge";
 import { articleScene } from "../lib/mo-themes";
 import { SceneThumb } from "../components/mo/scene-thumb";
@@ -147,7 +147,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     intro: {
       backgroundColor: c.infoSurface,
-      borderRadius: 12,
+      borderRadius: radius.md,
       padding: 14,
       borderWidth: 1,
       borderColor: c.infoBorder,
@@ -169,12 +169,12 @@ const makeStyles = (c: Palette) =>
     featuredHeadText: { flex: 1, gap: 4 },
     featuredLabel: { color: c.brandStrong, fontFamily: fonts.semibold, fontSize: 13 },
     featuredTitle: { fontSize: 19, color: c.text, fontFamily: fonts.heading, letterSpacing: -0.45 },
-    featuredExcerpt: { fontSize: 14, fontFamily: fonts.body, color: c.subtext, lineHeight: 20 },
+    featuredExcerpt: { fontSize: 14, fontFamily: fonts.body, color: c.muted, lineHeight: 20 },
     articleCard: { flexDirection: "row", alignItems: "flex-start", gap: 14 },
     articleBody: { flex: 1, gap: 4 },
     articleTitle: { fontSize: 16, fontFamily: fonts.semibold, color: c.text },
     metaRow: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
     readTime: { fontSize: 12, fontFamily: fonts.body, color: c.muted },
-    excerpt: { fontSize: 14, fontFamily: fonts.body, color: c.subtext, lineHeight: 20 },
+    excerpt: { fontSize: 14, fontFamily: fonts.body, color: c.muted, lineHeight: 20 },
     readMore: { color: c.brandStrong, fontFamily: fonts.semibold, fontSize: 14, marginTop: 2 },
   });

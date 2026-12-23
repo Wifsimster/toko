@@ -99,7 +99,7 @@ export function RoutineCard({
   };
 
   return (
-    <Card className={muted ? "opacity-70" : ""}>
+    <Card className={muted ? "bg-muted/40" : ""}>
       <CardHeader className="flex flex-row items-start justify-between gap-3 pb-3">
         <button
           type="button"
@@ -193,7 +193,7 @@ export function RoutineCard({
         id={`routine-body-${routine.id}`}
         className="space-y-3"
       >
-        {total > 0 && <Progress value={percent} />}
+        {total > 0 && <Progress value={percent} aria-label={routine.name} />}
         {expanded && canLaunchTimer && (
           <Button
             type="button"

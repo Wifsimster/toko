@@ -27,13 +27,13 @@ export function PlanDeCrisePage() {
     });
 
     return (
-        <div className="plan-de-crise-page min-h-dvh bg-background">
+        <main className="plan-de-crise-page min-h-dvh bg-background">
             <div className="plan-de-crise-controls border-b border-border/60 bg-background/95 backdrop-blur-sm">
                 <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 p-4">
                     <Link
                         to="/ressources/$slug"
                         params={{ slug: "crise-tdah-enfant-guide-complet" }}
-                        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                         <ArrowLeft className="size-3.5" />
                         Retour au guide
@@ -41,7 +41,7 @@ export function PlanDeCrisePage() {
                     <Button
                         size="default"
                         onClick={() => window.print()}
-                        className="gap-2 shadow-sm"
+                        className="gap-2"
                     >
                         <Printer className="size-4" />
                         Télécharger en PDF
@@ -181,6 +181,6 @@ export function PlanDeCrisePage() {
                     </p>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }

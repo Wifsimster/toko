@@ -4,8 +4,8 @@ import { useSeoHead } from "@/hooks/use-seo-head";
 import { PricingSection } from "@/components/landing/pricing-section";
 import { ThreeOffersSection } from "@/components/landing/three-offers-section";
 import { trackEventOnce } from "@/lib/analytics";
-import { TopNav } from "./tarifs-top-nav";
-import { Footer } from "./tarifs-footer";
+import { PublicTopNav } from "@/components/layout/public-top-nav";
+import { PublicFooter } from "@/components/layout/public-footer";
 
 const faq = [
   {
@@ -106,63 +106,63 @@ export function TarifsPage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <TopNav />
-
-      <section className="relative overflow-hidden border-b border-border/60">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,oklch(0.85_0.08_30_/_0.12),transparent)]" />
-        <div className="relative mx-auto max-w-3xl px-4 py-16 text-center lg:py-20">
-          <Badge
-            variant="outline"
-            className="mb-5 border-brand/20 bg-brand/5 text-xs font-medium text-brand-strong"
-          >
-            Tarifs
-          </Badge>
-          <h1 className="font-heading mx-auto max-w-2xl text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl">
-            Des tarifs simples, sans surprise.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Gratuit pour démarrer. 14 jours offerts sur Famille, sans carte
-            bancaire. Résiliable en un clic.
-          </p>
-        </div>
-      </section>
-
-      <ThreeOffersSection />
-
-      <PricingSection />
-
-      <section className="border-t border-border/60 bg-muted/20 py-16 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4">
-          <h2 className="text-center font-heading text-2xl font-extrabold tracking-tight lg:text-3xl">
-            Questions fréquentes
-          </h2>
-          <div className="mt-8 space-y-3">
-            {faq.map((item) => (
-              <details
-                key={item.question}
-                className="group rounded-lg border border-border/60 bg-card/60 px-4 py-3 open:bg-card/90"
-              >
-                <summary className="cursor-pointer list-none font-heading text-base font-semibold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-start justify-between gap-3">
-                    <span>{item.question}</span>
-                    <span
-                      aria-hidden
-                      className="mt-1 shrink-0 text-brand-strong transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
+      <PublicTopNav location="tarifs_nav" />
+      <main>
+        <section className="relative overflow-hidden border-b border-border/60">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,oklch(0.85_0.08_30_/_0.12),transparent)]" />
+          <div className="relative mx-auto max-w-3xl px-4 py-16 text-center lg:py-20">
+            <Badge
+              variant="outline"
+              className="mb-5 border-brand/20 bg-brand/5 text-xs font-medium text-brand-strong"
+            >
+              Tarifs
+            </Badge>
+            <h1 className="font-heading mx-auto max-w-2xl text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl">
+              Des tarifs simples, sans surprise.
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Gratuit pour démarrer. 14 jours offerts sur Famille, sans carte
+              bancaire. Résiliable en un clic.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Footer />
+        <ThreeOffersSection />
+
+        <PricingSection />
+
+        <section className="border-t border-border/60 bg-muted/20 py-16 lg:py-20">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 className="text-center font-heading text-2xl font-extrabold tracking-tight lg:text-3xl">
+              Questions fréquentes
+            </h2>
+            <div className="mt-8 space-y-3">
+              {faq.map((item) => (
+                <details
+                  key={item.question}
+                  className="group rounded-lg border border-border/60 bg-card/60 px-4 py-3 open:bg-card/90"
+                >
+                  <summary className="cursor-pointer list-none font-heading text-base font-semibold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+                    <span className="flex items-start justify-between gap-3">
+                      <span>{item.question}</span>
+                      <span
+                        aria-hidden
+                        className="mt-1 shrink-0 text-brand-strong transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <PublicFooter />
     </div>
   );
 }

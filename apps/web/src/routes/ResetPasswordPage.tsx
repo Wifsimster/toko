@@ -101,12 +101,12 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="relative flex min-h-dvh items-center justify-center bg-background px-4">
+    <main className="relative flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_40%,oklch(0.85_0.08_30_/_0.08),transparent)]" />
 
       <Link
         to="/login"
-        className="absolute left-4 top-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="absolute left-4 top-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
         {t("forgotPassword.backToLogin")}
@@ -186,7 +186,7 @@ export function ResetPasswordPage() {
                     {linkInvalid && (
                       <Link
                         to="/forgot-password"
-                        className="inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                       >
                         {t("resetPassword.requestNewLink")}
                       </Link>
@@ -207,6 +207,6 @@ export function ResetPasswordPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

@@ -17,7 +17,7 @@ import { sos as copy } from "../../lib/copy";
 import { iconFor } from "../../lib/icon-for";
 import { useActiveChild } from "../../lib/active-child";
 import { useReduceMotion } from "../../lib/reduce-motion";
-import { useTheme, type Palette } from "../../lib/theme";
+import { radius, useTheme, type Palette } from "../../lib/theme";
 import { useCrisisItems } from "../../hooks/use-crisis-list";
 import {
   breathCircleScale,
@@ -64,7 +64,7 @@ export function TechniqueChooser({ onSelect }: { onSelect: (technique: SosTechni
               <Text style={styles.techniqueTitle}>{copy.techniques[key].title}</Text>
               <Text style={styles.techniqueBody}>{copy.techniques[key].description}</Text>
             </View>
-            <ChevronRight size={20} color={c.chevron} />
+            <ChevronRight size={20} color={c.muted} />
           </Pressable>
         ))}
       </View>
@@ -204,7 +204,7 @@ const makeStyles = (c: Palette) =>
       gap: 14,
       padding: 18,
       minHeight: 44,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -232,7 +232,7 @@ const makeStyles = (c: Palette) =>
       alignItems: "flex-start",
       gap: 14,
       padding: 16,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -252,7 +252,7 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       gap: 12,
       padding: 16,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -265,7 +265,7 @@ const makeStyles = (c: Palette) =>
       gap: 8,
       minHeight: 44,
       paddingHorizontal: 18,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,

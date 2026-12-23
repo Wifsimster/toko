@@ -118,7 +118,7 @@ export function OnboardingFlow() {
                   <button
                     type="button"
                     onClick={skip}
-                    className={cn("-mr-1 h-11 min-w-11 rounded-full px-2.5 text-[15px] font-semibold", focusRing)}
+                    className={cn("-mr-1 h-11 min-w-11 rounded-full px-2.5 text-md font-semibold", focusRing)}
                   >
                     {t("onboarding.skip")}
                   </button>
@@ -189,7 +189,7 @@ export function OnboardingFlow() {
                         <label
                           key={m.id}
                           className={cn(
-                            "relative flex min-h-[146px] cursor-pointer flex-col items-center justify-end gap-1 rounded-[26px] px-2.5 pt-2 pb-3.5 text-center",
+                            "relative flex min-h-[146px] cursor-pointer flex-col items-center justify-end gap-1 rounded-3xl px-2.5 pt-2 pb-3.5 text-center",
                             m.surface,
                             checked && "ring-[2.5px] ring-foreground",
                             "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
@@ -205,7 +205,7 @@ export function OnboardingFlow() {
                           />
                           {checked && <CheckBadge />}
                           <Mo state={m.state} size={112} className="-mt-1 -mb-2" />
-                          <span className="text-[15px] leading-tight font-semibold [overflow-wrap:anywhere]">
+                          <span className="text-md leading-tight font-semibold [overflow-wrap:anywhere]">
                             {t(`onboarding.mood.options.${m.id}`)}
                           </span>
                         </label>
@@ -256,7 +256,7 @@ export function OnboardingFlow() {
                             <span className="text-base font-bold [overflow-wrap:anywhere]">
                               {t(`onboarding.goal.options.${g.id}.title`)}
                             </span>
-                            <span className="text-[13.5px] leading-snug text-muted-foreground [overflow-wrap:anywhere]">
+                            <span className="text-sm leading-snug text-muted-foreground [overflow-wrap:anywhere]">
                               {t(`onboarding.goal.options.${g.id}.body`)}
                             </span>
                           </span>
@@ -293,12 +293,12 @@ export function OnboardingFlow() {
                 />
                 <ul
                   aria-label={t("onboarding.meet.legendLabel")}
-                  className="mt-4 flex flex-wrap justify-around gap-y-2 rounded-[22px] bg-card px-2 py-3 ring-1 ring-foreground/10"
+                  className="mt-4 flex flex-wrap justify-around gap-y-2 rounded-2xl bg-card px-2 py-3 ring-1 ring-foreground/10"
                 >
                   {(["calme", "trop-plein", "fatigue", "fierte"] as const).map((s) => (
                     <li key={s} className="flex min-w-16 flex-col items-center">
                       <Mo state={s} size={52} />
-                      <span className="text-[13px] font-semibold text-muted-foreground">
+                      <span className="text-sm font-semibold text-muted-foreground">
                         {t(`onboarding.meet.legend.${s}`)}
                       </span>
                     </li>
@@ -324,7 +324,7 @@ export function OnboardingFlow() {
                         {t(`onboarding.plans.${plan}.title`)}
                       </h2>
                       <p className="text-sm font-semibold text-brand-strong">{t(`onboarding.plans.${plan}.price`)}</p>
-                      <ul className="mt-3 space-y-1.5 text-[15px]">
+                      <ul className="mt-3 space-y-1.5 text-md">
                         {([1, 2, 3, 4] as const).map((n) => (
                           <li key={n} className="flex items-start gap-2">
                             <Check className="mt-0.5 size-4 shrink-0 text-brand-strong" aria-hidden="true" />
@@ -362,7 +362,7 @@ export function OnboardingFlow() {
                           type="button"
                           onClick={() => close()}
                           className={cn(
-                            "mx-auto h-11 rounded-full px-4 text-[15px] font-semibold text-muted-foreground",
+                            "mx-auto h-11 rounded-full px-4 text-md font-semibold text-muted-foreground",
                             focusRing
                           )}
                         >
@@ -437,7 +437,7 @@ function PrimaryButton({ children, onClick }: { children: ReactNode; onClick: ()
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-[17px] font-semibold text-primary-foreground transition-transform active:scale-[0.99]",
+        "flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-3 text-lg font-semibold text-primary-foreground transition-transform active:scale-[0.99]",
         focusRing
       )}
     >

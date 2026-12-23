@@ -202,7 +202,7 @@ export function QuizRunner({ id }: { id: ParcoursId }) {
               <Badge variant="outline" className="self-start">
                 {parcours.audience === "self" ? t("quiz.intro.forSelf") : t("quiz.intro.forChild")}
               </Badge>
-              <h1 className="font-heading mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-3xl">
+              <h1 className="font-heading mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-3xl">
                 {pick(parcours.title, lang)}
               </h1>
               <p className="mt-2 text-base text-muted-foreground">{pick(parcours.subtitle, lang)}</p>
@@ -330,7 +330,7 @@ export function QuizRunner({ id }: { id: ParcoursId }) {
                     <h2
                       ref={headingRef}
                       tabIndex={-1}
-                      className="mt-1.5 text-[1.15rem] font-extrabold leading-snug outline-none min-[400px]:text-xl sm:mt-2 sm:text-2xl"
+                      className="mt-1.5 text-lg font-extrabold leading-snug outline-none min-[400px]:text-xl sm:mt-2 sm:text-2xl"
                     >
                       {highlightParts(pick(current.item.text, lang)).map((part, i) =>
                         part.mark ? (

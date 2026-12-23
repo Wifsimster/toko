@@ -62,7 +62,7 @@ export function OneThingCard() {
     <section aria-labelledby="one-thing-title" className="space-y-3">
       <div
         className={cn(
-          "relative overflow-hidden rounded-[28px] p-5",
+          "relative overflow-hidden rounded-tile p-5",
           next ? "bg-surface-mint" : "bg-surface-honey"
         )}
       >
@@ -71,12 +71,12 @@ export function OneThingCard() {
           size={104}
           className="absolute top-2 right-2 sm:top-3 sm:right-4"
         />
-        <p aria-hidden="true" className="font-hand pr-24 text-[21px] leading-none font-semibold">
+        <p aria-hidden="true" className="font-hand pr-24 text-note leading-none font-semibold">
           {t("dashboard.oneThing.kicker")}
         </p>
         <h2
           id="one-thing-title"
-          className="mt-1 max-w-[calc(100%-6.5rem)] text-[23px] leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
+          className="mt-1 max-w-[calc(100%-6.5rem)] text-title leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
         >
           {next
             ? t(`dashboard.oneThing.${next.key}.title`, { name })
@@ -98,7 +98,7 @@ export function OneThingCard() {
 
       {later.length > 0 && (
         <div>
-          <h3 className="mx-1 mb-2 text-[13.5px] font-semibold text-muted-foreground">
+          <h3 className="mx-1 mb-2 text-sm font-semibold text-muted-foreground">
             {t("dashboard.oneThing.later")}
           </h3>
           <ul className="space-y-2">
@@ -106,7 +106,7 @@ export function OneThingCard() {
               <li key={item.key}>
                 <Link
                   to={item.to}
-                  className="group flex min-h-14 items-center gap-3 rounded-[22px] bg-card px-4 py-2 text-sm ring-1 ring-foreground/10 transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring"
+                  className="group flex min-h-14 items-center gap-3 rounded-2xl bg-card px-4 py-2 text-sm ring-1 ring-foreground/10 transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   {item.done ? (
                     <CheckCircle2 className="size-[18px] shrink-0 text-success-foreground" aria-hidden="true" />

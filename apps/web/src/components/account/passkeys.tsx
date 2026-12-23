@@ -121,10 +121,10 @@ export function PasskeysSection() {
   return (
     <section className="space-y-3">
       <header className="space-y-0.5">
-        <h3 className="text-sm font-semibold inline-flex items-center gap-2">
+        <h2 className="text-sm font-semibold inline-flex items-center gap-2">
           <Fingerprint className="size-4" />
           {t("security.passkeys.title")}
-        </h3>
+        </h2>
         <p className="text-xs text-muted-foreground">
           {t("security.passkeys.help")}
         </p>

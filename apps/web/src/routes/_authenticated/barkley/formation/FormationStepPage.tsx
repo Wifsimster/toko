@@ -58,7 +58,7 @@ export function FormationStepPage() {
             <div className="space-y-4">
                 <Link
                     to="/barkley"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
                     <ArrowLeft className="size-3.5" />
                     {t("barkley.formation.backToProgram")}
@@ -73,7 +73,7 @@ export function FormationStepPage() {
             <div className="space-y-4">
                 <Link
                     to="/barkley"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
                     <ArrowLeft className="size-3.5" />
                     {t("barkley.formation.backToProgram")}
@@ -88,7 +88,7 @@ export function FormationStepPage() {
             <div className="space-y-4">
                 <Link
                     to="/barkley"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
                     <ArrowLeft className="size-3.5" />
                     {t("barkley.formation.backToProgram")}
@@ -103,7 +103,7 @@ export function FormationStepPage() {
             <div className="flex items-center justify-between">
                 <Link
                     to="/barkley"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
                     <ArrowLeft className="size-3.5" />
                     {t("barkley.formation.backToProgram")}
@@ -126,7 +126,7 @@ export function FormationStepPage() {
             </div>
 
             <Callout variant="info">
-                <p className="text-[0.9375rem] leading-6">
+                <p className="text-md leading-6">
                     {t("barkley.formation.disclaimer")}
                 </p>
             </Callout>

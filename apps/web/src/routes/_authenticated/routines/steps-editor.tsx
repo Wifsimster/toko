@@ -366,7 +366,7 @@ function SortableStepRow({
     <li
       ref={setNodeRef}
       style={style}
-      className="rounded-lg border bg-background p-2 shadow-sm"
+      className="rounded-lg border bg-background p-2"
       aria-label={t("routines.stepRowLabel", {
         position: index + 1,
         total,

@@ -7,7 +7,7 @@ import { Button, ErrorNote, fonts } from "./ui";
 import { MoodFace } from "./mo/mood-face";
 import { dayLog as copy } from "../lib/copy";
 import { DAY_CHOICES, type DayChoice, type WeekPill } from "../lib/day-log";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 const TILE_MO_SIZE = 40;
 
@@ -164,7 +164,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 20,
+      borderRadius: radius.xl,
       padding: 16,
       gap: 12,
     },
@@ -173,7 +173,7 @@ const makeStyles = (c: Palette) =>
     tile: {
       flex: 1,
       minHeight: 112,
-      borderRadius: 18,
+      borderRadius: radius.lg,
       borderWidth: 1.5,
       borderColor: "transparent",
       alignItems: "center",
@@ -197,7 +197,7 @@ const makeStyles = (c: Palette) =>
     tileLabel: { fontSize: 14, color: c.text, fontFamily: fonts.semibold, textAlign: "center" },
     refineHit: { minHeight: 44, justifyContent: "center", alignItems: "center" },
     refine: { color: c.brandStrong, fontSize: 15, fontFamily: fonts.medium },
-    doneTile: { borderRadius: 18, padding: 18, gap: 4, minHeight: 88, justifyContent: "center" },
+    doneTile: { borderRadius: radius.lg, padding: 18, gap: 4, minHeight: 88, justifyContent: "center" },
     doneLevel: { fontSize: 18, color: c.text, fontFamily: fonts.bold },
     doneText: { fontSize: 15, color: c.text, fontFamily: fonts.body },
     editBtn: { borderColor: c.text },
@@ -205,7 +205,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 20,
+      borderRadius: radius.xl,
       padding: 16,
       gap: 12,
     },
@@ -214,8 +214,8 @@ const makeStyles = (c: Palette) =>
     pillCol: { alignItems: "center", gap: 6, minWidth: 36 },
     pillDay: { fontSize: 13, color: c.muted, fontFamily: fonts.medium },
     pillDayToday: { color: c.text, fontFamily: fonts.bold },
-    pill: { width: 30, height: 30, borderRadius: 9 },
-    pillEmpty: { borderWidth: 1.5, borderStyle: "dashed", borderColor: c.chevron },
+    pill: { width: 30, height: 30, borderRadius: radius.sm },
+    pillEmpty: { borderWidth: 1.5, borderStyle: "dashed", borderColor: c.muted },
     pillFuture: { opacity: 0.45 },
     legend: { flexDirection: "row", gap: 14, flexWrap: "wrap" },
     legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },

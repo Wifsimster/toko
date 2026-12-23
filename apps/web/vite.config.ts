@@ -29,7 +29,7 @@ export default defineConfig({
       includeAssets: ["favicon.svg", "icon.svg"],
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
-        globIgnores: ["**/og/*.png", "**/articles/*", "visuals/**", "assets/mo/**"],
+        globIgnores: ["**/og/*.png", "**/articles/*", "assets/mo/**"],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: "/index.html",
@@ -37,7 +37,7 @@ export default defineConfig({
           /^\/api\//,
           /^\/discord\/?(?:\?|$)/,
           /^\/(?:robots\.txt|sitemap\.xml|llms\.txt)(?:\?|$)/,
-          /^\/(?:og|articles|visuals)\//,
+          /^\/(?:og|articles)\//,
         ],
         importScripts: ["push-sw.js"],
         runtimeCaching: [

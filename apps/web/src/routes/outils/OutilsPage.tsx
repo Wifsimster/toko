@@ -1,8 +1,8 @@
 import { Mo } from "@/components/mo/mo";
 import { OutilsGrid } from "@/components/outils/outils-grid";
 import { useSeoHead } from "@/hooks/use-seo-head";
-import { ResourcesIndexTopNav } from "../ressources/resources-index-top-nav";
-import { Footer } from "../ressources/footer";
+import { PublicTopNav } from "@/components/layout/public-top-nav";
+import { PublicFooter } from "@/components/layout/public-footer";
 
 const CANONICAL = "https://toko.battistella.ovh/outils";
 
@@ -16,9 +16,9 @@ export function OutilsPage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <ResourcesIndexTopNav />
+      <PublicTopNav location="ressources_nav" />
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
-        <header className="flex flex-col-reverse gap-4 rounded-[2rem] bg-surface-mint px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10">
+        <header className="flex flex-col-reverse gap-4 rounded-hero bg-surface-mint px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-strong">
               Gratuit · sans compte
@@ -35,14 +35,14 @@ export function OutilsPage() {
           <Mo state="guide" size={184} className="hidden sm:inline-block" />
         </header>
 
-        <OutilsGrid depuis="outils" className="mt-10" />
+        <OutilsGrid heading="h2" depuis="outils" className="mt-10" />
 
         <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
           Ces outils aident à observer et à préparer un rendez-vous. Ils ne
           posent pas de diagnostic et ne remplacent pas l'avis d'un médecin.
         </p>
       </main>
-      <Footer />
+      <PublicFooter />
     </div>
   );
 }

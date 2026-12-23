@@ -77,7 +77,7 @@ export function SymptomCard({
       title={dateLabel}
       meta={
         <>
-          <CreatedByLabel name={symptom.createdByName} className="mt-0 text-[0.8125rem]" />
+          <CreatedByLabel name={symptom.createdByName} className="mt-0 text-sm" />
           {symptom.context && (
             <span
               title={symptom.context}
@@ -197,7 +197,7 @@ export function SymptomCard({
         </dl>
       )}
 
-      <p className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
         <span
           className={cn(
             "inline-flex size-2 shrink-0 rounded-full",

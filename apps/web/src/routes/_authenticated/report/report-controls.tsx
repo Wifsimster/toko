@@ -69,15 +69,15 @@ export function ReportControls({
         <div>
           <Link
             to="/account"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             Retour à mon compte
           </Link>
-          <h1 className="mt-2 font-heading text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground [overflow-wrap:break-word] md:text-4xl">
+          <h1 className="mt-2 font-heading text-3xl leading-[1.1] font-extrabold tracking-[-0.025em] text-foreground [overflow-wrap:break-word] md:text-4xl">
             Carnet de consultation TDAH
           </h1>
-          <p className="mt-1.5 text-[0.9375rem] leading-snug text-muted-foreground md:text-base">
+          <p className="mt-1.5 text-md leading-snug text-muted-foreground md:text-base">
             {isActive
               ? "Aperçu ci-dessous · imprimez ou enregistrez en PDF via votre navigateur."
               : "À apporter à votre prochain rendez-vous · imprimez ou enregistrez en PDF via votre navigateur."}
@@ -87,7 +87,7 @@ export function ReportControls({
           size="lg"
           onClick={isActive ? onDownloadPdf : () => window.print()}
           disabled={pdfDownloading}
-          className="gap-2 shadow-sm self-start sm:self-auto"
+          className="gap-2 self-start sm:self-auto"
         >
           <Printer className="size-4" />
           {pdfDownloading ? "Génération…" : "Télécharger en PDF"}
@@ -101,7 +101,7 @@ export function ReportControls({
         <div
           role="tablist"
           aria-label="Sélection de la période du rapport"
-          className="flex flex-wrap rounded-lg border border-border/60 bg-background p-0.5 shadow-sm"
+          className="flex flex-wrap rounded-lg border border-border/60 bg-background p-0.5"
         >
           {PERIOD_OPTIONS_LOCAL.map((opt) => {
             const locked = !isActive && opt.value === "quarter";
@@ -122,7 +122,7 @@ export function ReportControls({
                 className={
                   "rounded-md px-3 py-2.5 md:py-1.5 text-sm font-medium transition-colors inline-flex items-center gap-1.5 " +
                   (period === opt.value
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground")
                 }
               >
@@ -146,7 +146,7 @@ export function ReportControls({
             className={
               "rounded-md px-3 py-2.5 md:py-1.5 text-sm font-medium transition-colors inline-flex items-center gap-1.5 " +
               (period === "custom"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground")
             }
           >
@@ -224,7 +224,7 @@ export function ReportControls({
           rows={3}
           className="resize-none"
         />
-        <p className="text-xs text-muted-foreground/80">
+        <p className="text-xs text-muted-foreground">
           Sauvegardé automatiquement dans votre navigateur, pour cet enfant.
         </p>
       </div>
@@ -259,7 +259,7 @@ export function ReportControls({
               {emailSent ? "Envoyé !" : emailSending ? "Envoi…" : "Envoyer"}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground/80">
+          <p className="text-xs text-muted-foreground">
             Le rapport sera envoyé en pièce jointe HTML au médecin.
           </p>
         </div>

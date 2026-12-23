@@ -90,10 +90,10 @@ export default function PausePage() {
         </Link>
       </div>
 
-      <h1 className="mt-4 text-[30px] leading-tight font-extrabold tracking-[-0.02em]" aria-live="polite">
+      <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-[-0.02em]" aria-live="polite">
         {running ? t(`pause.phases.${phase}`) : t("pause.paused")}
       </h1>
-      <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+      <p className="mt-1 text-md text-muted-foreground">
         {running ? t(`pause.phaseHints.${phase}`) : t("pause.pausedHint")}
       </p>
 
@@ -113,11 +113,11 @@ export default function PausePage() {
         />
       </div>
 
-      <p aria-hidden="true" className="font-hand mt-4 text-[23px] leading-none font-semibold text-brand-strong">
+      <p aria-hidden="true" className="font-hand mt-4 text-title leading-none font-semibold text-brand-strong">
         {t("pause.note")}
       </p>
       <p
-        className="mt-2 text-[46px] leading-none font-extrabold tabular-nums"
+        className="mt-2 text-5xl leading-none font-extrabold tabular-nums"
         role="timer"
         aria-label={t("pause.remaining", { time: formatCountdown(remainingMs) })}
       >

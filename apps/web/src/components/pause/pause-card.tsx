@@ -15,19 +15,19 @@ export function PauseCard({ primary = false }: { primary?: boolean }) {
     <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <section
         aria-labelledby="pause-card-title"
-        className="relative overflow-hidden rounded-[28px] bg-surface-mint p-5"
+        className="relative overflow-hidden rounded-tile bg-surface-mint p-5"
       >
         <Mo state="calme" size={104} className="absolute top-2 right-2 sm:top-3 sm:right-4" />
-        <p aria-hidden="true" className="font-hand pr-28 text-[21px] leading-none font-semibold">
+        <p aria-hidden="true" className="font-hand pr-28 text-note leading-none font-semibold">
           {t("pause.card.kicker")}
         </p>
         <h2
           id="pause-card-title"
-          className="mt-1 max-w-[calc(100%-7.5rem)] text-[23px] leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
+          className="mt-1 max-w-[calc(100%-7.5rem)] text-title leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]"
         >
           {t("pause.card.title")}
         </h2>
-        <p className="mt-2 max-w-[calc(100%-7.5rem)] text-[0.9375rem] leading-snug text-muted-foreground">
+        <p className="mt-2 max-w-[calc(100%-7.5rem)] text-md leading-snug text-muted-foreground">
           {t("pause.card.body")}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -48,10 +48,10 @@ export function PauseCard({ primary = false }: { primary?: boolean }) {
         </div>
       </section>
 
-      <section aria-labelledby="garden-card-title" className="rounded-[28px] border border-border bg-card p-5">
+      <section aria-labelledby="garden-card-title" className="rounded-tile border border-border bg-card p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id="garden-card-title" className="text-[0.9375rem] font-semibold">
+            <h2 id="garden-card-title" className="text-md font-semibold">
               {t("pause.garden.title")}
             </h2>
             <p className="text-sm text-muted-foreground">{t("pause.garden.cardBody")}</p>

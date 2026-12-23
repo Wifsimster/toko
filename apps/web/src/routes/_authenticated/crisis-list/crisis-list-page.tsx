@@ -225,10 +225,10 @@ export default function CrisisListPage() {
               <button
                 type="button"
                 onClick={openCreate}
-                className="flex min-h-32 flex-col items-center justify-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-border text-muted-foreground transition-colors hover:bg-muted"
+                className="flex min-h-32 flex-col items-center justify-center gap-1 rounded-2xl border-[1.5px] border-dashed border-border text-muted-foreground transition-colors hover:bg-muted"
               >
                 <Plus className="size-6" aria-hidden="true" />
-                <span className="text-[0.9375rem] font-bold">{t("crisis.addButton")}</span>
+                <span className="text-md font-bold">{t("crisis.addButton")}</span>
               </button>
             </div>
           </SortableContext>

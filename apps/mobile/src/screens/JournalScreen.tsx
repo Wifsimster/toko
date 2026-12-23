@@ -27,7 +27,7 @@ import {
 } from "../components/ui";
 import { HistoryLimitNotice } from "../components/history-limit-notice";
 import { Mo } from "../components/mo/mo";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import type { JournalProps } from "../navigation/types";
 import { backIfPushed } from "../navigation/tabs";
 
@@ -311,7 +311,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     quickCard: {
       backgroundColor: c.surfaceMint,
-      borderRadius: 20,
+      borderRadius: radius.xl,
       padding: 18,
       gap: 12,
     },
@@ -326,7 +326,7 @@ const makeStyles = (c: Palette) =>
     },
     quickInput: {
       minHeight: 76,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       padding: 12,
       fontSize: 15,
       textAlignVertical: "top",
@@ -338,7 +338,7 @@ const makeStyles = (c: Palette) =>
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       paddingHorizontal: 14,
       paddingVertical: 6,
       minHeight: 44,
@@ -350,7 +350,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "space-between",
       gap: 12,
     },
-    quickHint: { flex: 1, fontSize: 20, color: c.subtext, fontFamily: fonts.hand },
+    quickHint: { flex: 1, fontSize: 20, color: c.muted, fontFamily: fonts.hand },
     moreHit: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
     more: { color: c.brandStrong, fontSize: 15, fontFamily: fonts.medium },
     victoryCard: { backgroundColor: c.surfaceHoney, borderColor: c.surfaceHoney },
@@ -358,7 +358,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 90,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       padding: 12,
       fontSize: 15,
       textAlignVertical: "top",
@@ -367,19 +367,19 @@ const makeStyles = (c: Palette) =>
       fontFamily: fonts.body,
     },
     formTitle: { fontSize: 16, fontFamily: fonts.semibold, color: c.text },
-    fieldLabel: { fontSize: 13, fontFamily: fonts.semibold, color: c.subtext },
+    fieldLabel: { fontSize: 13, fontFamily: fonts.semibold, color: c.muted },
     tagRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     tag: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       paddingHorizontal: 14,
       paddingVertical: 6,
       minHeight: 44,
       justifyContent: "center",
     },
     tagOn: { backgroundColor: c.primary, borderColor: c.primary },
-    tagText: { fontSize: 13, color: c.subtext, fontFamily: fonts.medium },
+    tagText: { fontSize: 13, color: c.muted, fontFamily: fonts.medium },
     tagTextOn: { color: c.onPrimary, fontFamily: fonts.semibold },
     composerActions: {
       flexDirection: "row",
@@ -409,9 +409,9 @@ const makeStyles = (c: Palette) =>
     cardText: { fontSize: 15, color: c.text, fontFamily: fonts.body, lineHeight: 22 },
     cardTag: {
       backgroundColor: c.secondary,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       paddingHorizontal: 10,
       paddingVertical: 4,
     },
-    cardTagText: { fontSize: 12, color: c.subtext, fontFamily: fonts.medium },
+    cardTagText: { fontSize: 12, color: c.muted, fontFamily: fonts.medium },
   });
