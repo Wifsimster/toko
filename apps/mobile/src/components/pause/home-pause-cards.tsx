@@ -6,7 +6,7 @@ import { fonts } from "../ui";
 import { Mo } from "../mo/mo";
 import { GardenWeekRow } from "./week-row";
 import { pause as copy } from "../../lib/copy";
-import { useTheme, type Palette } from "../../lib/theme";
+import { radius, useTheme, type Palette } from "../../lib/theme";
 import { useGarden } from "../../hooks/use-pauses";
 
 export function HomePauseCard({ onStart, primary = false }: { onStart: () => void; primary?: boolean }) {
@@ -75,7 +75,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     card: {
       backgroundColor: c.surfaceMint,
-      borderRadius: 22,
+      borderRadius: radius.xl,
       paddingHorizontal: 16,
       paddingTop: 14,
       paddingBottom: 14,
@@ -85,7 +85,7 @@ const makeStyles = (c: Palette) =>
     headText: { flex: 1, gap: 2 },
     note: { fontFamily: fonts.hand, fontSize: 19, color: c.text },
     title: { fontFamily: fonts.heading, fontSize: 21, lineHeight: 25, letterSpacing: -0.4, color: c.text },
-    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.subtext, marginTop: 2 },
+    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.muted, marginTop: 2 },
     actions: { flexDirection: "row", alignItems: "center", gap: 10 },
     start: {
       flex: 1,
@@ -94,7 +94,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "center",
       gap: 10,
       minHeight: 50,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.primary,
     },
     startSecondary: { backgroundColor: c.card, borderWidth: 1.5, borderColor: c.border },
@@ -103,7 +103,7 @@ const makeStyles = (c: Palette) =>
     chip: {
       minHeight: 36,
       paddingHorizontal: 14,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.card,
       justifyContent: "center",
     },
@@ -111,7 +111,7 @@ const makeStyles = (c: Palette) =>
     pressed: { opacity: 0.85 },
     garden: {
       backgroundColor: c.card,
-      borderRadius: 18,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       paddingHorizontal: 16,

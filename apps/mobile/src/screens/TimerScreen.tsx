@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import {
   Pressable,
   StyleSheet,
   Text,
-  Vibration,
   View,
   useWindowDimensions,
   type LayoutChangeEvent,
 } from "react-native";
-import { useAudioPlayer, setAudioModeAsync } from "expo-audio";
 import { ChevronRight, Pause, PawPrint, Play, RotateCcw } from "lucide-react-native";
 
 import { Button, Screen, ScreenHeader, fonts } from "../components/ui";
@@ -18,20 +17,19 @@ import { MoSays } from "../components/mo/mo-says";
 import { Picto } from "../components/mo/companion";
 import { TimerDial } from "../components/timer-dial";
 import { mo, timer as copy } from "../lib/copy";
-import { todayISO } from "../lib/date";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useActiveChild } from "../lib/active-child";
 import { useLastTimerDuration } from "../lib/last-timer-duration";
-import { pickCritter, type Critter } from "../lib/critters";
+import { critterById } from "../lib/critters";
+import { openExactAlarmSettings, setTimerOnScreen } from "../lib/notifications";
+import { useTimer } from "../lib/timer-provider";
+import { isLastStep, isRunning } from "../lib/timer-run";
 import { pictoForStep } from "../lib/icon-for";
-import { useCompleteStep } from "../hooks/use-routines";
-import { useRecordCompanion } from "../hooks/use-companions";
 import type { TimerProps } from "../navigation/types";
 import { backIfPushed } from "../navigation/tabs";
 
 const QUICK_MINUTES = [2, 5, 10] as const;
 const ALMOST_DONE_SEC = 10;
-const VIBRATION_PATTERN = [0, 400, 200, 400, 200, 600];
 
 const DIAL_MAX = 340;
 const DIAL_MIN = 150;
@@ -51,40 +49,51 @@ export function TimerScreen({ navigation, route }: TimerProps) {
   const styles = useMemo(() => makeStyles(c), [c]);
   const window = useWindowDimensions();
 
-  const seq = route.params?.sequence;
-  const completeStep = useCompleteStep();
+  const timer = useTimer();
+  const asked = route.params?.sequence;
+  const run =
+    asked && timer.run?.sequence?.routineId !== asked.routineId ? null : timer.run;
 
-  const activeChild = useActiveChild().active;
-  const childId = seq?.childId ?? activeChild?.id ?? "";
-  const childName = activeChild?.name ?? "";
-  const recordCompanion = useRecordCompanion(childId);
-
-  const finishSound = useAudioPlayer(require("../../assets/timer-done.wav"));
-  useEffect(() => {
-    setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
-  }, []);
-
-  const [revealed, setRevealed] = useState<Critter | null>(null);
-  const [revealNew, setRevealNew] = useState<boolean | undefined>(undefined);
-  const revealedRef = useRef(false);
-
-  const [stepIndex, setStepIndex] = useState(0);
-  const [finished, setFinished] = useState(false);
-
+  const seq = run ? run.sequence : asked;
+  const stepIndex = run?.stepIndex ?? 0;
   const seqStep = seq?.steps[stepIndex];
 
+  const activeChild = useActiveChild().active;
+  const childId = run?.childId ?? seq?.childId ?? activeChild?.id ?? "";
+  const childName = activeChild?.name ?? "";
+
   const lastDuration = useLastTimerDuration();
-  const [durationSec, setDurationSec] = useState(seqStep?.durationSec ?? 0);
-  const [remainingSec, setRemainingSec] = useState(seqStep?.durationSec ?? 0);
-  const [wheelReady, setWheelReady] = useState(false);
-  const [running, setRunning] = useState(false);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [wheelSec, setWheelSec] = useState<number | null>(null);
+  const chosenSec = wheelSec ?? lastDuration.initial ?? 0;
+  const wheelReady = timer.ready && lastDuration.initial !== undefined;
+
+  const durationSec = run?.durationSec ?? seqStep?.durationSec ?? chosenSec;
+  const remainingSec = run ? timer.remainingSec : durationSec;
+  const running = run !== null && isRunning(run);
+  const isFinished = run?.done ?? false;
+  const finished = !!seq && !!run && run.done && isLastStep(run);
+  const revealed = run?.critterId ? critterById(run.critterId) : undefined;
+  const revealNew = timer.companionNew;
+
+  useFocusEffect(
+    useCallback(() => {
+      setTimerOnScreen(true);
+      return () => setTimerOnScreen(false);
+    }, []),
+  );
+
+  const finishedRef = useRef(false);
+  const clearTimer = useRef(timer.clear);
   useEffect(() => {
-    if (seq || wheelReady || lastDuration.initial === undefined) return;
-    setDurationSec(lastDuration.initial);
-    setRemainingSec(lastDuration.initial);
-    setWheelReady(true);
-  }, [seq, wheelReady, lastDuration.initial]);
+    finishedRef.current = finished;
+    clearTimer.current = timer.clear;
+  }, [finished, timer.clear]);
+  useEffect(
+    () => () => {
+      if (finishedRef.current) clearTimer.current();
+    },
+    [],
+  );
 
   const [columnH, setColumnH] = useState(0);
   const [slot, setSlot] = useState({ w: 0, h: 0 });
@@ -102,118 +111,35 @@ export function TimerScreen({ navigation, route }: TimerProps) {
   );
   const wheelSize = wheelSizeFor(slot.h);
 
-  const clear = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => clear, [clear]);
-
-  const finishStep = useCallback(() => {
-    if (!seq || !seqStep) return;
-    completeStep.mutate({
-      childId: seq.childId,
-      routineId: seq.routineId,
-      stepId: seqStep.routineStepId,
-      date: todayISO(),
-    });
-    if (stepIndex >= seq.steps.length - 1) setFinished(true);
-  }, [seq, seqStep, stepIndex, completeStep]);
-
-  useEffect(() => {
-    if (!running) return;
-    intervalRef.current = setInterval(() => {
-      setRemainingSec((prev) => {
-        if (prev <= 1) {
-          clear();
-          setRunning(false);
-          Vibration.vibrate(VIBRATION_PATTERN);
-          finishSound.seekTo(0);
-          finishSound.play();
-          if (seq) finishStep();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return clear;
-  }, [running, clear, seq, finishStep, finishSound]);
-
-  const isFinished = durationSec > 0 && remainingSec === 0;
-  const setup = !seq && !running && remainingSec === durationSec && !revealed;
+  const setup = !seq && !run;
   const almostDone = running && remainingSec > 0 && remainingSec <= ALMOST_DONE_SEC;
   const progress = durationSec > 0 ? remainingSec / durationSec : 0;
   const stepCompleted = !!seq && isFinished;
 
-  function clearReveal() {
-    revealedRef.current = false;
-    setRevealed(null);
-    setRevealNew(undefined);
-  }
-
-  function selectDuration(sec: number) {
-    setDurationSec(sec);
-    setRemainingSec(sec);
-  }
-
   function start() {
     if (durationSec <= 0) return;
-    if (!seq) lastDuration.remember(durationSec);
-    clearReveal();
-    setRemainingSec(durationSec);
-    setRunning(true);
+    if (seq) {
+      timer.startStep(seq, stepIndex);
+      return;
+    }
+    setWheelSec(durationSec);
+    lastDuration.remember(durationSec);
+    timer.startFree(durationSec, childId);
   }
 
   function toggleRun() {
-    if (running) {
-      setRunning(false);
-    } else if ((isFinished && !seq) || remainingSec === durationSec) {
-      start();
-    } else {
-      setRunning(true);
-    }
+    if (running) timer.pause();
+    else if (run && !run.done) timer.resume();
+    else start();
   }
 
-  function reset() {
-    clear();
-    setRunning(false);
-    setRemainingSec(durationSec);
-    clearReveal();
-  }
-
-  function nextStep() {
-    if (!seq) return;
-    const next = stepIndex + 1;
-    if (next >= seq.steps.length) {
-      setFinished(true);
-      return;
-    }
-    clear();
-    const sec = seq.steps[next]!.durationSec;
-    setStepIndex(next);
-    setDurationSec(sec);
-    setRemainingSec(sec);
-    setRunning(true);
+  function quitSequence() {
+    if (run) timer.clear();
+    backIfPushed(navigation)?.();
   }
 
   const arcColor = isFinished ? c.success : almostDone ? c.danger : c.brand;
   const stepPicto = seqStep ? pictoForStep(seqStep.label, seqStep.emoji) : undefined;
-
-  useEffect(() => {
-    const done = seq ? finished : isFinished;
-    if (!done || revealedRef.current) return;
-    revealedRef.current = true;
-    const cr = pickCritter();
-    setRevealed(cr);
-    if (!childId) return;
-    recordCompanion.mutate(
-      { childId, animalId: cr.id },
-      { onSuccess: (data) => setRevealNew(!data.alreadyDiscovered) },
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seq, finished, isFinished, childId]);
 
   const goCollection = () =>
     navigation.navigate("CompanionCollection", { childId, childName });
@@ -221,7 +147,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
   if (seq && finished) {
     return (
       <Screen fit>
-        <ScreenHeader title={seq.name} onBack={() => navigation.goBack()} />
+        <ScreenHeader title={seq.name} onBack={backIfPushed(navigation)} />
         <View style={styles.finishWrap}>
           <Text style={styles.finishTitle}>{copy.sequenceFinished}</Text>
           {revealed ? (
@@ -238,7 +164,8 @@ export function TimerScreen({ navigation, route }: TimerProps) {
           ) : (
             <MoSays state="bravo" size={112} text={mo.bravo} moSide="below" />
           )}
-          <Button label={copy.quitSequence} variant="secondary" onPress={() => navigation.goBack()} />
+          {timer.rangLate ? <LateAlarm styles={styles} /> : null}
+          <Button label={copy.quitSequence} variant="secondary" onPress={quitSequence} />
         </View>
       </Screen>
     );
@@ -254,7 +181,9 @@ export function TimerScreen({ navigation, route }: TimerProps) {
       ? copy.almostDone
       : running
         ? copy.running
-        : copy.paused;
+        : run
+          ? copy.paused
+          : copy.ready;
 
   const centerSize = Math.round(dialSize * CENTER_RATIO);
 
@@ -276,7 +205,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
         <ScreenHeader
           kicker={seq ? copy.sequenceKicker(seq.name, stepIndex + 1, seq.steps.length) : undefined}
           title={seq ? seqStep?.label ?? seq.name : copy.title}
-          onBack={seq ? () => navigation.goBack() : backIfPushed(navigation)}
+          onBack={backIfPushed(navigation)}
           right={collectionLink}
         />
         {showDescription ? <Text style={styles.subtitle}>{copy.subtitle}</Text> : null}
@@ -284,7 +213,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
         <View style={styles.slot} onLayout={onSlotLayout}>
           {!measured ? null : setup ? (
             wheelReady ? (
-              <DurationWheel value={durationSec} onChange={selectDuration} size={wheelSize} />
+              <DurationWheel value={durationSec} onChange={setWheelSec} size={wheelSize} />
             ) : null
           ) : (
             <TimerDial size={dialSize} progress={progress} color={arcColor}>
@@ -313,7 +242,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
                   return (
                     <Pressable
                       key={m}
-                      onPress={() => selectDuration(sec)}
+                      onPress={() => setWheelSec(sec)}
                       style={[styles.segment, on && styles.segmentOn]}
                       accessibilityRole="radio"
                       accessibilityLabel={copy.presetLabel(m)}
@@ -347,7 +276,9 @@ export function TimerScreen({ navigation, route }: TimerProps) {
           )}
         </View>
 
-        {showMo ? (
+        {isFinished && timer.rangLate ? (
+          <LateAlarm styles={styles} />
+        ) : showMo ? (
           seq ? (
             <MoSays state="guide" size={MO_SIZE} text={mo.justThisOne} moSide="left" compact />
           ) : revealed ? (
@@ -362,7 +293,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
             <Button
               label={copy.quitSequence}
               variant="secondary"
-              onPress={() => navigation.goBack()}
+              onPress={quitSequence}
               style={styles.controlHalf}
             />
           ) : !setup ? (
@@ -370,15 +301,15 @@ export function TimerScreen({ navigation, route }: TimerProps) {
               label={copy.reset}
               variant="secondary"
               icon={<RotateCcw size={18} color={c.text} />}
-              onPress={reset}
+              onPress={timer.clear}
               style={styles.controlHalf}
             />
           ) : null}
           {stepCompleted && seq ? (
             <Button
-              label={stepIndex >= seq.steps.length - 1 ? copy.sequenceFinished : copy.nextStep}
+              label={copy.nextStep}
               icon={<ChevronRight size={18} color={c.onPrimary} />}
-              onPress={nextStep}
+              onPress={() => timer.startStep(seq, stepIndex + 1)}
               style={styles.controlHalf}
             />
           ) : (
@@ -388,7 +319,7 @@ export function TimerScreen({ navigation, route }: TimerProps) {
                   ? copy.pause
                   : isFinished && !seq
                     ? copy.restart
-                    : remainingSec < durationSec
+                    : run
                       ? copy.resume
                       : copy.start
               }
@@ -410,6 +341,17 @@ export function TimerScreen({ navigation, route }: TimerProps) {
   );
 }
 
+function LateAlarm({ styles }: { styles: ReturnType<typeof makeStyles> }) {
+  return (
+    <View style={styles.late}>
+      <Text style={styles.lateText}>{copy.rangLate}</Text>
+      <Pressable onPress={openExactAlarmSettings} style={styles.lateHit} accessibilityRole="button">
+        <Text style={styles.lateLink}>{copy.allowExact}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 const makeStyles = (c: Palette) =>
   StyleSheet.create({
     column: { flexGrow: 1, gap: 12 },
@@ -428,29 +370,26 @@ const makeStyles = (c: Palette) =>
       width: "100%",
       maxWidth: 320,
       padding: 4,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.mutedSurface,
     },
     segment: {
       flex: 1,
       minHeight: 44,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       alignItems: "center",
       justifyContent: "center",
     },
-    segmentOn: {
-      backgroundColor: c.card,
-      shadowColor: c.text,
-      shadowOpacity: 0.08,
-      shadowRadius: 2,
-      shadowOffset: { width: 0, height: 1 },
-      elevation: 1,
-    },
+    segmentOn: { backgroundColor: c.primary },
     segmentText: { color: c.muted, fontFamily: fonts.semibold, fontSize: 16, fontVariant: ["tabular-nums"] },
-    segmentTextOn: { color: c.text },
+    segmentTextOn: { color: c.onPrimary },
     unit: { fontSize: 12, lineHeight: 16, color: c.muted, fontFamily: fonts.body },
     time: { fontSize: 48, lineHeight: 56, color: c.text, fontFamily: fonts.bold, fontVariant: ["tabular-nums"] },
     status: { fontSize: 14, color: c.muted, fontFamily: fonts.medium, textAlign: "center" },
+    late: { alignItems: "center" },
+    lateText: { fontSize: 14, lineHeight: 20, color: c.muted, fontFamily: fonts.body, textAlign: "center" },
+    lateHit: { minHeight: 44, justifyContent: "center", paddingHorizontal: 12 },
+    lateLink: { fontSize: 14, color: c.brandStrong, fontFamily: fonts.semibold },
     controls: { flexDirection: "row", gap: 10 },
     controlHalf: { flex: 1, paddingHorizontal: 12 },
     collectionHit: {

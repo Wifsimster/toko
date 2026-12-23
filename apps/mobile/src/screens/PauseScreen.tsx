@@ -11,7 +11,7 @@ import { GardenPot } from "../components/pause/garden-pot";
 import { pause as copy } from "../lib/copy";
 import { todayISO } from "../lib/date";
 import { useReduceMotion } from "../lib/reduce-motion";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { breathCircleScale, breathLevelAt, breathPhaseAt, type BreathPhase } from "../lib/sos";
 import {
   PAUSE_DEFAULT_MINUTES,
@@ -280,7 +280,7 @@ const makeStyles = (c: Palette) =>
       borderRadius: CIRCLE_SIZE / 2,
       backgroundColor: c.surfaceMint,
       borderWidth: 2,
-      borderColor: "rgba(53, 136, 145, 0.25)",
+      borderColor: `${c.brand}40`,
     },
     moWrap: { transform: [{ translateY: -12 }] },
     note: { fontFamily: fonts.hand, fontSize: 22, color: c.text, textAlign: "center" },
@@ -296,19 +296,19 @@ const makeStyles = (c: Palette) =>
       flexDirection: "row",
       padding: 4,
       gap: 4,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.mutedSurface,
     },
     segment: {
       minHeight: 44,
       minWidth: 76,
       paddingHorizontal: 14,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       alignItems: "center",
       justifyContent: "center",
     },
     segmentOn: { backgroundColor: c.card, borderWidth: 1.5, borderColor: c.primary },
-    segmentText: { fontFamily: fonts.medium, fontSize: 15, color: c.subtext },
+    segmentText: { fontFamily: fonts.medium, fontSize: 15, color: c.muted },
     segmentTextOn: { fontFamily: fonts.semibold, color: c.text },
     toggle: {
       width: TOGGLE_SIZE,
@@ -321,11 +321,11 @@ const makeStyles = (c: Palette) =>
     pressed: { opacity: 0.85 },
     endArt: { flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 8 },
     endTitle: { fontFamily: fonts.heading, fontSize: 28, lineHeight: 34, color: c.text, textAlign: "center" },
-    endBody: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: c.subtext, textAlign: "center", maxWidth: 360 },
+    endBody: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: c.muted, textAlign: "center", maxWidth: 360 },
     moodCard: {
       alignSelf: "stretch",
       backgroundColor: c.surfaceMint,
-      borderRadius: 22,
+      borderRadius: radius.xl,
       padding: 16,
       gap: 12,
     },
@@ -335,7 +335,7 @@ const makeStyles = (c: Palette) =>
       flex: 1,
       minHeight: 72,
       paddingVertical: 8,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -344,9 +344,9 @@ const makeStyles = (c: Palette) =>
       gap: 4,
     },
     moodBtnOn: { borderColor: c.primary, borderWidth: 1.5 },
-    moodLabel: { fontFamily: fonts.medium, fontSize: 13, color: c.subtext, textAlign: "center" },
+    moodLabel: { fontFamily: fonts.medium, fontSize: 13, color: c.muted, textAlign: "center" },
     moodHint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.muted },
     endActions: { alignSelf: "stretch", gap: 8 },
-    ghost: { minHeight: 48, alignItems: "center", justifyContent: "center", borderRadius: 999 },
+    ghost: { minHeight: 48, alignItems: "center", justifyContent: "center", borderRadius: radius.pill },
     ghostText: { fontFamily: fonts.semibold, fontSize: 16, color: c.text },
   });

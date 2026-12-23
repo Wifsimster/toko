@@ -18,7 +18,7 @@ import {
   symptomForm as copy,
 } from "../lib/copy";
 import { todayISO } from "../lib/date";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import {
   useCreateSymptom,
   useDeleteSymptom,
@@ -270,26 +270,27 @@ const makeStyles = (c: Palette) =>
     pills: { flexDirection: "row", gap: 8 },
     pill: {
       flex: 1,
-      paddingVertical: 10,
-      borderRadius: 10,
+      minHeight: 44,
+      justifyContent: "center",
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       alignItems: "center",
     },
     pillOn: { backgroundColor: c.primary, borderColor: c.primary },
-    pillText: { color: c.subtext, fontFamily: fonts.medium, fontSize: 14 },
+    pillText: { color: c.muted, fontFamily: fonts.medium, fontSize: 14 },
     pillTextOn: { color: c.onPrimary, fontFamily: fonts.semibold },
     dim: { gap: 8, paddingVertical: 6 },
     dimHead: { flexDirection: "row", justifyContent: "space-between" },
     dimLabel: { fontSize: 15, color: c.text, fontFamily: fonts.medium },
     dimValue: { fontSize: 16, fontFamily: fonts.bold, fontVariant: ["tabular-nums"] },
     scale: { flexDirection: "row", gap: 4 },
-    cell: { flex: 1, height: 28, borderRadius: 6 },
+    cell: { flex: 1, height: 44, borderRadius: radius.sm },
     input: {
       minHeight: 80,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 10,
+      borderRadius: radius.md,
       padding: 12,
       fontSize: 15,
       textAlignVertical: "top",

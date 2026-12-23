@@ -20,6 +20,7 @@ import { Mo } from "../components/mo/mo";
 import { ResendVerification } from "../components/resend-verification";
 import { fonts } from "../components/ui";
 import { authClient, preferChromeForOAuth } from "../lib/auth";
+import { radius } from "../lib/theme";
 import type { LoginProps } from "../navigation/types";
 
 const EMAIL_ERROR = "Connexion impossible. Vérifiez votre e-mail et votre mot de passe.";
@@ -241,7 +242,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 10,
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: radius.lg,
     paddingHorizontal: 20,
   },
   googleIcon: { width: 20, height: 20 },

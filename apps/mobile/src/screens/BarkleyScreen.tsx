@@ -1,3 +1,4 @@
+import { GARDEN_LEAF } from "@focusflow/mo/garden";
 import { Fragment, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -19,7 +20,7 @@ import {
   currentStep,
   leafState,
 } from "../lib/barkley-path";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useBarkleySteps } from "../hooks/use-barkley";
 import { SceneThumb } from "../components/mo/scene-thumb";
 import { BarkleyScene } from "../components/mo/barkley-scene";
@@ -187,7 +188,7 @@ export function BarkleyScreen({ navigation, route }: BarkleyProps) {
                                 )}
                               </View>
                             </View>
-                            <ChevronRight size={22} color={c.chevron} />
+                            <ChevronRight size={22} color={c.muted} />
                           </Card>
                         </Pressable>
                       );
@@ -208,7 +209,7 @@ function Leaf({ flip, color }: { flip: boolean; color: string }) {
       <Svg width={24} height={24} viewBox="0 0 24 24">
         <Path
           d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14z"
-          fill="#6E9E7C"
+          fill={GARDEN_LEAF}
           stroke={color}
           strokeWidth={1.6}
           strokeLinejoin="round"
@@ -264,7 +265,7 @@ const makeStyles = (c: Palette) =>
     pehp: { fontSize: 12, color: c.muted, fontFamily: fonts.body, lineHeight: 17 },
     hero: {
       backgroundColor: c.surfaceHoney,
-      borderRadius: 28,
+      borderRadius: radius.tile,
       padding: 18,
       gap: 10,
     },
@@ -276,7 +277,7 @@ const makeStyles = (c: Palette) =>
       letterSpacing: -0.4,
       color: c.text,
     },
-    heroBody: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.subtext },
+    heroBody: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.muted },
     heroActions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
     heroButton: {
       flexDirection: "row",
@@ -285,13 +286,13 @@ const makeStyles = (c: Palette) =>
       gap: 8,
       minHeight: 48,
       paddingHorizontal: 20,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.primary,
     },
     heroButtonText: { fontFamily: fonts.semibold, fontSize: 16, color: c.onPrimary },
-    chip: { backgroundColor: c.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+    chip: { backgroundColor: c.card, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 },
     chipText: { fontFamily: fonts.semibold, fontSize: 14, color: c.text },
-    pathCard: { gap: 14, borderRadius: 22 },
+    pathCard: { gap: 14, borderRadius: radius.xl },
     pathHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
     pathTitle: { fontFamily: fonts.semibold, fontSize: 15, color: c.text },
     pathNote: { fontFamily: fonts.hand, fontSize: 19, color: c.brandStrong },
@@ -326,7 +327,7 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       gap: 4,
       backgroundColor: c.mutedSurface,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       paddingHorizontal: 10,
       paddingVertical: 5,
     },

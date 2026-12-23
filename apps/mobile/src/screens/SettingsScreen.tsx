@@ -21,13 +21,13 @@ import {
   ScreenHeader,
   fonts,
 } from "../components/ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import {
   usePreferences,
   useUpdatePreferences,
 } from "../hooks/use-preferences";
 import { useDeleteAccount, useExportAccount } from "../hooks/use-account";
-import { authClient } from "../lib/auth";
+import { signOut } from "../lib/auth";
 import { usePhoneReminderPrefs } from "../hooks/use-phone-reminders";
 import {
   getNotificationPermissionStatus,
@@ -147,7 +147,7 @@ export function SettingsScreen({ navigation }: SettingsProps) {
     if (deleteText !== "DELETE") return;
     deleteAccount.mutate(undefined, {
       onSuccess: () => {
-        void authClient.signOut();
+        signOut();
       },
       onError: () =>
         Alert.alert("Suppression impossible", "Réessayez dans un instant."),
@@ -405,7 +405,7 @@ function ChannelRow({
         value={value}
         onValueChange={onValueChange}
         trackColor={{ false: c.border, true: c.brand }}
-        thumbColor="#fff"
+        thumbColor={c.card}
         disabled={disabled}
       />
     </View>
@@ -427,7 +427,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.alertSurface,
       borderColor: c.alertBorder,
       borderWidth: 1,
-      borderRadius: 12,
+      borderRadius: radius.md,
       padding: 12,
       lineHeight: 18,
     },
@@ -453,7 +453,7 @@ const makeStyles = (c: Palette) =>
     channelIcon: {
       width: 34,
       height: 34,
-      borderRadius: 10,
+      borderRadius: radius.md,
       backgroundColor: c.bg,
       alignItems: "center",
       justifyContent: "center",
@@ -484,13 +484,13 @@ const makeStyles = (c: Palette) =>
     label: {
       fontSize: 15,
       fontFamily: fonts.body,
-      color: c.subtext,
+      color: c.muted,
       flex: 1,
     },
     timeInput: {
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       paddingHorizontal: 12,
       paddingVertical: 8,
       fontSize: 16,
@@ -506,7 +506,7 @@ const makeStyles = (c: Palette) =>
       gap: 10,
       marginTop: 8,
       padding: 12,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.dangerBorder,
       backgroundColor: c.dangerSurface,
@@ -515,7 +515,7 @@ const makeStyles = (c: Palette) =>
     deleteInput: {
       borderWidth: 1,
       borderColor: c.dangerBorder,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       paddingHorizontal: 12,
       paddingVertical: 10,
       fontSize: 16,
@@ -524,6 +524,6 @@ const makeStyles = (c: Palette) =>
       textAlign: "center",
       fontFamily: fonts.semibold,
     },
-    cancelRow: { alignItems: "center", paddingVertical: 4 },
+    cancelRow: { alignItems: "center", justifyContent: "center", minHeight: 44 },
     cancelText: { color: c.muted, fontFamily: fonts.medium },
   });

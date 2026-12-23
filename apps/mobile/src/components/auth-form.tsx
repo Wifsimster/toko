@@ -16,7 +16,7 @@ import { Check, CircleAlert, Eye, EyeOff } from "lucide-react-native";
 
 import { fonts } from "./ui";
 import { WEB_URL } from "../lib/config";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export const TERMS_URL = `${WEB_URL}/cgu`;
 export const PRIVACY_URL = `${WEB_URL}/confidentialite`;
@@ -293,7 +293,7 @@ export const makeAuthStyles = (c: Palette) =>
     heading: { alignItems: "center", gap: 8 },
     title: {
       fontFamily: fonts.heading,
-      fontSize: 33,
+      fontSize: 34,
       lineHeight: 37,
       letterSpacing: -0.8,
       color: c.text,
@@ -322,7 +322,7 @@ export const makeAuthStyles = (c: Palette) =>
       minHeight: 52,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       paddingHorizontal: 16,
       paddingVertical: 12,
       fontSize: 16,
@@ -345,7 +345,7 @@ export const makeAuthStyles = (c: Palette) =>
       alignItems: "flex-start",
       gap: 10,
       padding: 14,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.dangerBorder,
       backgroundColor: c.dangerSurface,
@@ -361,7 +361,7 @@ export const makeAuthStyles = (c: Palette) =>
     button: {
       minHeight: 56,
       backgroundColor: c.primary,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       paddingHorizontal: 20,
       alignItems: "center",
       justifyContent: "center",
@@ -389,7 +389,7 @@ export const makeAuthStyles = (c: Palette) =>
     checkbox: {
       width: 26,
       height: 26,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       borderWidth: 2,
       borderColor: c.text,
       backgroundColor: c.card,
@@ -400,7 +400,7 @@ export const makeAuthStyles = (c: Palette) =>
     checkboxOn: { backgroundColor: c.primary, borderColor: c.primary },
     checkText: { flex: 1, fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: c.text },
     legalLinks: { flexDirection: "row", flexWrap: "wrap", columnGap: 20, marginTop: -6, paddingLeft: 38 },
-    notice: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.muted, textAlign: "center" },
+    notice: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.muted, textAlign: "center" },
     noticeLink: { color: c.brandStrong, textDecorationLine: "underline", fontFamily: fonts.medium },
     noticeRow: {
       flexDirection: "row",

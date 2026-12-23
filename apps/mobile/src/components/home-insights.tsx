@@ -27,7 +27,7 @@ import {
   type ChartSeriesKey,
   type MoodTrend,
 } from "../lib/home-stats";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 function Indicator({
   title,
@@ -262,7 +262,7 @@ export function HomeBarkleyCard({
       <View style={s.barkleyHead}>
         <ClipboardList size={16} color={c.muted} />
         <Text style={s.barkleyTitle}>{copy.barkleyTitle}</Text>
-        <ChevronRight size={20} color={c.chevron} />
+        <ChevronRight size={20} color={c.muted} />
       </View>
       <Text style={s.barkleyStep}>{copy.barkleyStep(progress.current, progress.total)}</Text>
       <View style={s.track}>
@@ -280,7 +280,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 44,
       gap: 4,
       padding: 8,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -294,7 +294,7 @@ const makeStyles = (c: Palette) =>
     chartCard: {
       gap: 10,
       padding: 14,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -306,7 +306,7 @@ const makeStyles = (c: Palette) =>
     legend: { flexDirection: "row", flexWrap: "wrap", gap: 12, justifyContent: "center" },
     legendItem: { flexDirection: "row", alignItems: "center", gap: 5 },
     legendDot: { width: 8, height: 8, borderRadius: 4 },
-    legendText: { fontSize: 11, color: c.subtext, fontFamily: fonts.medium },
+    legendText: { fontSize: 11, color: c.muted, fontFamily: fonts.medium },
     chartEmpty: { minHeight: 96, alignItems: "center", justifyContent: "center" },
     chartEmptyText: { fontSize: 14, color: c.muted, fontFamily: fonts.body, textAlign: "center" },
     barkley: {
@@ -314,7 +314,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 56,
       paddingVertical: 12,
       paddingHorizontal: 14,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,

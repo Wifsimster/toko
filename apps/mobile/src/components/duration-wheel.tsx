@@ -21,7 +21,7 @@ import {
 import { fonts } from "./ui";
 import { timer as copy } from "../lib/copy";
 import { useReduceMotion } from "../lib/reduce-motion";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export type WheelSize = "sm" | "md" | "lg";
 const SIZES: Record<WheelSize, { rows: 3 | 5; row: number; font: number }> = {
@@ -255,7 +255,7 @@ const makeStyles = (c: Palette) =>
       position: "absolute",
       left: 0,
       right: 0,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       backgroundColor: c.mutedSurface,
     },
     column: { width: 96, overflow: "hidden" },

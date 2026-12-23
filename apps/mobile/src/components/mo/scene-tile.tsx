@@ -3,7 +3,7 @@ import { View } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
 import type { MoScene, MoState } from "@focusflow/mo/barkley";
 
-import { useTheme, type Palette } from "../../lib/theme";
+import { radius, useTheme, type Palette } from "../../lib/theme";
 import { ArtPaths } from "./art";
 import { MO_ART, a11yImage, type AppMoState } from "./mo";
 import { MotionTracks, MovingMoPaths, useSceneClock } from "./scene-motion";
@@ -59,7 +59,7 @@ export function SceneTile({
       style={
         bare
           ? { width: "100%", maxWidth: bare.maxWidth, alignSelf: "center", aspectRatio: 3 }
-          : { borderRadius: 16, backgroundColor: tile ? c[tile] : undefined, paddingHorizontal: 12, paddingVertical: 10 }
+          : { borderRadius: radius.lg, backgroundColor: tile ? c[tile] : undefined, paddingHorizontal: 12, paddingVertical: 10 }
       }
     >
       <View

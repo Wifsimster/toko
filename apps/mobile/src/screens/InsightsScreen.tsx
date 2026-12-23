@@ -18,7 +18,7 @@ import {
 } from "../components/period-switcher";
 import { PremiumGate } from "../components/premium-gate";
 import { TrendReadingCard } from "../components/trend-reading-card";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useCorrelations, useInsights } from "../hooks/use-insights";
 import { usePremium } from "../hooks/use-billing";
 import { WEB_URL } from "../lib/config";
@@ -359,7 +359,7 @@ const makeStyles = (c: Palette) =>
     statLabel: {
       fontSize: 14,
       fontFamily: fonts.body,
-      color: c.subtext,
+      color: c.muted,
       flex: 1,
     },
     statValue: {
@@ -377,12 +377,12 @@ const makeStyles = (c: Palette) =>
       flex: 1,
       height: 10,
       backgroundColor: c.border,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       overflow: "hidden",
     },
     barFill: {
       height: 10,
-      borderRadius: 999,
+      borderRadius: radius.pill,
     },
     consistencyPct: {
       fontSize: 14,
@@ -403,7 +403,7 @@ const makeStyles = (c: Palette) =>
     moodDot: {
       width: 10,
       height: 10,
-      borderRadius: 999,
+      borderRadius: radius.pill,
     },
     moodScore: {
       fontSize: 11,

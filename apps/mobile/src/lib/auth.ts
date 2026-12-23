@@ -5,6 +5,7 @@ import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
 
 import { API_URL } from "./config";
+import { forgetTimer } from "./timer-store";
 
 const webBrowserOptions: WebBrowser.AuthSessionOpenOptions = {};
 
@@ -38,4 +39,9 @@ export async function preferChromeForOAuth(): Promise<void> {
 
 export function getSessionCookie(): string {
   return authClient.getCookie();
+}
+
+export function signOut(): void {
+  forgetTimer();
+  void authClient.signOut();
 }

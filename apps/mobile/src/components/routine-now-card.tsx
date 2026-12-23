@@ -9,7 +9,7 @@ import { ItemIcon } from "./item-icon";
 import { routines as copy } from "../lib/copy";
 import { iconFor } from "../lib/icon-for";
 import { SLOT_SURFACE, routineMinutes } from "../lib/routine-now";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 const MAX_STEP_ICONS = 5;
 
@@ -81,7 +81,7 @@ export function RoutineNowCard({
 
 const makeStyles = (c: Palette) =>
   StyleSheet.create({
-    card: { borderRadius: 28, padding: 18, gap: 10, overflow: "hidden" },
+    card: { borderRadius: radius.tile, padding: 18, gap: 10, overflow: "hidden" },
     mo: { position: "absolute", top: 10, right: 6 },
     kicker: { fontFamily: fonts.hand, fontSize: 21, color: c.text, paddingRight: 96 },
     title: {
@@ -96,7 +96,7 @@ const makeStyles = (c: Palette) =>
     icon: {
       width: 44,
       height: 44,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -112,10 +112,10 @@ const makeStyles = (c: Palette) =>
       gap: 8,
       minHeight: 48,
       paddingHorizontal: 20,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.primary,
     },
     launchText: { fontFamily: fonts.semibold, fontSize: 16, color: c.onPrimary },
-    chip: { backgroundColor: c.card, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+    chip: { backgroundColor: c.card, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 },
     chipText: { fontFamily: fonts.semibold, fontSize: 14, color: c.text },
   });

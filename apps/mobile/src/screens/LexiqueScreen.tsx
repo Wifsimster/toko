@@ -10,7 +10,7 @@ import {
 import { Button, Card, FilterChips, Screen, ScreenHeader, SearchBar, fonts } from "../components/ui";
 import { lexicon as copy } from "../lib/copy";
 import { knowledgeArticles } from "../lib/knowledge";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { backIfPushed } from "../navigation/tabs";
 import type { LexiqueProps } from "../navigation/types";
 
@@ -106,7 +106,7 @@ const makeStyles = (c: Palette) =>
       alignSelf: "flex-start",
       paddingHorizontal: 10,
       paddingVertical: 4,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       backgroundColor: c.secondary,
     },
     badgeText: { fontFamily: fonts.semibold, fontSize: 14, color: c.brandStrong },

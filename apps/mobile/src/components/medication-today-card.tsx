@@ -7,7 +7,7 @@ import { Mo } from "./mo/mo";
 import { useLogMedication, type MedicationAdherence } from "../hooks/use-medications";
 import { medications as copy } from "../lib/copy";
 import { todayISO } from "../lib/date";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export function MedicationTodayCard({ childId, meds }: { childId: string; meds: readonly MedicationAdherence[] }) {
   const c = useTheme();
@@ -68,7 +68,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     card: {
       backgroundColor: c.surfaceSky,
-      borderRadius: 22,
+      borderRadius: radius.xl,
       paddingHorizontal: 16,
       paddingTop: 14,
       paddingBottom: 14,
@@ -84,7 +84,7 @@ const makeStyles = (c: Palette) =>
       letterSpacing: -0.4,
       color: c.text,
     },
-    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.subtext, marginTop: 2 },
+    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.muted, marginTop: 2 },
     actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
     taken: {
       flexDirection: "row",
@@ -93,11 +93,11 @@ const makeStyles = (c: Palette) =>
       gap: 8,
       minHeight: 48,
       paddingHorizontal: 22,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.primary,
     },
     takenText: { fontFamily: fonts.semibold, fontSize: 16, color: c.onPrimary },
     notToday: { minHeight: 48, minWidth: 44, paddingHorizontal: 14, justifyContent: "center" },
-    notTodayText: { fontFamily: fonts.medium, fontSize: 15, color: c.subtext },
+    notTodayText: { fontFamily: fonts.medium, fontSize: 15, color: c.muted },
     disabled: { opacity: 0.5 },
   });

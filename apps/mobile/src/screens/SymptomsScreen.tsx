@@ -16,7 +16,7 @@ import {
 } from "../components/ui";
 import { HistoryLimitNotice } from "../components/history-limit-notice";
 import { TodayPanel, WeekCard } from "../components/day-log";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useCreateSymptom, useDeleteSymptom, useSymptoms } from "../hooks/use-symptoms";
 import { useActiveChild } from "../lib/active-child";
 import type { SymptomsProps } from "../navigation/types";
@@ -313,7 +313,7 @@ const makeStyles = (c: Palette) =>
       fontFamily: fonts.medium,
       paddingHorizontal: 8,
       paddingVertical: 3,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       overflow: "hidden",
     },
     badgeGood: {
@@ -333,18 +333,18 @@ const makeStyles = (c: Palette) =>
       width: 110,
       fontSize: 13,
       fontFamily: fonts.body,
-      color: c.subtext,
+      color: c.muted,
     },
     barTrack: {
       flex: 1,
       height: 6,
       backgroundColor: c.border,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       overflow: "hidden",
     },
     barFill: {
       height: 6,
-      borderRadius: 999,
+      borderRadius: radius.pill,
     },
     dimValue: {
       width: 20,

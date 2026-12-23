@@ -14,7 +14,7 @@ import {
 import { SectionLabel, fonts } from "./ui";
 import { BarLabel } from "./bar-label";
 import { SortableList } from "./sortable-list";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { menuBar as copy } from "../lib/copy";
 import { MobileTabsNotSavedError } from "../hooks/use-preferences";
 import { navIcon } from "../navigation/nav-icons";
@@ -253,7 +253,7 @@ function TabRow({
         onValueChange={onToggle}
         disabled={!canToggle}
         trackColor={{ false: c.border, true: c.brand }}
-        thumbColor="#fff"
+        thumbColor={c.card}
         accessibilityLabel={copy.switchLabel(title)}
       />
     </View>
@@ -266,7 +266,7 @@ const makeStyles = (c: Palette) =>
       flexDirection: "row",
       backgroundColor: c.card,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       borderWidth: 1,
       paddingHorizontal: 4,
     },
@@ -285,7 +285,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
     },
     rowSortable: { flexGrow: 1, paddingLeft: 4 },
     rowLifted: { borderColor: c.primary },
@@ -303,9 +303,9 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.infoSurface,
       borderColor: c.infoBorder,
       borderWidth: 1,
-      borderRadius: 12,
+      borderRadius: radius.md,
       padding: 12,
     },
     group: { gap: 8 },
-    groupTitle: { fontSize: 14, color: c.subtext, fontFamily: fonts.semibold, marginTop: 4 },
+    groupTitle: { fontSize: 14, color: c.muted, fontFamily: fonts.semibold, marginTop: 4 },
   });

@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { sceneTile, type ThemeScene } from "../../lib/mo-themes";
-import { useTheme } from "../../lib/theme";
+import { radius, useTheme } from "../../lib/theme";
 import { Mo, a11yImage } from "./mo";
 
 export const SCENE_THUMB_SIZE = 72;
@@ -14,7 +14,7 @@ export function SceneThumb({ scene, size = SCENE_THUMB_SIZE }: { scene: ThemeSce
       style={{
         width: size,
         height: size,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: sceneTile(scene, c),
         alignItems: "center",
         justifyContent: "center",

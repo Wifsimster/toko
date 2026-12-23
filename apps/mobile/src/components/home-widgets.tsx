@@ -11,7 +11,7 @@ import { todayISO } from "../lib/date";
 import { iconFor } from "../lib/icon-for";
 import { useActiveChild } from "../lib/active-child";
 import { useReduceMotion } from "../lib/reduce-motion";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import {
   useLogMedication,
   useMedicationAdherence,
@@ -256,7 +256,7 @@ export function MedicationsRow({ childId }: { childId: string }) {
             {copy.medsSubtitle}
           </Text>
         </View>
-        <ChevronRight size={20} color={c.chevron} />
+        <ChevronRight size={20} color={c.muted} />
       </Pressable>
       <Sheet open={open} title={copy.medsSheetTitle} onClose={() => setOpen(false)}>
         {meds.map((m) => (
@@ -299,7 +299,7 @@ export function RoutineRow({
           )}
         </Text>
       </View>
-      <ChevronRight size={20} color={c.chevron} />
+      <ChevronRight size={20} color={c.muted} />
     </Pressable>
   );
 }
@@ -308,11 +308,11 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     backdrop: {
       flex: 1,
-      backgroundColor: "rgba(30, 42, 46, 0.4)",
+      backgroundColor: c.scrim,
       justifyContent: "center",
       padding: 20,
     },
-    sheet: { backgroundColor: c.card, borderRadius: 16, padding: 16, gap: 10 },
+    sheet: { backgroundColor: c.card, borderRadius: radius.lg, padding: 16, gap: 10 },
     sheetHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
     sheetTitle: { fontSize: 17, color: c.text, fontFamily: fonts.semibold },
     sheetClose: {
@@ -329,7 +329,7 @@ const makeStyles = (c: Palette) =>
       justifyContent: "space-between",
       minHeight: 48,
       paddingHorizontal: 14,
-      borderRadius: 12,
+      borderRadius: radius.md,
       borderWidth: 1,
       borderColor: c.border,
     },
@@ -343,7 +343,7 @@ const makeStyles = (c: Palette) =>
       maxWidth: 170,
       paddingLeft: 5,
       paddingRight: 10,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -366,7 +366,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 62,
       paddingVertical: 5,
       paddingHorizontal: 2,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
@@ -375,14 +375,14 @@ const makeStyles = (c: Palette) =>
       gap: 2,
     },
     moodBtnOn: { borderColor: c.primary, borderWidth: 1.5 },
-    moodLabel: { fontSize: 11, color: c.subtext, fontFamily: fonts.medium, textAlign: "center" },
+    moodLabel: { fontSize: 11, color: c.muted, fontFamily: fonts.medium, textAlign: "center" },
     moodLine: {
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
       minHeight: 44,
       paddingHorizontal: 14,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -397,7 +397,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 56,
       paddingVertical: 8,
       paddingHorizontal: 14,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
@@ -406,7 +406,7 @@ const makeStyles = (c: Palette) =>
     rowIcon: {
       width: 36,
       height: 36,
-      borderRadius: 10,
+      borderRadius: radius.md,
       backgroundColor: c.surfaceSky,
       alignItems: "center",
       justifyContent: "center",
@@ -422,7 +422,7 @@ const makeStyles = (c: Palette) =>
       minHeight: 44,
       minWidth: 60,
       paddingHorizontal: 12,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,

@@ -14,7 +14,7 @@ import {
 } from "../components/ui";
 import { eveningCheck as copy } from "../lib/copy";
 import { todayISO } from "../lib/date";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { useChildren } from "../hooks/use-children";
 import {
   useCreateSymptom,
@@ -252,13 +252,13 @@ const makeStyles = (c: Palette) =>
       flex: 1,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       paddingVertical: 18,
       alignItems: "center",
       gap: 6,
       backgroundColor: c.bg,
     },
-    vibeLabel: { fontSize: 13, color: c.subtext, fontFamily: fonts.medium },
+    vibeLabel: { fontSize: 13, color: c.muted, fontFamily: fonts.medium },
     prompt: { fontSize: 16, color: c.text, fontFamily: fonts.semibold },
     painGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 4 },
     painButton: {
@@ -266,7 +266,7 @@ const makeStyles = (c: Palette) =>
       flexGrow: 1,
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       paddingVertical: 18,
       alignItems: "center",
       backgroundColor: c.bg,
@@ -276,7 +276,7 @@ const makeStyles = (c: Palette) =>
     savedTitle: { fontSize: 16, color: c.text, fontFamily: fonts.semibold },
     savedBody: {
       fontSize: 14,
-      color: c.subtext,
+      color: c.muted,
       fontFamily: fonts.body,
       lineHeight: 20,
     },

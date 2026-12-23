@@ -17,7 +17,7 @@ import { useUnseenArticleCount } from "../hooks/use-article-reads";
 import { useTheme, type Palette } from "../lib/theme";
 import { fetchBillingStatus } from "../lib/api";
 import { useActiveChild } from "../lib/active-child";
-import { authClient } from "../lib/auth";
+import { authClient, signOut } from "../lib/auth";
 import { menuBar as menuBarCopy, nav as navCopy, plus as plusCopy } from "../lib/copy";
 import { navIcon } from "../navigation/nav-icons";
 import { PLUS_GROUPS, label } from "../navigation/nav-model";
@@ -94,7 +94,7 @@ export function PlusMenuScreen({ navigation }: PlusMenuProps) {
       ) : null}
 
       <Pressable
-        onPress={() => authClient.signOut()}
+        onPress={signOut}
         style={styles.signout}
         accessibilityRole="button"
       >

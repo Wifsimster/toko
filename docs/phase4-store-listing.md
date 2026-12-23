@@ -65,5 +65,5 @@ enfant · minuteur visuel · TDAH enfant · habiletés parentales · rappel couc
   directement) — remplir le questionnaire « Sécurité des données » et la section
   « Public cible » en conséquence.
 - Permissions sensibles déclarées (`SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`,
-  `RECEIVE_BOOT_COMPLETED`) : justifier l'usage (rappels planifiés) dans le
-  formulaire.
+  `RECEIVE_BOOT_COMPLETED`) : justifier l'usage (rappels planifiés, fin du
+  minuteur écran éteint) dans le formulaire.

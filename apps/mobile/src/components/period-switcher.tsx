@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Lock } from "lucide-react-native";
 
 import { fonts } from "./ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export type StatsPeriod = "week" | "month" | "quarter";
 
@@ -61,13 +61,13 @@ const makeStyles = (c: Palette) =>
       alignItems: "center",
       justifyContent: "center",
       gap: 5,
-      paddingVertical: 9,
-      borderRadius: 999,
+      minHeight: 44,
+      borderRadius: radius.pill,
       borderWidth: 1,
       borderColor: c.border,
       backgroundColor: c.card,
     },
     chipOn: { backgroundColor: c.primary, borderColor: c.primary },
-    text: { fontSize: 14, color: c.subtext, fontFamily: fonts.medium },
+    text: { fontSize: 14, color: c.muted, fontFamily: fonts.medium },
     textOn: { color: c.onPrimary, fontFamily: fonts.semibold },
   });

@@ -4,7 +4,7 @@ import { Lock } from "lucide-react-native";
 
 import { fonts } from "./ui";
 import { usePremium } from "../hooks/use-billing";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 export function PremiumGate({
   children,
@@ -42,7 +42,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.tipSurface,
       borderColor: c.tipBorder,
       borderWidth: 1,
-      borderRadius: 16,
+      borderRadius: radius.lg,
       padding: 16,
       gap: 8,
     },
@@ -50,7 +50,7 @@ const makeStyles = (c: Palette) =>
     title: { fontSize: 16, color: c.text, fontFamily: fonts.semibold },
     body: {
       fontSize: 14,
-      color: c.subtext,
+      color: c.muted,
       fontFamily: fonts.body,
       lineHeight: 20,
     },

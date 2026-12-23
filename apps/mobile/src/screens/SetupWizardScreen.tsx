@@ -7,7 +7,7 @@ import { Button, ErrorNote, Screen, fonts } from "../components/ui";
 import { BarPreview, saveErrorMessage } from "../components/menu-bar-editor";
 import { Mo, type AppMoState } from "../components/mo/mo";
 import { ChoiceMo } from "../components/mo/choice-mo";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { setupWizard as copy } from "../lib/copy";
 import {
   SETUP_THEME_MO,
@@ -265,7 +265,7 @@ const makeStyles = (c: Palette) =>
       fontFamily: fonts.heading,
       letterSpacing: -0.65,
     },
-    body: { fontSize: 15, lineHeight: 21, color: c.subtext, fontFamily: fonts.body },
+    body: { fontSize: 15, lineHeight: 21, color: c.muted, fontFamily: fonts.body },
     center: { textAlign: "center" },
     plus: { fontSize: 14, lineHeight: 20, color: c.muted, fontFamily: fonts.body },
     count: { fontSize: 14, lineHeight: 20, color: c.muted, fontFamily: fonts.body },
@@ -281,7 +281,7 @@ const makeStyles = (c: Palette) =>
       backgroundColor: c.card,
       borderWidth: 1.5,
       borderColor: c.border,
-      borderRadius: 16,
+      borderRadius: radius.lg,
     },
     cardOn: { borderColor: c.primary, backgroundColor: c.surfaceMint },
     cardPressed: { opacity: 0.85 },
@@ -298,7 +298,7 @@ const makeStyles = (c: Palette) =>
     radioDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: c.primary },
     cardText: { flex: 1, gap: 3 },
     cardTitle: { fontSize: 17, lineHeight: 23, color: c.text, fontFamily: fonts.semibold },
-    cardBody: { fontSize: 14, lineHeight: 20, color: c.subtext, fontFamily: fonts.body },
+    cardBody: { fontSize: 14, lineHeight: 20, color: c.muted, fontFamily: fonts.body },
     cardTabs: { fontSize: 13, lineHeight: 18, color: c.muted, fontFamily: fonts.medium, marginTop: 2 },
     cardTabsOn: { color: c.brandStrong },
     doneMo: { alignItems: "center", marginTop: 8 },

@@ -3,6 +3,7 @@ import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { NavigatorScreenParams } from "@react-navigation/native";
 import type { SymptomValues } from "@focusflow/validators";
 import type { CompanionSlot } from "../lib/companion-slots";
+import type { TimerSequence } from "../lib/timer-run";
 
 export type ChildParams = { childId: string; childName: string };
 
@@ -26,21 +27,7 @@ export type RootStackParamList = {
   Insights: ChildParams;
   Report: ChildParams;
   PlusMenu: undefined;
-  Timer:
-    | {
-        sequence?: {
-          routineId: string;
-          childId: string;
-          name: string;
-          steps: {
-            label: string;
-            emoji?: string;
-            durationSec: number;
-            routineStepId: string;
-          }[];
-        };
-      }
-    | undefined;
+  Timer: { sequence?: TimerSequence } | undefined;
   CompanionCollection: ChildParams;
   Barkley: ChildParams;
   BarkleyStep: ChildParams & { stepNumber: number };
@@ -80,7 +67,7 @@ export type RootTabParamList = {
 export type CompanionTabParamList = {
   MatinTab: undefined;
   SoirTab: undefined;
-  TimerTab: undefined;
+  TimerTab: TabStack;
 };
 
 type S<T extends keyof RootStackParamList> = NativeStackScreenProps<

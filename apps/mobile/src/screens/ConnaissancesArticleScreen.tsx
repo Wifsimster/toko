@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react-native";
 
 import { Card, EmptyState, Screen, ScreenHeader, fonts } from "../components/ui";
 import { ArticleScene } from "../components/mo/article-scene";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import type { Block } from "../lib/knowledge";
 import {
   ARTICLE_META,
@@ -245,7 +245,7 @@ const makeStyles = (c: Palette) =>
     excerpt: {
       fontSize: 16,
       fontFamily: fonts.italic,
-      color: c.subtext,
+      color: c.muted,
       lineHeight: 24,
     },
     reviewedRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: -4 },
@@ -263,7 +263,7 @@ const makeStyles = (c: Palette) =>
       paddingLeft: 12,
       paddingVertical: 4,
     },
-    quoteText: { fontSize: 16, fontFamily: fonts.italic, color: c.subtext, lineHeight: 24 },
+    quoteText: { fontSize: 16, fontFamily: fonts.italic, color: c.muted, lineHeight: 24 },
     list: { gap: 6 },
     li: { flexDirection: "row", gap: 8, alignItems: "flex-start" },
     bullet: { fontSize: 16, fontFamily: fonts.body, color: c.brand, lineHeight: 24 },
@@ -280,7 +280,7 @@ const makeStyles = (c: Palette) =>
       flexBasis: "30%",
       borderWidth: 1,
       borderColor: c.border,
-      borderRadius: 12,
+      borderRadius: radius.md,
       padding: 12,
       alignItems: "center",
       backgroundColor: c.card,
@@ -288,13 +288,13 @@ const makeStyles = (c: Palette) =>
     statValue: { fontSize: 22, fontFamily: fonts.bold, color: c.brandStrong },
     statLabel: { fontSize: 12, fontFamily: fonts.body, color: c.muted, textAlign: "center", marginTop: 4 },
     compRow: { flexDirection: "row", gap: 10 },
-    compCol: { flex: 1, borderRadius: 12, padding: 12, gap: 6 },
+    compCol: { flex: 1, borderRadius: radius.md, padding: 12, gap: 6 },
     compHelps: { backgroundColor: c.successSurface, borderWidth: 1, borderColor: c.successBorder },
     compHurts: { backgroundColor: c.dangerSurface, borderWidth: 1, borderColor: c.dangerBorder },
     compTitleHelps: { fontFamily: fonts.bold, color: c.successFg },
     compTitleHurts: { fontFamily: fonts.bold, color: c.dangerFg },
     compItem: { fontSize: 14, fontFamily: fonts.body, color: c.text, lineHeight: 20 },
-    callout: { borderRadius: 12, padding: 14, gap: 6 },
+    callout: { borderRadius: radius.md, padding: 14, gap: 6 },
     calloutPhone: { backgroundColor: c.infoSurface, borderWidth: 1, borderColor: c.infoBorder },
     calloutWarm: { backgroundColor: c.alertSurface, borderWidth: 1, borderColor: c.alertBorder },
     calloutTitle: { fontSize: 13, fontFamily: fonts.bold, color: c.brandStrong },
@@ -304,6 +304,6 @@ const makeStyles = (c: Palette) =>
     faqHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
     faqQ: { flex: 1, fontSize: 15, fontFamily: fonts.semibold, color: c.text },
     faqChevron: { fontSize: 20, fontFamily: fonts.body, color: c.muted, marginLeft: 8 },
-    faqA: { fontSize: 15, fontFamily: fonts.body, color: c.subtext, lineHeight: 22 },
+    faqA: { fontSize: 15, fontFamily: fonts.body, color: c.muted, lineHeight: 22 },
     disclaimer: { fontSize: 12, fontFamily: fonts.italic, color: c.muted, marginTop: 12 },
   });

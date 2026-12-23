@@ -15,7 +15,7 @@ import {
   SectionLabel,
   fonts,
 } from "../components/ui";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 import { routines as copy, TIME_OF_DAY_LABELS } from "../lib/copy";
 import { todayISO } from "../lib/date";
 import {
@@ -281,7 +281,7 @@ const makeStyles = (c: Palette) =>
     checkbox: {
       width: 26,
       height: 26,
-      borderRadius: 8,
+      borderRadius: radius.sm,
       borderWidth: 1.5,
       borderColor: c.border,
       alignItems: "center",
@@ -292,6 +292,6 @@ const makeStyles = (c: Palette) =>
       borderColor: c.successBorder,
     },
     stepLabel: { flex: 1, fontSize: 15, color: c.text, fontFamily: fonts.body },
-    stepLabelDone: { color: c.chevron, textDecorationLine: "line-through" },
+    stepLabelDone: { color: c.muted, textDecorationLine: "line-through" },
     duration: { fontSize: 13, color: c.muted, fontFamily: fonts.medium },
   });

@@ -7,7 +7,7 @@ import { fonts } from "./ui";
 import { Mo, type AppMoState } from "./mo/mo";
 import { home as copy, mo as moCopy } from "../lib/copy";
 import { useMoTip } from "../lib/mo-tips";
-import { useTheme, type Palette } from "../lib/theme";
+import { radius, useTheme, type Palette } from "../lib/theme";
 
 function focusView(focus: HomeFocus, childName: string) {
   switch (focus.kind) {
@@ -173,7 +173,7 @@ const makeStyles = (c: Palette) =>
   StyleSheet.create({
     card: {
       backgroundColor: c.surfaceMint,
-      borderRadius: 22,
+      borderRadius: radius.xl,
       paddingHorizontal: 16,
       paddingTop: 14,
       paddingBottom: 12,
@@ -189,13 +189,13 @@ const makeStyles = (c: Palette) =>
       letterSpacing: -0.4,
       color: c.text,
     },
-    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.subtext, marginTop: 2 },
+    body: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.muted, marginTop: 2 },
     moCol: { alignItems: "center", gap: 6 },
     bubble: {
       minHeight: 30,
       paddingHorizontal: 10,
       justifyContent: "center",
-      borderRadius: 15,
+      borderRadius: radius.lg,
       backgroundColor: c.card,
       borderWidth: 1,
       borderColor: c.border,
@@ -217,7 +217,7 @@ const makeStyles = (c: Palette) =>
       flexDirection: "row",
       gap: 4,
       backgroundColor: c.card,
-      borderRadius: 14,
+      borderRadius: radius.lg,
       borderWidth: 1,
       borderColor: c.border,
       paddingVertical: 10,
@@ -233,11 +233,11 @@ const makeStyles = (c: Palette) =>
       justifyContent: "center",
       gap: 10,
       minHeight: 50,
-      borderRadius: 999,
+      borderRadius: radius.pill,
       backgroundColor: c.primary,
     },
     startText: { fontFamily: fonts.semibold, fontSize: 17, color: c.onPrimary },
-    divider: { height: 1, backgroundColor: "rgba(30, 42, 46, 0.12)" },
+    divider: { height: 1, backgroundColor: `${c.text}1f` },
     states: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 6 },
     state: { flexDirection: "row", alignItems: "center", gap: 7 },
     tick: {
