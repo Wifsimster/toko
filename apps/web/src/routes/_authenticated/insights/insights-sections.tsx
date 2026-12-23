@@ -155,20 +155,20 @@ export function TrendReading({ childId }: { childId: string }) {
   const { t } = useTranslation();
   const { data } = useStats(childId, "month");
   const reading = data ? readTrend(data.symptoms, todayISO()) : undefined;
-  if (reading === undefined) return <Skeleton className="h-36 w-full rounded-[28px]" />;
+  if (reading === undefined) return <Skeleton className="h-36 w-full rounded-tile" />;
 
   return (
     <section
       aria-labelledby="trend-reading-title"
-      className="relative overflow-hidden rounded-[28px] bg-surface-lavender p-5"
+      className="relative overflow-hidden rounded-tile bg-surface-lavender p-5"
     >
       <Mo state="enquete" size={112} className="absolute right-2 bottom-1 sm:right-4" />
-      <p aria-hidden="true" className="font-hand text-[21px] leading-none font-semibold">
+      <p aria-hidden="true" className="font-hand text-note leading-none font-semibold">
         {t("insights.reading.kicker")}
       </p>
       <h2
         id="trend-reading-title"
-        className="mt-1 max-w-[calc(100%-7.5rem)] text-[21px] leading-[1.2] font-extrabold tracking-[-0.01em]"
+        className="mt-1 max-w-[calc(100%-7.5rem)] text-note leading-[1.2] font-extrabold tracking-[-0.01em]"
       >
         {reading
           ? t(`insights.reading.${reading.direction}.${reading.dimension}`)

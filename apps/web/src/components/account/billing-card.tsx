@@ -83,7 +83,7 @@ export function BillingCard({
         ) : billing.data.status === "granted" ? (
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Badge variant="default">{t("account.complimentary")}</Badge>
+              <Badge variant="brand">{t("account.complimentary")}</Badge>
               <span className="text-sm font-medium">
                 {t("account.familyPlan")}
               </span>
@@ -103,7 +103,7 @@ export function BillingCard({
                     ? "secondary"
                     : billing.data.status === "trialing"
                     ? "secondary"
-                    : "default"
+                    : "brand"
                 }
               >
                 {billing.data.paused

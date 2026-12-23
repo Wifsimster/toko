@@ -17,7 +17,7 @@ export function BetaControl({
   return (
     <div className="flex flex-col items-start gap-1.5">
       {user.betaCohort ? (
-        <Badge variant="default">Bêta fermée</Badge>
+        <Badge variant="brand">Bêta fermée</Badge>
       ) : (
         <span className="text-xs text-muted-foreground">Hors bêta</span>
       )}

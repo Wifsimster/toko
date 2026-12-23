@@ -134,7 +134,7 @@ export function FamilyInviteContent({
               {t("familyShare.attestationLabel")}
             </Label>
           </div>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-2xs leading-relaxed text-muted-foreground">
             {t("childAccess.consentNoticeShort")}{" "}
             {t("childAccess.controllerNotice")}
           </p>

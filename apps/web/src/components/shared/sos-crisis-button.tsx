@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Mo } from "@/components/mo/mo";
 import { preloadMoArt } from "@/components/mo/use-mo-art";
 import { SosScene, preloadSosScene } from "@/components/shared/sos-scene";
@@ -92,7 +93,7 @@ export function SOSSidebarButton({ onOpen }: { onOpen?: () => void }) {
       }}
       aria-label={t("sos.openLabel")}
       title={t("sos.buttonLabel")}
-      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-destructive px-4 text-sm font-extrabold text-destructive-foreground shadow-sm transition-colors outline-none hover:bg-destructive/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:px-0"
+      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-destructive px-4 text-sm font-extrabold text-destructive-foreground transition-colors outline-none hover:bg-destructive/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring group-data-[collapsible=icon]:size-9 group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:px-0"
     >
       <HeartPulse className="size-5 shrink-0" aria-hidden="true" />
       <span aria-hidden="true" className="group-data-[collapsible=icon]:hidden">{t("sos.buttonLabel")}</span>
@@ -208,7 +209,7 @@ function TechniqueChooser({
             key={key}
             type="button"
             onClick={() => onSelect(key)}
-            className="group flex w-full items-start gap-4 rounded-2xl border border-border/70 bg-card p-5 text-left shadow-xs transition-colors hover:border-border hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="group flex w-full items-start gap-4 rounded-2xl border border-border/70 bg-card p-5 text-left transition-colors hover:border-border hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <span
               aria-hidden="true"
@@ -299,7 +300,7 @@ function SensoryView() {
         {steps.map((step, i) => (
           <li
             key={step}
-            className="flex items-start gap-4 rounded-2xl border border-border/70 bg-card p-4 shadow-xs"
+            className="flex items-start gap-4 rounded-2xl border border-border/70 bg-card p-4"
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-100 font-heading text-sm font-semibold text-sage-700">
               {i + 1}
@@ -347,7 +348,7 @@ function DiversionView({ onClose }: { onClose: () => void }) {
         {items.map((item) => (
           <li
             key={item.key}
-            className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-4 text-left shadow-xs"
+            className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-4 text-left"
           >
             <ItemIcon value={item.emoji} name={item.label} size={36} className="size-6 shrink-0" />
             <span className="text-base font-medium text-foreground">
@@ -356,13 +357,11 @@ function DiversionView({ onClose }: { onClose: () => void }) {
           </li>
         ))}
       </ul>
-      <Link to="/crisis-list" onClick={onClose}>
-        <Button variant="outline" className="gap-2">
-          <Sparkles className="size-4" />
-          {usingCustom
-            ? t("sos.diversion.editMyList")
-            : t("sos.diversion.viewMyList")}
-        </Button>
+      <Link to="/crisis-list" onClick={onClose} className={buttonVariants({ variant: "outline", className: "gap-2" })}>
+        <Sparkles className="size-4" />
+        {usingCustom
+          ? t("sos.diversion.editMyList")
+          : t("sos.diversion.viewMyList")}
       </Link>
     </div>
   );

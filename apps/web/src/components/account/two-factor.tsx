@@ -12,16 +12,16 @@ export function TwoFactorSection({ enabled }: { enabled: boolean }) {
     <section className="space-y-3">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <h3 className="text-sm font-semibold inline-flex items-center gap-2">
+          <h2 className="text-sm font-semibold inline-flex items-center gap-2">
             <Smartphone className="size-4" />
             {t("security.twoFactor.title")}
-          </h3>
+          </h2>
           <p className="text-xs text-muted-foreground">
             {t("security.twoFactor.help")}
           </p>
         </div>
         {enabled ? (
-          <Badge variant="default" className="shrink-0">
+          <Badge variant="brand" className="shrink-0">
             {t("security.twoFactor.statusOn")}
           </Badge>
         ) : (

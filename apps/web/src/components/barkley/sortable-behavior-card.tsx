@@ -54,7 +54,7 @@ export function SortableBehaviorCard({
                 type="button"
                 {...attributes}
                 {...listeners}
-                className="flex size-11 -my-2 -ml-2 cursor-grab touch-none items-center justify-center rounded text-muted-foreground/40 hover:text-muted-foreground transition-colors active:cursor-grabbing shrink-0"
+                className="flex size-11 -my-2 -ml-2 cursor-grab touch-none items-center justify-center rounded text-muted-foreground/70 hover:text-muted-foreground transition-colors active:cursor-grabbing shrink-0"
               >
                 <GripVertical className="size-4" />
               </button>
@@ -67,7 +67,7 @@ export function SortableBehaviorCard({
               name={behavior.name}
               onDelete={onDelete}
               pending={deletePending}
-              className="flex size-11 -my-2 -mr-2 items-center justify-center rounded text-muted-foreground/40 hover:text-destructive transition-colors shrink-0"
+              className="flex size-11 -my-2 -mr-2 items-center justify-center rounded text-muted-foreground/70 hover:text-destructive transition-colors shrink-0"
             />
           </div>
           <div className="flex justify-between gap-1">
@@ -91,7 +91,7 @@ export function SortableBehaviorCard({
                   {checked ? (
                     <Star aria-hidden="true" className="size-5 fill-status-warning text-status-warning" />
                   ) : (
-                    <Star aria-hidden="true" className="size-5 text-muted-foreground/30" />
+                    <Star aria-hidden="true" className="size-5 text-muted-foreground/70" />
                   )}
                 </button>
               );

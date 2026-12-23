@@ -1,4 +1,3 @@
-export type { ClusterTheme } from "./article-cluster-theme";
 export { ArticleHero } from "./article-hero";
 export { ArticleCover } from "./article-cover";
 export { WelcomeIntro } from "./welcome-intro";

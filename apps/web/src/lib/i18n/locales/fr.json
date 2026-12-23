@@ -342,8 +342,6 @@
     "hidePassword": "Masquer le mot de passe"
   },
   "nav": {
-    "dashboard": "Tableau de bord",
-    "today": "Aujourd'hui",
     "tracking": "Suivi",
     "trackingShort": "Suivi",
     "report": "Rapport",

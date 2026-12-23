@@ -55,7 +55,7 @@ function AddSecondChildUpsell() {
             {t("child.secondChildUpsellCta")}
             <ArrowRight className="size-3.5" />
           </Button>
-          <p className="mt-2 text-xs text-muted-foreground/80">
+          <p className="mt-2 text-xs text-muted-foreground">
             {t("child.secondChildUpsellNoCard")}
           </p>
         </div>

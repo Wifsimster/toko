@@ -46,7 +46,7 @@ function Week({ days, index }: { days: Date[]; index: number }) {
   return (
     <section className="carnet-semaine mt-8 first:mt-0">
       <h2 className="font-heading text-lg font-extrabold tracking-tight">Semaine {index + 1}</h2>
-      <div className="mt-3 overflow-x-auto rounded-2xl ring-1 ring-foreground/10 print:overflow-visible print:rounded-none print:ring-0">
+      <div role="region" tabIndex={0} aria-label={`Semaine ${index + 1}`} className="mt-3 overflow-x-auto rounded-2xl ring-1 ring-foreground/10 print:overflow-visible print:rounded-none print:ring-0">
         <table className="carnet-table w-full min-w-[760px] border-collapse text-left text-sm print:min-w-0">
           <thead>
             <tr>
@@ -77,7 +77,7 @@ function Week({ days, index }: { days: Date[]; index: number }) {
                 {days.map((day) => (
                   <td key={day.toISOString()} className="h-12 border-l border-border px-2 py-1.5 align-top">
                     {row.choices && (
-                      <span className="flex flex-col gap-0.5 text-[0.7rem] leading-tight text-muted-foreground">
+                      <span className="flex flex-col gap-0.5 text-2xs leading-tight text-muted-foreground">
                         {row.choices.map((choice) => (
                           <span key={choice} className="inline-flex items-center gap-1">
                             <span aria-hidden className="inline-block size-2.5 rounded-full border border-foreground/40" />
@@ -118,7 +118,7 @@ export function CarnetSommeilPage() {
   };
 
   return (
-    <div className="outil-print min-h-dvh bg-background">
+    <main className="outil-print min-h-dvh bg-background">
       <div className="outil-print-controls mx-auto max-w-5xl px-4 pt-6 sm:px-6">
         <Link
           to="/outils"
@@ -128,7 +128,7 @@ export function CarnetSommeilPage() {
           Tous les outils
         </Link>
 
-        <header className="mt-4 flex flex-col-reverse gap-4 rounded-[2rem] bg-surface-sky px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10">
+        <header className="mt-4 flex flex-col-reverse gap-4 rounded-hero bg-surface-sky px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-10 sm:py-10">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-strong">
               Gratuit · à imprimer
@@ -201,7 +201,7 @@ export function CarnetSommeilPage() {
 
       <div className="outil-print-controls mx-auto max-w-5xl px-4 pb-14 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10">
+          <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10">
             <p className="font-heading text-lg font-extrabold tracking-tight">Comprendre ce que vous notez</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Chez une partie des enfants TDAH, l'horloge interne est réglée plus tard. Ce que la recherche a montré, et quatre pistes à essayer.
@@ -209,13 +209,13 @@ export function CarnetSommeilPage() {
             <Link
               to="/ressources/$slug"
               params={{ slug: "horloge-interne-tdah-enfant" }}
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
+              className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
             >
               Lire l'article sur l'horloge interne
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
-          <div className="rounded-[1.75rem] bg-surface-mint p-6">
+          <div className="rounded-tile bg-surface-mint p-6">
             <p className="font-heading text-lg font-extrabold tracking-tight">Le noter sur votre téléphone</p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/80">
               Dans Tokō, le sommeil se note chaque matin et se retrouve dans le rapport à montrer au médecin.
@@ -230,6 +230,6 @@ export function CarnetSommeilPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

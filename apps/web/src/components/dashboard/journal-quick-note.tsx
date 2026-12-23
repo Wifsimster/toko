@@ -80,9 +80,9 @@ export function JournalQuickNote({
       ? t("journalQuickNote.journalTitleWithName", { name: childName })
       : t("journalQuickNote.journalTitle");
     return (
-      <section aria-labelledby="journal-composer-title" className="relative rounded-[28px] bg-surface-mint p-5">
+      <section aria-labelledby="journal-composer-title" className="relative rounded-tile bg-surface-mint p-5">
         <Mo state="theme-emotions" size={64} className="absolute top-2 right-3" />
-        <h2 id="journal-composer-title" className="pr-16 text-[1.0625rem] font-extrabold">
+        <h2 id="journal-composer-title" className="pr-16 text-lg font-extrabold">
           {title}
         </h2>
         <Textarea
@@ -95,7 +95,7 @@ export function JournalQuickNote({
         />
         <div className="mt-3">{tagChips}</div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p aria-hidden="true" className="font-hand text-[19px] leading-none font-semibold text-brand-strong">
+          <p aria-hidden="true" className="font-hand text-note leading-none font-semibold text-brand-strong">
             {t("journalQuickNote.note")}
           </p>
           <Button
@@ -145,7 +145,7 @@ export function JournalQuickNote({
           </Button>
           <Link
             to="/journal"
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("journalQuickNote.openJournal")}
             <ArrowRight className="size-3" />

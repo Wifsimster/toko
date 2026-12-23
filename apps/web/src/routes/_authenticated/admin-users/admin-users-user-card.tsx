@@ -42,7 +42,7 @@ export function UserCard({
           </CardField>
           <CardField label="Accès premium">
             {user.premiumGranted ? (
-              <Badge variant="default">Premium accordé</Badge>
+              <Badge variant="brand">Premium accordé</Badge>
             ) : (
               <span className="text-xs text-muted-foreground">Non accordé</span>
             )}

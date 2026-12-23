@@ -49,7 +49,7 @@ export function UserRow({
       </TableCell>
       <TableCell>
         {user.premiumGranted ? (
-          <Badge variant="default">Premium accordé</Badge>
+          <Badge variant="brand">Premium accordé</Badge>
         ) : (
           <span className="text-xs text-muted-foreground">Non accordé</span>
         )}

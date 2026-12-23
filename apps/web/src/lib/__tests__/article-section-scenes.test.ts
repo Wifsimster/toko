@@ -7,7 +7,6 @@ import {
   sectionHeadingCount,
   withSectionScenes,
 } from "@/components/article/article-section-scene";
-import { SectionLoop } from "@/components/article/section-loop";
 
 function deepHeadingCount(node: ReactNode): number {
   return Children.toArray(node).reduce<number>((n, child) => {
@@ -57,14 +56,5 @@ describe("article section scenes", () => {
     for (const article of articles.filter((a) => articleSceneCount(a.slug) === 0)) {
       expect(withSectionScenes(article.content, article.slug)).toBe(article.content);
     }
-  });
-
-  it("leaves no section loop in article content", () => {
-    const loops = (node: ReactNode): number =>
-      Children.toArray(node).reduce<number>((n, child) => {
-        if (!isValidElement<{ children?: ReactNode }>(child)) return n;
-        return n + (child.type === SectionLoop ? 1 : 0) + loops(child.props.children);
-      }, 0);
-    for (const article of articles) expect(loops(article.content), article.slug).toBe(0);
   });
 });

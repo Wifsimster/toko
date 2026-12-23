@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { MoArt, MoPath, MoState } from "@focusflow/mo";
+import { GARDEN_INK } from "@focusflow/mo/garden";
 import { cn } from "@/lib/utils";
 import { useMoArt } from "./use-mo-art";
 
-const INK = "#1E2A2E";
 const WHITE = "#FFFFFF";
 const MAX_GAZE = 4.5;
 const HEART = "M0 3C-1.5 0.5 -5.5 0.5 -5.5 -2.6C-5.5 -4.8 -3 -5.8 0 -3.3C3 -5.8 5.5 -4.8 5.5 -2.6C5.5 0.5 1.5 0.5 0 3Z";
@@ -28,7 +28,7 @@ export function eyeIndexes(paths: readonly MoPath[]): number[] {
     const pupil = paths[i];
     const shine = paths[i + 1];
     if (!pupil || !shine) continue;
-    if (pupil.fill !== INK || pupil.part || shine.fill !== WHITE) continue;
+    if (pupil.fill !== GARDEN_INK || pupil.part || shine.fill !== WHITE) continue;
     const pb = boxOf(pupil.d);
     if (pb.x1 - pb.x0 > 14 || pb.y1 - pb.y0 > 14) continue;
     if (!inside(boxOf(shine.d), pb)) continue;

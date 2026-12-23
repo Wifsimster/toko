@@ -379,7 +379,7 @@ function SequenceHeader({
   const { t } = useTranslation();
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <span className="font-hand text-[21px] leading-none font-semibold text-brand-strong">
+      <span className="font-hand text-note leading-none font-semibold text-brand-strong">
         {t("timer.sequenceKicker", {
           name: activeSequence.label,
           current: currentStepIndex + 1,
@@ -387,7 +387,7 @@ function SequenceHeader({
         })}
       </span>
       {currentStep && (
-        <span className="text-[28px] leading-tight font-extrabold tracking-[-0.02em] text-foreground">
+        <span className="text-3xl leading-tight font-extrabold tracking-[-0.02em] text-foreground">
           {currentStep.label}
         </span>
       )}

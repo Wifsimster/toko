@@ -57,7 +57,7 @@ export type NavItem = {
 export const moreNavItem: NavItem = { to: "/plus", labelKey: "nav.more", icon: Menu, group: "main" };
 
 export const navItems: readonly NavItem[] = [
-  { to: "/dashboard", labelKey: "nav.today", shortLabelKey: "nav.home", icon: BarChart3, primary: true, group: "main" },
+  { to: "/dashboard", labelKey: "nav.home", shortLabelKey: "nav.home", icon: BarChart3, primary: true, group: "main" },
   { to: "/journal", labelKey: "nav.tracking", shortLabelKey: "nav.trackingShort", icon: NotebookPen, primary: true, group: "main" },
   { to: "/barkley", labelKey: "nav.barkley", shortLabelKey: "nav.barkleyShort", icon: ClipboardList, primary: true, group: "main" },
   { to: "/account", labelKey: "nav.account", shortLabelKey: "nav.accountShort", icon: UserCog, group: "main" },

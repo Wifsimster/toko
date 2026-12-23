@@ -103,7 +103,7 @@ export function CompanionCollection({
                     {name}
                   </span>
                   {isNew && (
-                    <span className="text-[0.65rem] font-medium uppercase tracking-wide text-brand-strong">
+                    <span className="text-2xs font-medium uppercase tracking-wide text-brand-strong">
                       {t("timer.collection.new")}
                     </span>
                   )}

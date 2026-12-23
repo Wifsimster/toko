@@ -13,6 +13,7 @@ import {
   CalendarClock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import {
   Card,
   CardContent,
@@ -155,12 +156,10 @@ function AccountPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Link to="/report">
-              <Button variant="outline" className="gap-2">
-                <FileText className="size-4" data-icon="inline-start" />
-                {t("account.generateReport")}
-                <ArrowRight className="size-4" data-icon="inline-end" />
-              </Button>
+            <Link to="/report" className={buttonVariants({ variant: "outline", className: "gap-2" })}>
+              <FileText className="size-4" data-icon="inline-start" />
+              {t("account.generateReport")}
+              <ArrowRight className="size-4" data-icon="inline-end" />
             </Link>
           </CardContent>
         </Card>
@@ -329,7 +328,7 @@ function AccountPage() {
       </Card>
 
       <div className="flex flex-col items-center gap-1.5 pb-2">
-        <p className="text-center text-xs text-muted-foreground/80">
+        <p className="text-center text-xs text-muted-foreground">
           {t("account.buildStamp", {
             version: __APP_VERSION__,
             date: buildDate,
@@ -338,7 +337,7 @@ function AccountPage() {
         </p>
         <Link
           to="/nouveautes"
-          className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-brand-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-brand-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           {t("changelog.fromAccount")}
           <ArrowRight className="size-3.5" aria-hidden="true" />

@@ -34,7 +34,7 @@ export function EmptyState({
         {note && (
           <p
             aria-hidden="true"
-            className="font-hand max-w-full -rotate-3 text-[1.3125rem] leading-none font-semibold text-muted-foreground [overflow-wrap:anywhere]"
+            className="font-hand max-w-full -rotate-3 text-note leading-none font-semibold text-muted-foreground [overflow-wrap:anywhere]"
           >
             {note}
           </p>
@@ -51,7 +51,7 @@ export function EmptyState({
           {title}
         </h2>
         {description && (
-          <p className="text-[0.9375rem] leading-snug text-muted-foreground">{description}</p>
+          <p className="text-md leading-snug text-muted-foreground">{description}</p>
         )}
       </div>
       {action}

@@ -46,7 +46,7 @@ export function KoeWidget() {
       user={{ id: user.id, name: user.name, email: user.email }}
       userHash={hashData.hash}
       position="bottom-right"
-      theme={{ accentColor: "#c2410c", mode: "light" }}
+      theme={{ accentColor: "#23676e", mode: "light" }}
       locale={locale}
       defaultOpen={openCount > 0}
     />

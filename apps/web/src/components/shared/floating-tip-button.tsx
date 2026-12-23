@@ -60,7 +60,7 @@ export function FloatingTipButton() {
           <button
             type="button"
             aria-label={t("featureTip.open")}
-            className="relative flex size-11 items-center justify-center rounded-full bg-[color-mix(in_oklab,#818cf8_12%,var(--color-background))] text-info-foreground ring-1 ring-info-border transition-colors hover:bg-[color-mix(in_oklab,#818cf8_20%,var(--color-background))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring landscape:max-md:size-9"
+            className="relative flex size-11 items-center justify-center rounded-full bg-background bg-linear-to-r from-info-surface to-info-surface text-info-foreground ring-1 ring-info-border transition-colors hover:from-info-border hover:to-info-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring landscape:max-md:size-9"
           >
             <Lightbulb className="relative size-[1.125rem]" aria-hidden="true" />
           </button>
@@ -70,7 +70,7 @@ export function FloatingTipButton() {
         side="bottom"
         align="end"
         sideOffset={8}
-        className="w-[min(20rem,calc(100vw-2rem))] border border-info-border bg-[color-mix(in_oklab,#3b82f6_14%,var(--color-popover))] text-info-foreground shadow-md"
+        className="w-[min(20rem,calc(100vw-2rem))] border border-info-border bg-popover bg-linear-to-r from-info-surface to-info-surface text-info-foreground shadow-md"
       >
         <div className="flex items-start gap-2">
           <Lightbulb className="mt-0.5 size-4 shrink-0" />

@@ -12,7 +12,7 @@ Page d'accueil du groupe « Suivi » : un point d'entrée unique vers tous les �
 saisie quotidienne, pour garder la barre latérale courte sans enterrer les
 fonctionnalités dans un menu secondaire.
 
-## Tableau de bord — `/dashboard`
+## Accueil — `/dashboard`
 
 Vue synthétique affichant :
 

@@ -60,7 +60,7 @@ export function ParentMoodWidget() {
       <CardContent className="space-y-4 p-5">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[15px] font-semibold text-foreground">
+            <p className="text-md font-semibold text-foreground">
               {t("parentMood.eyebrow")}
             </p>
             <p className="text-sm leading-snug text-muted-foreground">
@@ -89,7 +89,7 @@ export function ParentMoodWidget() {
                 )}
               >
                 <Mo state={face.state} size={44} />
-                <span className="w-full text-center text-[11px] leading-tight font-medium text-muted-foreground [overflow-wrap:anywhere]">
+                <span className="w-full text-center text-2xs leading-tight font-medium text-muted-foreground [overflow-wrap:anywhere]">
                   {t(`parentMood.scoreLabel.${score}`)}
                 </span>
               </button>

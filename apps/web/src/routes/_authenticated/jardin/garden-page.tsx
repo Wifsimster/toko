@@ -20,8 +20,8 @@ export default function GardenPage() {
     <div className="mx-auto w-full max-w-2xl space-y-4">
       <PageHeader title={t("pause.garden.title")} description={t("pause.garden.pageBody")} />
 
-      <section className="overflow-hidden rounded-[28px] border border-sage-200 bg-sage-100 p-5">
-        <p aria-hidden="true" className="font-hand text-[21px] leading-none font-semibold whitespace-pre text-brand-strong">
+      <section className="overflow-hidden rounded-tile border border-sage-200 bg-sage-100 p-5">
+        <p aria-hidden="true" className="font-hand text-note leading-none font-semibold whitespace-pre text-brand-strong">
           {t("pause.garden.note")}
         </p>
         <div className="mx-auto mt-2 w-full max-w-[13rem]">
@@ -35,8 +35,8 @@ export default function GardenPage() {
         </div>
       </section>
 
-      <section aria-labelledby="garden-week-title" className="rounded-[28px] border border-border bg-card p-5">
-        <h2 id="garden-week-title" className="text-[0.9375rem] font-semibold">
+      <section aria-labelledby="garden-week-title" className="rounded-tile border border-border bg-card p-5">
+        <h2 id="garden-week-title" className="text-md font-semibold">
           {t("pause.garden.thisWeek")}
         </h2>
         <GardenWeek week={garden.week} today={garden.today} className="mt-3" />

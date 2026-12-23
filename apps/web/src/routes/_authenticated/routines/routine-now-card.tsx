@@ -28,13 +28,13 @@ export function RoutineNowCard({
   return (
     <section
       aria-labelledby="routine-now-title"
-      className={cn("relative overflow-hidden rounded-[28px] p-5", SLOT_SURFACE[routine.timeOfDay])}
+      className={cn("relative overflow-hidden rounded-tile p-5", SLOT_SURFACE[routine.timeOfDay])}
     >
       <Mo state="theme-cadre" size={112} className="absolute top-3 right-2 sm:right-4" />
-      <p aria-hidden="true" className="font-hand pr-28 text-[21px] leading-none font-semibold">
+      <p aria-hidden="true" className="font-hand pr-28 text-note leading-none font-semibold">
         {t(`routines.now.kicker.${routine.timeOfDay}`)}
       </p>
-      <h2 id="routine-now-title" className="mt-1 max-w-[calc(100%-7.5rem)] text-[23px] leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]">
+      <h2 id="routine-now-title" className="mt-1 max-w-[calc(100%-7.5rem)] text-title leading-[1.15] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]">
         {routine.name}
       </h2>
       <ul aria-label={t("routines.now.stepsLabel")} className="mt-3 flex max-w-[calc(100%-7rem)] flex-wrap gap-1.5">

@@ -140,7 +140,7 @@ export function CoParentSection({ childId }: Props) {
               {t("childAccess.attestationLabel")}
             </Label>
           </div>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-2xs leading-relaxed text-muted-foreground">
             {t("childAccess.consentNoticeShort")}{" "}
             {t("childAccess.controllerNotice")}
           </p>
@@ -293,7 +293,7 @@ function MemberRow({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Badge variant={row.role === "owner" ? "default" : "outline"}>
+        <Badge variant={row.role === "owner" ? "brand" : "outline"}>
           {row.role === "owner"
             ? t("childAccess.roleOwner")
             : t("childAccess.roleCoParent")}

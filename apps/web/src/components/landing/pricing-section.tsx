@@ -107,12 +107,12 @@ export function PricingSection() {
           </Card>
 
           <div className="relative">
-            <div className="absolute -top-3 right-4 z-10 rounded-full border border-brand/30 bg-background px-2.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-brand-strong shadow-sm">
+            <div className="absolute -top-3 right-4 z-10 rounded-full border border-brand/30 bg-background px-2.5 py-0.5 text-2xs font-semibold uppercase tracking-wide text-brand-strong">
               {t("landing.pricing.trialBadge")}
             </div>
-            <Card className="border-brand/30 shadow-lg shadow-brand/10">
+            <Card className="border-brand/30">
               <CardHeader>
-                <Badge className="mb-3 w-fit shadow-sm">
+                <Badge variant="brand" className="mb-3 w-fit">
                   {t("landing.pricing.recommended")}
                 </Badge>
                 <CardTitle className="font-heading text-xl font-semibold">
@@ -143,7 +143,7 @@ export function PricingSection() {
                     <span className="text-sm font-semibold uppercase tracking-wide text-brand-strong">
                       {t("landing.pricing.intervalAnnual")}
                     </span>
-                    <span className="rounded-full bg-primary px-2 py-0.5 text-2xs font-semibold text-primary-foreground">
+                    <span className="rounded-full bg-brand/12 px-2 py-0.5 text-2xs font-semibold text-brand-strong">
                       {t("landing.pricing.intervalSaveBadge")}
                     </span>
                   </div>
@@ -167,7 +167,7 @@ export function PricingSection() {
                     }}
                     className={cn(
                       buttonVariants({ size: "lg" }),
-                      "w-full shadow-sm shadow-brand/20",
+                      "w-full",
                     )}
                   >
                     {t("landing.pricing.family.ctaAnnual")}
@@ -213,7 +213,7 @@ export function PricingSection() {
           <h3 className="text-center font-heading text-lg font-semibold text-foreground">
             {t("landing.pricing.comparisonTitle")}
           </h3>
-          <div className="mt-6 overflow-x-auto rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm">
+          <div role="region" tabIndex={0} aria-label={t("landing.pricing.comparisonTitle")} className="mt-6 overflow-x-auto rounded-xl border border-border/60 bg-card/60 backdrop-blur-sm">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr className="border-b border-border/60 bg-muted/40">
@@ -247,7 +247,7 @@ export function PricingSection() {
                       ) : row.free ? (
                         <Check className="mx-auto size-4 text-sage-600" />
                       ) : (
-                        <X className="mx-auto size-4 text-muted-foreground/40" />
+                        <X className="mx-auto size-4 text-muted-foreground" />
                       )}
                     </td>
                     <td className="px-4 py-3 text-center">
@@ -260,7 +260,7 @@ export function PricingSection() {
                       ) : row.family ? (
                         <Check className="mx-auto size-4 text-brand-strong" />
                       ) : (
-                        <X className="mx-auto size-4 text-muted-foreground/40" />
+                        <X className="mx-auto size-4 text-muted-foreground" />
                       )}
                     </td>
                   </tr>

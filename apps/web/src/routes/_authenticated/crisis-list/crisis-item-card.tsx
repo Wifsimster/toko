@@ -66,7 +66,7 @@ export function SortableCrisisItemCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`relative flex min-h-32 flex-col rounded-[20px] p-2 transition-shadow ${
+      className={`relative flex min-h-32 flex-col rounded-2xl p-2 transition-shadow ${
         TILE_SURFACES[index % TILE_SURFACES.length]
       } ${isDragging ? "z-10 opacity-60 shadow-lg" : ""}`}
     >
@@ -77,7 +77,7 @@ export function SortableCrisisItemCard({
         <div className="flex">
         <button
           type="button"
-          className="flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded text-foreground/40 hover:text-foreground active:cursor-grabbing"
+          className="flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded text-foreground/60 hover:text-foreground active:cursor-grabbing"
           aria-label={t("crisis.reorder")}
           {...attributes}
           {...listeners}
@@ -91,7 +91,7 @@ export function SortableCrisisItemCard({
                 type="button"
                 disabled={deleteItem.isPending}
                 aria-label={t("crisis.delete")}
-                className="flex size-11 items-center justify-center rounded text-foreground/40 transition-colors hover:text-destructive"
+                className="flex size-11 items-center justify-center rounded text-foreground/60 transition-colors hover:text-destructive"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -121,7 +121,7 @@ export function SortableCrisisItemCard({
       </div>
       <button
         type="button"
-        className="mt-1 flex flex-1 cursor-pointer items-end px-2 pb-1.5 text-left text-[0.9375rem] leading-snug font-bold [overflow-wrap:anywhere]"
+        className="mt-1 flex flex-1 cursor-pointer items-end px-2 pb-1.5 text-left text-md leading-snug font-bold [overflow-wrap:anywhere]"
         onClick={() => onEdit(item)}
       >
         {item.label}

@@ -193,7 +193,7 @@ export function InlineQuiz({
                         <p className="text-sm font-medium">
                             {t("barkley.formation.quizCompleted")}
                         </p>
-                        <p className="text-xs opacity-80">
+                        <p className="text-xs">
                             {t("barkley.formation.quizCompletedDesc")}
                         </p>
                     </div>

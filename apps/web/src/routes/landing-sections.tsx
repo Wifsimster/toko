@@ -60,7 +60,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-[max(1rem,env(safe-area-inset-left))]">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex min-h-11 items-center gap-2">
           <BrandLogo className="size-8 rounded-lg" />
           <span className="font-wordmark text-xl font-semibold tracking-tight text-foreground">
             Tokō
@@ -112,7 +112,7 @@ export function Nav() {
             location="header"
             className={cn(
               buttonVariants(),
-              "gap-2 shadow-sm",
+              "gap-2",
             )}
           >
             <span className="hidden min-[360px]:inline">
@@ -242,7 +242,7 @@ export function HeroSection() {
             location="hero"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "w-full gap-2 px-8 text-base shadow-md shadow-brand/20 sm:w-auto",
+              "w-full gap-2 px-8 text-base sm:w-auto",
             )}
           >
             {t("landing.hero.ctaPrimary")}
@@ -256,7 +256,7 @@ export function HeroSection() {
           </a>
         </div>
 
-        <p className="mt-3 text-sm text-muted-foreground/80">
+        <p className="mt-3 text-sm text-muted-foreground">
           {t("landing.hero.noCard")}
         </p>
       </div>
@@ -283,7 +283,7 @@ export function OutilsSection() {
           </div>
           <Link
             to="/outils"
-            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-strong hover:underline sm:self-auto"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-brand-strong hover:underline sm:self-auto"
           >
             Tous les outils
             <ArrowRight className="size-3.5" aria-hidden />
@@ -561,7 +561,7 @@ export function AndroidWaitlistSection() {
             {t("landing.androidWaitlist.error")}
           </p>
         )}
-        <p className="mt-3 text-xs text-muted-foreground/80">
+        <p className="mt-3 text-xs text-muted-foreground">
           {t("landing.androidWaitlist.note")}
         </p>
       </div>
@@ -586,14 +586,14 @@ export function FinalCtaSection() {
             location="final"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "w-full gap-2 px-8 text-base shadow-md shadow-brand/20 sm:w-auto",
+              "w-full gap-2 px-8 text-base sm:w-auto",
             )}
           >
             {t("landing.finalCta.cta")}
             <ArrowRight className="size-4" />
           </SignupCtaLink>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground/80">
+        <p className="mt-4 text-sm text-muted-foreground">
           {t("landing.hero.noCard")}
         </p>
       </div>
@@ -621,34 +621,34 @@ export function LandingFooter() {
             {t("landing.footer.tagline")}
           </span>
         </div>
-        <p className="text-xs text-muted-foreground/60">
+        <p className="text-xs text-muted-foreground">
           {t("landing.footer.version", {
             version: __APP_VERSION__,
             date: buildDate,
           })}
         </p>
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-0 text-sm text-muted-foreground">
           <Link
             to="/mentions-legales"
-            className="transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             {t("landing.footer.legal")}
           </Link>
           <Link
             to="/cgu"
-            className="transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             {t("landing.footer.cgu")}
           </Link>
           <Link
             to="/confidentialite"
-            className="transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             {t("landing.footer.privacy")}
           </Link>
           <Link
             to="/contact"
-            className="transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             {t("landing.footer.contact")}
           </Link>
@@ -656,7 +656,7 @@ export function LandingFooter() {
             href="/discord"
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
           >
             Discord
           </a>

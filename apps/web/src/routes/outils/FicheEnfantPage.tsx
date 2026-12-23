@@ -69,7 +69,7 @@ export function FicheEnfantPage() {
   const trimmed = name.trim();
 
   return (
-    <div className="outil-print min-h-dvh bg-background">
+    <main className="outil-print min-h-dvh bg-background">
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pt-6 sm:px-6">
         <ToolHero
           tile="bg-surface-honey"
@@ -141,7 +141,7 @@ export function FicheEnfantPage() {
       </div>
 
       <div className="fiche-doc mx-auto mt-4 max-w-3xl px-4 pb-10 sm:px-6">
-        <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
+        <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10 sm:p-8 print:rounded-none print:bg-white print:p-0 print:ring-0">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-heading text-2xl font-extrabold tracking-tight">
@@ -169,7 +169,7 @@ export function FicheEnfantPage() {
       </div>
 
       <div className="outil-print-controls mx-auto max-w-3xl px-4 pb-14 sm:px-6">
-        <div className="rounded-[1.75rem] bg-card p-6 ring-1 ring-foreground/10">
+        <div className="rounded-tile bg-card p-6 ring-1 ring-foreground/10">
           <p className="font-heading text-lg font-extrabold tracking-tight">Parler avec l'enseignant</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Que répondre à « il se disperse » ou « il ne finit pas son travail » ? Ce que ces remarques décrivent vraiment.
@@ -177,13 +177,13 @@ export function FicheEnfantPage() {
           <Link
             to="/ressources/$slug"
             params={{ slug: "retours-enseignant-tdah-enfant" }}
-            className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
+            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-strong hover:underline"
           >
             Lire l'article
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

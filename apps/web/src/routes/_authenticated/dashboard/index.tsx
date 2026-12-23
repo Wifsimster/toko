@@ -7,7 +7,7 @@ const DashboardPage = lazy(() => import("./dashboard-page"));
 export const Route = createFileRoute("/_authenticated/dashboard/")({
   component: DashboardRoute,
   staticData: {
-    crumb: "nav.dashboard",
+    crumb: "nav.home",
   },
 });
 

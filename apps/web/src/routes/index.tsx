@@ -38,16 +38,18 @@ function LandingPage() {
   return (
     <div className="min-h-dvh bg-background">
       <Nav />
-      <HeroSection />
-      <OutilsSection />
-      <TrustBar />
-      <ResourcesTeaser />
-      <FeaturesSection />
-      <FormationBanner />
-      <TestimonialsSection />
-      <PricingSection />
-      <AndroidWaitlistSection />
-      <FinalCtaSection />
+      <main>
+        <HeroSection />
+        <OutilsSection />
+        <TrustBar />
+        <ResourcesTeaser />
+        <FeaturesSection />
+        <FormationBanner />
+        <TestimonialsSection />
+        <PricingSection />
+        <AndroidWaitlistSection />
+        <FinalCtaSection />
+      </main>
       <LandingFooter />
     </div>
   );

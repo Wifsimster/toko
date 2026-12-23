@@ -32,7 +32,7 @@ export function BarkleyProgressCard() {
             <ClipboardList className="size-4" />
             {t("barkleyProgress.title")}
           </CardTitle>
-          <ChevronRight aria-hidden="true" className="size-3.5 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-brand-strong" />
+          <ChevronRight aria-hidden="true" className="size-3.5 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-brand-strong" />
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4">

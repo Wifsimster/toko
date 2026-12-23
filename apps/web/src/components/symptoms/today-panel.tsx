@@ -80,15 +80,15 @@ export function SymptomTodayPanel({
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <section aria-labelledby="symptom-today-title" className="rounded-[28px] border border-border bg-card p-5">
-        <h2 id="symptom-today-title" className="text-[1.0625rem] font-extrabold">
+      <section aria-labelledby="symptom-today-title" className="rounded-tile border border-border bg-card p-5">
+        <h2 id="symptom-today-title" className="text-lg font-extrabold">
           {t("symptoms.today.title")}
         </h2>
         {todayEntry ? (
           <div className="mt-3 space-y-3">
             <div
               className={cn(
-                "flex min-h-16 items-center gap-3 rounded-[20px] px-4 py-3",
+                "flex min-h-16 items-center gap-3 rounded-2xl px-4 py-3",
                 DAY_LEVEL_SURFACE[dayLevelOf(todayEntry)],
               )}
             >
@@ -115,7 +115,7 @@ export function SymptomTodayPanel({
                     aria-checked={selected}
                     onClick={() => setChoice(tile.key)}
                     className={cn(
-                      "flex min-h-16 items-center gap-3 rounded-[20px] border-2 px-3 py-2 text-left transition-colors",
+                      "flex min-h-16 items-center gap-3 rounded-2xl border-2 px-3 py-2 text-left transition-colors",
                       DAY_LEVEL_SURFACE[CHOICE_LEVEL[tile.key]],
                       selected ? "border-foreground" : "border-transparent",
                     )}
@@ -123,7 +123,7 @@ export function SymptomTodayPanel({
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card">
                       {tile.art}
                     </span>
-                    <span className="flex-1 text-[1.0625rem] font-bold">{tile.label}</span>
+                    <span className="flex-1 text-lg font-bold">{tile.label}</span>
                     {selected && <Check className="size-5 text-brand-strong" aria-hidden="true" />}
                   </button>
                 );
@@ -132,7 +132,7 @@ export function SymptomTodayPanel({
             <button
               type="button"
               onClick={() => onRefine(choice ? valuesFor(choice) : symptomValuesOf(latest))}
-              className="mt-3 flex min-h-12 w-full items-center justify-between gap-3 rounded-[16px] border border-border px-4 text-left hover:bg-muted"
+              className="mt-3 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-border px-4 text-left hover:bg-muted"
             >
               <span>
                 <span className="block text-sm font-semibold">{t("symptoms.today.refine")}</span>
@@ -152,8 +152,8 @@ export function SymptomTodayPanel({
         )}
       </section>
 
-      <section aria-labelledby="symptom-week-title" className="rounded-[28px] border border-border bg-card p-5">
-        <h2 id="symptom-week-title" className="text-[0.9375rem] font-semibold">
+      <section aria-labelledby="symptom-week-title" className="rounded-tile border border-border bg-card p-5">
+        <h2 id="symptom-week-title" className="text-md font-semibold">
           {t("symptoms.today.weekTitle")}
         </h2>
         <ol className="mt-3 flex justify-between">
@@ -174,7 +174,7 @@ export function SymptomTodayPanel({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "block size-8 rounded-[10px]",
+                    "block size-8 rounded-md",
                     day.level ? DAY_LEVEL_SURFACE[day.level] : "border-[1.5px] border-dashed border-border bg-card",
                     day.level === "ok" && "ring-1 ring-border ring-inset",
                   )}

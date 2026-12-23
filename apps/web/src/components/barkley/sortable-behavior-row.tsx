@@ -60,7 +60,7 @@ export function SortableBehaviorRow({
         type="button"
         {...attributes}
         {...listeners}
-        className="cursor-grab touch-none rounded p-0.5 text-muted-foreground/40 hover:text-muted-foreground transition-colors active:cursor-grabbing"
+        className="cursor-grab touch-none rounded p-0.5 text-muted-foreground/70 hover:text-muted-foreground transition-colors active:cursor-grabbing"
       >
         <GripVertical className="size-4" />
       </button>
@@ -90,7 +90,7 @@ export function SortableBehaviorRow({
               {checked ? (
                 <Star aria-hidden="true" className="size-5 fill-status-warning text-status-warning" />
               ) : (
-                <Star aria-hidden="true" className="size-5 text-muted-foreground/30" />
+                <Star aria-hidden="true" className="size-5 text-muted-foreground/70" />
               )}
             </button>
           </div>
@@ -102,7 +102,7 @@ export function SortableBehaviorRow({
           name={behavior.name}
           onDelete={onDelete}
           pending={deletePending}
-          className="text-muted-foreground/40 hover:text-destructive transition-colors p-1 rounded"
+          className="text-muted-foreground/70 hover:text-destructive transition-colors p-1 rounded"
         />
       </div>
     </div>

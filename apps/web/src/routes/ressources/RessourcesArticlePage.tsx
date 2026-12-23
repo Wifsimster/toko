@@ -29,10 +29,10 @@ import {
   WelcomeIntro,
 } from "@/components/article/article-elements";
 import { withSectionScenes } from "@/components/article/article-section-scene";
-import { getClusterTheme } from "@/components/article/article-cluster-theme";
+import { ArticleCard } from "@/components/article/article-card";
 import { cn } from "@/lib/utils";
 import { TopNav } from "./top-nav";
-import { Footer } from "./footer";
+import { PublicFooter } from "@/components/layout/public-footer";
 import { parseISODate } from "@/lib/date";
 import { SignupCtaLink } from "@/components/shared/signup-cta-link";
 import { frenchSpacing, frenchSpacingNode } from "@/lib/french-spacing";
@@ -116,203 +116,170 @@ export function RessourcesArticlePage() {
   return (
     <div className="min-h-dvh bg-background">
       <TopNav showReadingProgress quietCta />
-
-      {incomingShareId && (
-        <div className="border-b border-brand/20 bg-brand/5">
-          <div className="mx-auto flex max-w-2xl items-start gap-3 px-5 py-3 sm:px-6">
-            <HandHeart className="mt-0.5 size-4 shrink-0 text-brand-strong" />
-            <p className="text-sm leading-relaxed text-foreground/90">
-              Un parent proche vous a partagé ce guide. Prenez le temps de le
-              lire à votre rythme, il est écrit pour être compris sans
-              connaissances préalables.
-            </p>
+      <main>
+        {incomingShareId && (
+          <div className="border-b border-brand/20 bg-brand/5">
+            <div className="mx-auto flex max-w-2xl items-start gap-3 px-5 py-3 sm:px-6">
+              <HandHeart className="mt-0.5 size-4 shrink-0 text-brand-strong" />
+              <p className="text-sm leading-relaxed text-foreground/90">
+                Un parent proche vous a partagé ce guide. Prenez le temps de le
+                lire à votre rythme, il est écrit pour être compris sans
+                connaissances préalables.
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <article className="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:py-14">
-        <Link
-          to="/ressources"
-          className="-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" />
-          Toutes les ressources
-        </Link>
+        <article className="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:py-14">
+          <Link
+            to="/ressources"
+            className="-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-3.5" />
+            Toutes les ressources
+          </Link>
 
-        <div className="mt-6">
-          <ArticleHero
-            slug={article.slug}
-            cluster={article.cluster}
-            title={article.title}
-            excerpt={article.excerpt}
-            chips={[`${article.readTime} de lecture`, `Revu le ${reviewedOn}`]}
-            reviewer={article.reviewer ?? DEFAULT_REVIEWER}
+          <div className="mt-6">
+            <ArticleHero
+              slug={article.slug}
+              cluster={article.cluster}
+              title={article.title}
+              excerpt={article.excerpt}
+              chips={[`${article.readTime} de lecture`, `Revu le ${reviewedOn}`]}
+              reviewer={article.reviewer ?? DEFAULT_REVIEWER}
+            />
+          </div>
+
+          <div className="mt-10 lg:grid lg:grid-cols-[13rem_minmax(0,42rem)] lg:gap-14">
+            <aside className="hidden lg:block">
+              <ArticleTocRail entries={tocEntries} className="sticky top-24" />
+            </aside>
+            <div className="min-w-0">
+          <WelcomeIntro audience={article.audience} />
+
+          <ArticleToc
+            entries={tocEntries}
+            readTime={article.readTime}
+            className="lg:hidden"
           />
-        </div>
 
-        <div className="mt-10 lg:grid lg:grid-cols-[13rem_minmax(0,42rem)] lg:gap-14">
-          <aside className="hidden lg:block">
-            <ArticleTocRail entries={tocEntries} className="sticky top-24" />
-          </aside>
-          <div className="min-w-0">
-        <WelcomeIntro audience={article.audience} />
-
-        <ArticleToc
-          entries={tocEntries}
-          readTime={article.readTime}
-          className="lg:hidden"
-        />
-
-        <div ref={bodyRef} className="article-body mt-8">
-          {content}
-        </div>
-
-        {article.faq && article.faq.length > 0 && (
-          <section className="mt-14 border-t border-border/60 pt-10">
-            <h2 className="font-heading text-2xl font-extrabold tracking-tight">
-              Questions fréquentes
-            </h2>
-            <div className="mt-6 space-y-3">
-              {article.faq.map((item) => (
-                <details
-                  key={item.question}
-                  className="group rounded-lg border border-border/60 bg-card/60 px-4 py-3 open:bg-card/90"
-                >
-                  <summary className="cursor-pointer list-none font-heading text-base font-semibold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
-                    <span className="flex items-start justify-between gap-3">
-                      <span>{frenchSpacing(item.question)}</span>
-                      <span
-                        aria-hidden
-                        className="mt-1 shrink-0 text-brand-strong transition-transform group-open:rotate-45"
-                      >
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-base leading-relaxed text-foreground/80">
-                    {frenchSpacing(item.answer)}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <p className="mt-10 rounded-lg border border-border/60 bg-muted/30 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-          Ces stratégies s'ajoutent, elles ne remplacent pas, l'évaluation
-          médicale. Si les difficultés persistent malgré une bonne structure
-          au quotidien, parlez-en à votre pédiatre ou pédopsychiatre.
-        </p>
-
-        <Card className="mt-8 border-brand/20 bg-gradient-to-br from-accent/10 to-transparent">
-          <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-strong">
-                <Sparkles className="size-5" />
-              </div>
-              <div>
-                <p className="font-heading font-semibold text-foreground">
-                  Passez à l'action avec Tokō
-                </p>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  Mettez en pratique grâce à {featureLabels[article.ctaTarget]}.
-                </p>
-              </div>
-            </div>
-            <SignupCtaLink
-              location="article"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "w-full gap-2 shadow-sm sm:w-auto",
-              )}
-            >
-              {article.ctaLabel}
-              <ArrowRight className="size-4" />
-            </SignupCtaLink>
-          </CardContent>
-        </Card>
-
-        {!incomingShareId && (
-          <section className="mt-12">
-            <Card className="border-sage-200/60 bg-sage-50/40">
-              <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sage-100 text-sage-700">
-                    <MessageCircle className="size-5" />
-                  </div>
-                  <div>
-                    <p className="font-heading font-semibold text-foreground">
-                      Votre entourage aussi doit comprendre
-                    </p>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
-                      Envoyez ce guide à un proche qui a besoin de mieux
-                      comprendre. En 1 minute.
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={() => setShareOpen(true)}
-                  className="w-full gap-2 sm:w-auto"
-                >
-                  <MessageCircle className="size-4" />
-                  Envoyer à un proche
-                </Button>
-              </CardContent>
-            </Card>
-          </section>
-        )}
-
-        {related.length > 0 && (
-          <section className="mt-16 border-t border-border/60 pt-10">
-            <h2 className="font-heading text-xl font-semibold tracking-tight">
-              À lire ensuite
-            </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {related.map((r) => {
-                const rTheme = getClusterTheme(r.cluster);
-                const RIcon = rTheme.icon;
-                return (
-                  <Link
-                    key={r.slug}
-                    to="/ressources/$slug"
-                    params={{ slug: r.slug }}
-                    className="group"
-                  >
-                    <Card className="h-full border-border/60 transition-all duration-300 hover:border-brand/20">
-                      <CardContent className="flex gap-3 py-5">
-                        <div
-                          className={cn(
-                            "flex size-9 shrink-0 items-center justify-center rounded-lg",
-                            rTheme.iconBg,
-                            rTheme.iconColor,
-                          )}
-                        >
-                          <RIcon className="size-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium text-brand-strong">
-                            {r.cluster}
-                          </p>
-                          <p className="mt-1 font-heading font-semibold leading-snug group-hover:text-brand-strong">
-                            {frenchSpacing(r.title)}
-                          </p>
-                          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground line-clamp-2">
-                            {r.excerpt}
-                          </p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
+          <div ref={bodyRef} className="article-body mt-8">
+            {content}
           </div>
-        </div>
-      </article>
+
+          {article.faq && article.faq.length > 0 && (
+            <section className="mt-14 border-t border-border/60 pt-10">
+              <h2 className="font-heading text-2xl font-extrabold tracking-tight">
+                Questions fréquentes
+              </h2>
+              <div className="mt-6 space-y-3">
+                {article.faq.map((item) => (
+                  <details
+                    key={item.question}
+                    className="group rounded-lg border border-border/60 bg-card/60 px-4 py-3 open:bg-card/90"
+                  >
+                    <summary className="cursor-pointer list-none font-heading text-base font-semibold text-foreground marker:hidden [&::-webkit-details-marker]:hidden">
+                      <span className="flex items-start justify-between gap-3">
+                        <span>{frenchSpacing(item.question)}</span>
+                        <span
+                          aria-hidden
+                          className="mt-1 shrink-0 text-brand-strong transition-transform group-open:rotate-45"
+                        >
+                          +
+                        </span>
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-base leading-relaxed text-foreground/80">
+                      {frenchSpacing(item.answer)}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <p className="mt-10 rounded-lg border border-border/60 bg-muted/30 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+            Ces stratégies s'ajoutent, elles ne remplacent pas, l'évaluation
+            médicale. Si les difficultés persistent malgré une bonne structure
+            au quotidien, parlez-en à votre pédiatre ou pédopsychiatre.
+          </p>
+
+          <Card className="mt-8 border-transparent bg-surface-sky">
+            <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-strong">
+                  <Sparkles className="size-5" />
+                </div>
+                <div>
+                  <p className="font-heading font-semibold text-foreground">
+                    Passez à l'action avec Tokō
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    Mettez en pratique grâce à {featureLabels[article.ctaTarget]}.
+                  </p>
+                </div>
+              </div>
+              <SignupCtaLink
+                location="article"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "w-full gap-2 sm:w-auto",
+                )}
+              >
+                {article.ctaLabel}
+                <ArrowRight className="size-4" />
+              </SignupCtaLink>
+            </CardContent>
+          </Card>
+
+          {!incomingShareId && (
+            <section className="mt-12">
+              <Card className="border-transparent bg-surface-mint/40">
+                <CardContent className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sage-100 text-sage-700">
+                      <MessageCircle className="size-5" />
+                    </div>
+                    <div>
+                      <p className="font-heading font-semibold text-foreground">
+                        Votre entourage aussi doit comprendre
+                      </p>
+                      <p className="mt-0.5 text-sm text-muted-foreground">
+                        Envoyez ce guide à un proche qui a besoin de mieux
+                        comprendre. En 1 minute.
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setShareOpen(true)}
+                    className="w-full gap-2 sm:w-auto"
+                  >
+                    <MessageCircle className="size-4" />
+                    Envoyer à un proche
+                  </Button>
+                </CardContent>
+              </Card>
+            </section>
+          )}
+
+          {related.length > 0 && (
+            <section className="mt-16 border-t border-border/60 pt-10">
+              <h2 className="font-heading text-xl font-semibold tracking-tight">
+                À lire ensuite
+              </h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {related.map((r) => (
+                  <ArticleCard key={r.slug} article={r} to="/ressources/$slug" />
+                ))}
+              </div>
+            </section>
+          )}
+            </div>
+          </div>
+        </article>
+      </main>
 
       <ShareDialog
         open={shareOpen}
@@ -321,7 +288,7 @@ export function RessourcesArticlePage() {
         articleTitle={article.title}
       />
 
-      <Footer />
+      <PublicFooter />
     </div>
   );
 }

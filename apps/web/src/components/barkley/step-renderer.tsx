@@ -39,17 +39,17 @@ function SectionHeading({
     children: React.ReactNode;
 }) {
     return (
-        <h3 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-balance">
+        <h2 className="flex items-baseline gap-2 text-lg font-semibold tracking-tight text-balance">
             <Icon className="size-4 shrink-0 translate-y-0.5 text-brand-strong" />
             {children}
-        </h3>
+        </h2>
     );
 }
 
 function CalloutBlock({ callout }: { callout: CalloutData }) {
     return (
         <Callout variant={calloutVariantMap[callout.type]} className="mt-4">
-            <p className="text-[0.9375rem] leading-6">{callout.text}</p>
+            <p className="text-md leading-6">{callout.text}</p>
         </Callout>
     );
 }
@@ -84,7 +84,7 @@ export function StepRenderer({ content }: { content: StepContent }) {
         <div className="space-y-10">
             <Prose
                 text={content.intro}
-                className="text-[1.0625rem] leading-8 text-foreground/90"
+                className="text-lg leading-8 text-foreground/90"
             />
 
             <SectionBlock
@@ -142,7 +142,7 @@ export function StepRenderer({ content }: { content: StepContent }) {
                     </p>
                     <Prose
                         text={content.practiceExercise}
-                        className="mt-2 text-[0.9375rem] leading-6 text-inherit"
+                        className="mt-2 text-md leading-6 text-inherit"
                     />
                 </Callout>
             </div>

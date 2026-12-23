@@ -51,7 +51,7 @@ export function RewardCard({
       className={
         isUnlockable
           ? "transition-all"
-          : "opacity-60 transition-all"
+          : "bg-muted/40 transition-all"
       }
     >
       <CardContent className="p-4">
@@ -79,7 +79,7 @@ export function RewardCard({
                 </span>
               )}
               {timesClaimed > 0 && (
-                <span className="text-xs text-muted-foreground/60">
+                <span className="text-xs text-muted-foreground">
                   · x{timesClaimed}
                 </span>
               )}
@@ -87,7 +87,7 @@ export function RewardCard({
 
             {!isUnlockable && starsNeeded > 0 && (
               <div className="mt-2">
-                <Progress value={progress}>
+                <Progress value={progress} aria-label={reward.name}>
                   <ProgressValue>
                     {() => t("rewards.starsRemaining", { count: remaining })}
                   </ProgressValue>

@@ -38,7 +38,7 @@ export function FormationLockCard() {
         <div className="w-full max-w-sm space-y-3">
           <Button
             size="lg"
-            className="w-full gap-2 px-8 text-base shadow-md shadow-brand/20"
+            className="w-full gap-2 px-8 text-base"
             onClick={() => checkout.mutate()}
             disabled={checkout.isPending}
           >
@@ -51,7 +51,7 @@ export function FormationLockCard() {
               </>
             )}
           </Button>
-          <p className="text-sm text-muted-foreground/80">
+          <p className="text-sm text-muted-foreground">
             {t("formationLock.included")}
           </p>
         </div>

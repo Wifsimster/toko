@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { GARDEN_LEAF } from "@focusflow/mo/garden";
 import { cn } from "@/lib/utils";
 
 function Leaf({ flip }: { flip: boolean }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-6", flip && "-scale-x-100")}>
-      <path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14z" fill="#6E9E7C" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14z" fill={GARDEN_LEAF} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M5 19c4-4 7-7 10-10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );

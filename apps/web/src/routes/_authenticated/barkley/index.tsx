@@ -117,11 +117,11 @@ function FormationTimeline({ childId }: { childId: string }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
             aria-labelledby="barkley-current"
-            className="rounded-[28px] border border-honey-border bg-honey-surface p-5 sm:p-6"
+            className="rounded-tile border border-honey-border bg-honey-surface p-5 sm:p-6"
           >
             <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
               <div className="space-y-3">
-                <p aria-hidden="true" className="font-hand text-[21px] leading-none font-semibold text-honey-foreground">
+                <p aria-hidden="true" className="font-hand text-note leading-none font-semibold text-honey-foreground">
                   {current ? t("barkley.path.stepOf", { current }) : t("barkley.path.doneEyebrow")}
                 </p>
                 <h2
@@ -160,12 +160,12 @@ function FormationTimeline({ childId }: { childId: string }) {
             </div>
           </motion.section>
 
-          <section aria-labelledby="barkley-leaf-path" className="rounded-[28px] border border-border bg-card p-5">
+          <section aria-labelledby="barkley-leaf-path" className="rounded-tile border border-border bg-card p-5">
             <div className="flex items-center justify-between gap-3">
-              <h2 id="barkley-leaf-path" className="text-[0.9375rem] font-semibold">
+              <h2 id="barkley-leaf-path" className="text-md font-semibold">
                 {t("barkley.path.leafTitle")}
               </h2>
-              <p aria-hidden="true" className="font-hand text-[19px] leading-none font-semibold text-brand-strong">
+              <p aria-hidden="true" className="font-hand text-note leading-none font-semibold text-brand-strong">
                 {t("barkley.path.leafNote", { count: doneCount })}
               </p>
             </div>
@@ -282,7 +282,7 @@ function FormationTimeline({ childId }: { childId: string }) {
                             </span>
                           )}
                           <ChevronRight
-                            className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong"
+                            className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand-strong"
                             aria-hidden="true"
                           />
                         </Link>
